@@ -454,16 +454,17 @@ git commit -m "feat(phase2): seed tooling — derive content rows from tagged te
 
 ---
 
-### Task 4: Tag + seed global components and the home page (prove it end-to-end)
+### Task 4: Tag + seed the home page end-to-end (establishes the global keys)
 
 **Files:**
-- Modify: `src/templates/*.html` (all 12 — the shared header/topbar/footer/newsletter markup) for GLOBAL keys.
-- Modify: `src/templates/index.html` for HOME keys.
+- Modify: `src/templates/index.html` ONLY — tag BOTH the shared header/topbar/footer/newsletter/social (GLOBAL keys) AND the home sections (HOME keys).
 - Regenerate: `seed/content.sql`
 - Modify: `test/pages-inject.test.ts` (complete the value-override assertion).
 
-**Method (this is mechanical tagging following the Global-Constraints conventions — not new logic):**
-Tag each editable element using the audit's proposed keys. Work section by section; after each, reload the page and confirm nothing broke.
+**Scope note:** only `index.html` is tagged in this task. It establishes every `global.*` key and every `home.*` key and proves the whole mechanism on the flagship page. Propagating the identical global tags to the other 11 templates + tagging their own sections is Task 5. (The seed script dedups keys, so `global.*` rows are seeded once here and reused when Task 5 propagates the tags.)
+
+**Method (mechanical tagging following the Global-Constraints conventions — not new logic):**
+Tag each editable element in `index.html` using the audit's proposed keys. Work section by section; after each, re-render and confirm nothing broke.
 
 Global keys (appear in every template — tag the identical markup in all 12 files, same keys so injection is uniform):
 - Topbar: `global.topbar.phone`, `global.topbar.email`, `global.topbar.help`, `global.topbar.support`, `global.topbar.faq`
@@ -474,9 +475,9 @@ Global keys (appear in every template — tag the identical markup in all 12 fil
 
 Home keys (index.html): tag hero slide(s) (`home.hero.eyebrow`, `home.hero.title`, `home.hero.subtitle`, `home.hero.ctaLabel`, bg `home.hero.bg`), about (`home.about.eyebrow`, `home.about.title`, `home.about.body`, images), services heading (`home.services.eyebrow/title/subtitle`), counters (`home.stats.counter1.value` on the `data-count` element via `data-cms-attr="home.stats.counter1.value:data-count"`), CTA band, quote block, testimonials heading, blog heading. (Collection ITEMS — service cards, testimonials, projects, blog posts — are Phase 3, do NOT tag those repeating items here; only the section headings/static bits.)
 
-- [ ] **Step 1: Tag global markup in all 12 templates** (same keys everywhere). After tagging, `npm run dev` and confirm every page still renders unchanged (no value yet → fallback).
+- [ ] **Step 1: Tag the global markup in `index.html`** (topbar/header/footer/newsletter/social per the keys above), then the home sections. Because a subagent can't open a browser reliably, VERIFY by: (a) the template still parses (no broken tags) and `npm test` stays green with an empty DB (fallback = identical render), and (b) `npm run seed:build` picks up the expected keys.
 
-- [ ] **Step 2: Tag the home page sections** in `index.html` per the keys above. Reload `/` and confirm unchanged.
+- [ ] **Step 2: (verification, not extra tagging)** Confirm the tagged `index.html` is still valid HTML — no unclosed tags, no attribute typos — by running `node -e "require('node-html-parser').parse(require('fs').readFileSync('src/templates/index.html','utf8'))"` (throws on malformed input) and re-running `npm test`.
 
 - [ ] **Step 3: Build + apply the seed**
 
@@ -509,13 +510,16 @@ git commit -m "feat(phase2): tag + seed global components and home page"
 
 ---
 
-### Task 5: Tag + seed the remaining inner pages
+### Task 5: Propagate global tags + tag the remaining pages
 
 **Files:**
-- Modify: `src/templates/{about,company,contact,faq,projects,testimonials}.html`
+- Modify: all 11 non-index templates — propagate the identical `global.*` tags into their shared header/topbar/footer/newsletter/social markup: `src/templates/{about,company,contact,faq,projects,testimonials,project-details,service-details,team-details,blog-grid,blog-details}.html`.
+- Additionally tag the OWN section content of the 6 static inner pages: `{about,company,contact,faq,projects,testimonials}.html`.
 - Regenerate: `seed/content.sql`
 
-Apply the exact same tagging conventions to each inner page's static/section content (page-header eyebrow/title/subtitle, section headings, contact info, quote blocks, CTA bands, page-header background via `data-cms-bg`). Use `<page>.<section>.<field>` keys (e.g. `about.header.title`, `contact.info.address`, `faq.header.title`). Do NOT tag repeating collection items (services/team/projects/testimonials/faq items/blog cards) — those become dynamic collections in Phase 3.
+**Part A — propagate globals:** the header/topbar/footer/newsletter/social markup is identical across templates. First confirm this (diff the relevant blocks against the tagged `index.html`); then apply the SAME `global.*` tags to every other template so injection works site-wide. A small propagation approach is fine: copy the exact tagged block from `index.html` and replace the untagged block in each other file (verify each file still parses).
+
+**Part B — inner-page sections:** apply the tagging conventions to each of the 6 static inner pages' own static/section content (page-header eyebrow/title/subtitle, section headings, contact info, quote blocks, CTA bands, page-header background via `data-cms-bg`). Use `<page>.<section>.<field>` keys (e.g. `about.header.title`, `contact.info.address`, `faq.header.title`). Do NOT tag repeating collection items (services/team/projects/testimonials/faq items/blog cards) — those become dynamic collections in Phase 3. The detail templates (`project-details`, `service-details`, `team-details`, `blog-details`) get ONLY the global tags here; their bodies are dynamic-route content in Phase 3.
 
 - [ ] **Step 1:** Tag `about.html`; reload `/about`, confirm unchanged.
 - [ ] **Step 2:** Tag `company.html`; reload `/company`.
