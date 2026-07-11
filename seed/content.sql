@@ -84,7 +84,11 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.bg','/ass
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.image1','/assets/img/content-bg-1.jpg','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.image2','/assets/img/post-2.jpg','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.image3','/assets/img/delivery-man.png','image','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab1.image','/assets/img/post-1.jpg','image','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab2.image','/assets/img/post-2.jpg','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.logo','/assets/img/logo.png','image','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.bg','','image','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.bg','','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.social.facebook','#','url','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.social.twitter','#','url','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.social.instagram','#','url','global');
@@ -144,7 +148,33 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.eyebrow',
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.title','Ensure Safe Transportation<br>Fast Delivery
                 <span class="hl">Service!</span>','richtext','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.label','Book Your Parcel','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.image1','/assets/img/content-bg-1.jpg','image','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.image2','/assets/img/post-2.jpg','image','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.image3','/assets/img/delivery-man.png','image','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.header.bg','','image','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.quote.bg','','image','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.bg','','image','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.href','/contact','url','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.title','Transforming Multi Global <br>Logistics Operations','text','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.authorMeta','<i class="fa-regular fa-user"></i>Elliot Alderson','richtext','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.dateMeta','<i class="fa-regular fa-calendar-lines"></i>Jan 10 2025','richtext','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.commentsMeta','<i class="fa-regular fa-message-dots"></i>Comments 0','richtext','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.body','The Logistics transport industry, a cornerstone of the global economy, is a remarkable transformation. More data technological advancements, sustainability initiatives, and evolving consumer demands, the future of construction promises to be more efficient, innovative, and eco-friendly. In this blog post, we’ll explore some of the key trends and innovations in building industrial construction.','richtext','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.tags','<li><a href="#">Business</a></li>
+                            <li><a href="#">Marketing</a></li>
+                            <li><a href="#">Startup</a></li>
+                            <li><a href="#">Design</a></li>','richtext','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.prevTitle','<span><i class="fa-regular fa-arrow-left"></i>Previous</span>Transforming Multi Global Logistics Operations','richtext','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.nextTitle','<span>Next<i class="fa-regular fa-arrow-right"></i></span>Importance of Logistics in Global National Trade','richtext','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.author','Elliot Alderson','text','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.image','/assets/img/post-1.jpg','image','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.gallery1','/assets/img/post-1.jpg','image','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.gallery2','/assets/img/post-2.jpg','image','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.author.photo','/assets/img/team-1.jpg','image','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-details.header.bg','','image','blog-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.prevHref','/blog','url','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.nextHref','/blog','url','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.header.bg','','image','blog-grid');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.header.eyebrow','About Company!','text','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.header.title','Global logistic and <br>transport <span>agency!</span>','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.header.subtitle','Our versatile team is built of designers, developers and
@@ -214,7 +244,13 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.cta.eyebrow
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.cta.title','Ensure Safe Transportation<br>Fast Delivery
                 <span class="hl">Service!</span>','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.cta.label','Book Your Parcel','text','company');
-INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.signatureImg','/assets/img/sign.png','image','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.image1','/assets/img/content-bg-5.jpg','image','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.image2','/assets/img/forklift.png','image','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.founderPhoto','/assets/img/team-4.jpg','image','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.video.poster','/assets/img/content-bg-5.jpg','image','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.header.bg','','image','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.quote.bg','','image','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.cta.bg','','image','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.cta.href','/contact','url','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('contact.form.eyebrow','Send Us Mail<span class="sh-underline"
                     ><img 
@@ -252,6 +288,14 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.header.subtitle
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.categoriesTitle','Categories','text','faq');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recentTitle','Recent Articles','text','faq');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.tagsTitle','Tags','text','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.header.bg','','image','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.title','Your Trusted Path to <br>Global <span>Shipping</span>','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.body','logistics company specializes in managing the transportation, storage, and distribution of goods. It offers services such as freight forwarding, warehousing, inventory management, supply chain solutions, and last-mile delivery to streamline.','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.category','Logistics','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.image','/assets/img/post-1.jpg','image','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.gallery1','/assets/img/post-1.jpg','image','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.gallery2','/assets/img/post-2.jpg','image','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project-details.header.bg','','image','project-details');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.header.eyebrow','Our Projects','text','projects');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.header.title','Global logistic and <br>transport <span>agency!</span>','richtext','projects');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.header.subtitle','Our versatile team is built of designers, developers and
@@ -265,11 +309,54 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.eyebro
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.title','Ensure Safe Transportation<br>Fast Delivery
                 <span class="hl">Service!</span>','richtext','projects');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.label','Book Your Parcel','text','projects');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.header.bg','','image','projects');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.bg','','image','projects');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.href','/contact','url','projects');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.title','Your Trusted Path to <br>Global <span>Shipping</span>','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.body','logistics company specializes in managing the transportation,
+                  storage, and distribution of goods. It offers services such as
+                  freight forwarding, warehousing, inventory management, supply
+                  chain solutions, and last-mile delivery to streamline.','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.image','/assets/img/post-1.jpg','image','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.gallery1','/assets/img/post-1.jpg','image','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.gallery2','/assets/img/post-2.jpg','image','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service-details.header.bg','','image','service-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.position','Team Details','text','member');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.name','Abraham <span>McGraw</span>','text','member');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.bio','Logistics company specializes in managing the distribution of goods. It offers services such as freight forwarding warehousing inventory management supply chain solutions and last-mile delivery to streamline the movement of products from manufacturers to consumers.','richtext','member');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.skills','<li class="skill-item">
+                            <h4>On Time Delivery</h4>
+                            <div class="progress-box">
+                                <div class="progress">
+                                    <div class="progress-bar wow progress-bar-anim" data-wow-delay="0ms" data-wow-duration="2000ms" role="progressbar" style="--progress-bar-count: 85%">
+                                        <span>85%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <h4>Real Time Tracking</h4>
+                            <div class="progress-box">
+                                <div class="progress">
+                                    <div class="progress-bar wow progress-bar-anim" data-wow-delay="200ms" data-wow-duration="2000ms" role="progressbar" style="--progress-bar-count: 75%">
+                                        <span>75%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>','richtext','member');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.photo','/assets/img/team-1.jpg','image','member');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.joinForm.image','/assets/img/content-bg-1.jpg','image','team-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.header.bg','','image','team-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.facebook','#','url','member');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.twitter','#','url','member');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.instagram','#','url','member');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.tiktok','#','url','member');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.header.eyebrow','Testimonials','text','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.header.title','Honest Reviews from <br>Real <span>Customers!</span>','richtext','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.header.subtitle','Our versatile team is built of designers, developers and <br>digital marketers who all bring unique experience.','richtext','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.cta.eyebrow','Trusted Global Shipping!<span class="sh-underline"><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span>','richtext','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.cta.title','Ensure Safe Transportation<br>Fast Delivery <span class="hl">Service!</span>','richtext','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.cta.label','Book Your Parcel','text','testimonials');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.header.bg','','image','testimonials');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.cta.bg','','image','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.cta.href','/contact','url','testimonials');

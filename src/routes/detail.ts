@@ -42,6 +42,15 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
     setAdjacent(content, "next", adjacent.next, "Next", "fa-arrow-right");
 
     let response = injectLists(injectContent(html(blogDetails), content), c.env);
+    // Fill the comment form's hidden post_id so a submitted comment binds to
+    // THIS post (otherwise /api/comments rejects with "post_id required").
+    response = new HTMLRewriter()
+      .on('input[name="post_id"]', {
+        element(e) {
+          e.setAttribute("value", String(post.id));
+        },
+      })
+      .transform(response);
     if (await isAdminRequest(c)) response = injectEditMode(response);
     return response;
   });

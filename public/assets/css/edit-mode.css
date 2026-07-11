@@ -115,18 +115,20 @@ body.cms-editing [data-cms]:focus {
   background-color: rgba(37, 99, 235, 0.1);
 }
 
-body.cms-editing [data-cms-img] {
+body.cms-editing [data-cms-img],
+body.cms-editing [data-cms-bg] {
   cursor: pointer;
 }
 
-body.cms-editing [data-cms-img]:hover {
+body.cms-editing [data-cms-img]:hover,
+body.cms-editing [data-cms-bg]:hover {
   outline: 2px dashed #f59e0b;
   outline-offset: 2px;
 }
 
 /* Floating "Change image" badge - positioned in JS (fixed, tracks whichever
-   [data-cms-img] is hovered) rather than inserted into the theme's own DOM,
-   so it never fights the theme's layout/overflow rules. */
+   [data-cms-img]/[data-cms-bg] is hovered) rather than inserted into the
+   theme's own DOM, so it never fights the theme's layout/overflow rules. */
 #cms-image-badge {
   position: fixed;
   display: none;

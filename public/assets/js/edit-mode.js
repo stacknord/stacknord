@@ -145,13 +145,13 @@
       }
     });
 
-    // Image hover affordance - delegated at document level (pointerover/out
-    // bubble) rather than one listener per [data-cms-img], so images added
-    // later (e.g. after a save-triggered re-render) still work with no
-    // re-wiring.
+    // Image/bg hover affordance - delegated at document level (pointerover/out
+    // bubble) rather than one listener per [data-cms-img]/[data-cms-bg], so
+    // images added later (e.g. after a save-triggered re-render) still work
+    // with no re-wiring.
     document.addEventListener("pointerover", function (ev) {
       if (!editing) return;
-      var img = ev.target.closest && ev.target.closest("[data-cms-img]");
+      var img = ev.target.closest && ev.target.closest("[data-cms-img], [data-cms-bg]");
       if (!img) return;
       hoveredImg = img;
       positionBadge(img);
@@ -162,7 +162,7 @@
       var related = ev.relatedTarget;
       if (related === imageBadge) return; // moving onto the badge - keep it visible
       var stillOverSameImg =
-        related && related.closest && hoveredImg && related.closest("[data-cms-img]") === hoveredImg;
+        related && related.closest && hoveredImg && related.closest("[data-cms-img], [data-cms-bg]") === hoveredImg;
       if (stillOverSameImg) return;
       hoveredImg = null;
       imageBadge.style.display = "none";
@@ -200,9 +200,15 @@
         if (!r.ok || !r.data || !r.data.ok || !r.data.url) {
           throw new Error((r.data && r.data.error) || "Upload failed");
         }
-        imgEl.src = r.data.url;
-        var key = imgEl.getAttribute("data-cms-img");
-        if (key) edits.set(key, r.data.url);
+        var bgKey = imgEl.getAttribute("data-cms-bg");
+        if (bgKey) {
+          imgEl.style.backgroundImage = "url(" + r.data.url + ")";
+          edits.set(bgKey, r.data.url);
+        } else {
+          imgEl.src = r.data.url;
+          var key = imgEl.getAttribute("data-cms-img");
+          if (key) edits.set(key, r.data.url);
+        }
         updateSaveState();
         toastMsg("Image updated – click Save changes");
       })
