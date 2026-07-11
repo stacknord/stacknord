@@ -10,7 +10,10 @@
     "typecheck": "tsc --noEmit",
     "import-theme": "node scripts/import-theme.mjs",
     "db:migrate:local": "wrangler d1 migrations apply stacknord --local",
-    "db:migrate:remote": "wrangler d1 migrations apply stacknord --remote"
+    "db:migrate:remote": "wrangler d1 migrations apply stacknord --remote",
+    "seed:build": "node scripts/seed-content.mjs",
+    "seed:local": "wrangler d1 execute stacknord --local --file=seed/content.sql",
+    "seed:remote": "wrangler d1 execute stacknord --remote --file=seed/content.sql"
   },
   "dependencies": {
     "hono": "^4.6.0"
@@ -18,6 +21,7 @@
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.18.4",
     "@cloudflare/workers-types": "^5.20260711.1",
+    "node-html-parser": "^6.1.13",
     "typescript": "^5.6.0",
     "vitest": "^4.1.0",
     "wrangler": "^4.34.0"
