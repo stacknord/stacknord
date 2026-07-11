@@ -1,7 +1,7 @@
 // Copies the source theme into the project and rewrites URLs.
 // - ../new/assets  -> public/assets  (served directly by Cloudflare)
 // - ../new/*.html  -> src/templates/*.html  with links rewritten
-import { cp, readdir, readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { cp, readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 
 const SRC = path.resolve("../new");
@@ -42,6 +42,12 @@ function rewrite(html) {
   // 3) Remove theme-author Cloudflare Insights beacon + email-decode script tags.
   html = html.replace(/<script[^>]*beacon\.min\.js[^>]*><\/script>/g, "");
   html = html.replace(/<script[^>]*email-decode\.min\.js[^>]*><\/script>/g, "");
+  // 3b) Remove theme-author's stale Cloudflare challenge-platform inline script
+  // (injects a hidden iframe + __CF$cv$params ray id left over from the theme author's own CF account).
+  html = html.replace(
+    /<script[^>]*>(?:(?!<\/script>)[\s\S])*?__CF\$cv\$params(?:(?!<\/script>)[\s\S])*?<\/script>/g,
+    ""
+  );
   return html;
 }
 
