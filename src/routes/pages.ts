@@ -1,6 +1,8 @@
 import type { Hono } from "hono";
 import type { Env } from "../env";
 import { html } from "../lib/render";
+import { loadContent } from "../lib/content";
+import { injectContent } from "../lib/inject";
 
 import index from "../templates/index.html";
 import about from "../templates/about.html";
@@ -24,6 +26,9 @@ const STATIC_PAGES: Record<string, string> = {
 
 export function registerPages(app: Hono<{ Bindings: Env }>) {
   for (const [route, template] of Object.entries(STATIC_PAGES)) {
-    app.get(route, (c) => html(template));
+    app.get(route, async (c) => {
+      const content = await loadContent(c.env);
+      return injectContent(html(template), content);
+    });
   }
 }
