@@ -65,6 +65,11 @@ Each editable spot in the theme HTML gets a stable attribute:
 ### Dynamic collections (admin add / edit / delete / reorder) — 8
 `services`, `projects`, `team_members`, `testimonials`, `sponsors`, `faq_items`, `branches`, `blog_posts`.
 
+Collections that also power a `/…/:slug` detail page carry extra fields:
+- **`services`** (card + detail): image, icon, title, slug, summary, body (rich-text).
+- **`projects`** (card + detail): image, category, title, slug, client_name, project_cost, handover_date, intro/body (rich-text), feature bullets, gallery images[]. Prev/next auto-derived by sort order.
+- **`team_members`** (card + detail): photo, name, position, slug, socials (facebook/twitter/instagram/tiktok), **bio (rich-text)**, **skills (list of {label, percent})**. *(bio + skills are new fields the detail template needs beyond the card.)*
+
 ### Fixed-count sections (editable in place, no add/remove)
 Hero slides, counters/stats, process steps, marquee items, promo icon blocks, feature tabs, skill bars, contact-info items. These are managed as grouped content fields, not full CRUD collections.
 
@@ -105,11 +110,13 @@ One generic `collection_items` table (JSON `data` per item) avoids table sprawl 
 
 ## 6. Dynamic routes (templates, not flat pages)
 
-- `/blog` → `blog-grid.html` template + `blog_posts` (paginated), sidebar recent auto-derived from latest posts.
-- `/blog/:slug` → `blog-details.html` template + post body + threaded approved comments. Prev/next auto-linked. **Gives real permalinks the theme never had.**
-- `/services/:slug` → `service-details.html` template + a `services` collection item (body as one rich-text field).
-- `/projects/:slug` → **new** `project-details` route (theme references `project-details.html` but it was never shipped) from a `projects` collection item.
-- Team detail (`team-details.html`, also never shipped) → **out of v1 scope**; team cards editable, detail link points to a simple profile or is disabled (see §9).
+- `/blog` → `blog-grid.html` + `blog_posts` (paginated); sidebar recent auto-derived from latest posts.
+- `/blog/:slug` → `blog-details.html` + post body + threaded approved comments; prev/next auto-linked. **Real permalinks the theme never had.**
+- `/services/:slug` → `service-details.html` + a `services` collection item (body = one rich-text field).
+- `/projects/:slug` → `project-details.html` (now supplied) + a `projects` collection item.
+- `/team/:slug` → `team-details.html` (now supplied) + a `team_members` collection item. **In v1** (was deferred; template now provided).
+
+All are **server-rendered** by the Worker (template filled → HTML served), so the theme's `main.js` runs on a complete DOM and sliders / animations / skill-bars need **no re-init**. Confirmed against both detail templates.
 
 ---
 
@@ -185,12 +192,14 @@ Only HTML renders count against the Workers free daily cap; CSS/JS/images don't.
 11. Sidebar "recent articles" auto-derives from latest `blog_posts` (no double entry).
 12. Newsletter/search were `action="#"` placeholders → wire newsletter to `/api/subscribe`; search client-side or drop.
 13. Favicon excluded from content unless client asks to manage it.
+14. Both detail templates carry theme-author junk to strip **site-wide**: "Logisko" / "ThemeEaster" credits, `meta author`, a hardcoded **Cloudflare Insights beacon token**, and `__cf_email__` email obfuscation (store + render plain emails, or they show "[email protected]" off the theme's edge).
+15. `project-details` sidebar references a **missing `banner-add.jpg`** and hardcoded category counts → fix/remove or make dynamic. Project hero is a fixed CSS banner (`page-banner.jpg`) shared across projects; per-project hero is optional (inject inline background). **v1 default:** shared banner, project's featured image shown in-body.
+16. `team_members` collection must gain **bio** + **skills** fields for the detail page; `position` renders on the card, not the detail template.
 
 ---
 
 ## 12. Out of scope (v1) / Phase 2 candidates
 
-- Team member detail pages (`team-details`).
 - Multi-user admin / roles (single admin only).
 - Multi-language.
 - Advanced analytics dashboard (Cloudflare Web Analytics free is enough for v1).
@@ -220,5 +229,5 @@ Only HTML renders count against the Workers free daily cap; CSS/JS/images don't.
 | Admin-managed collections | 8 |
 | Fixed-count editable sections | ~10 |
 | Forms rebuilt | 4 |
-| Dynamic route templates | 4 (blog list, blog detail, service detail, project detail) |
+| Dynamic route templates | 5 (blog list, blog detail, service detail, project detail, team detail) |
 | D1 tables | 7 |
