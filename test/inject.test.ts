@@ -29,15 +29,47 @@ describe("injectContent", () => {
     expect(out).toContain('src="/img/new.jpg"');
   });
 
+  it("img: leaves original src when key is missing", async () => {
+    const out = await inject(res(`<img data-cms-img="home.hero.img" src="/assets/img/old.jpg">`), map({})).text();
+    expect(out).toContain('src="/assets/img/old.jpg"');
+  });
+
+  it("img: leaves original src when value is empty string", async () => {
+    const out = await inject(res(`<img data-cms-img="home.hero.img" src="/assets/img/old.jpg">`), map({ "home.hero.img": { value: "" } })).text();
+    expect(out).toContain('src="/assets/img/old.jpg"');
+  });
+
   it("sets background-image via data-cms-bg", async () => {
     const out = await inject(res(`<div data-cms-bg="home.bg" style="color:red"></div>`), map({ "home.bg": { value: "/img/hero.jpg" } })).text();
     expect(out).toMatch(/background-image:\s*url\(\/img\/hero\.jpg\)/);
     expect(out).toContain("color:red");
   });
 
+  it("bg: leaves style unchanged when key is missing", async () => {
+    const out = await inject(res(`<div data-cms-bg="home.bg" style="color:red"></div>`), map({})).text();
+    expect(out).toContain('style="color:red"');
+    expect(out).not.toContain("background-image");
+  });
+
+  it("bg: leaves style unchanged when value is empty string", async () => {
+    const out = await inject(res(`<div data-cms-bg="home.bg" style="color:red"></div>`), map({ "home.bg": { value: "" } })).text();
+    expect(out).toContain('style="color:red"');
+    expect(out).not.toContain("background-image");
+  });
+
   it("sets an attribute via data-cms-attr key:attr", async () => {
     const out = await inject(res(`<a data-cms-attr="home.cta.href:href" href="#">Go</a>`), map({ "home.cta.href": { value: "/contact" } })).text();
     expect(out).toContain('href="/contact"');
+  });
+
+  it("attr: leaves original attribute value when key is missing", async () => {
+    const out = await inject(res(`<a data-cms-attr="home.cta.href:href" href="/original">Go</a>`), map({})).text();
+    expect(out).toContain('href="/original"');
+  });
+
+  it("attr: leaves original attribute value when value is empty string", async () => {
+    const out = await inject(res(`<a data-cms-attr="home.cta.href:href" href="/original">Go</a>`), map({ "home.cta.href": { value: "" } })).text();
+    expect(out).toContain('href="/original"');
   });
 
   it("injects raw HTML when type is richtext", async () => {
