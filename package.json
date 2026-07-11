@@ -1,0 +1,25 @@
+{
+  "name": "stacknord",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "import-theme": "node scripts/import-theme.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply stacknord --local",
+    "db:migrate:remote": "wrangler d1 migrations apply stacknord --remote"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.18.4",
+    "@cloudflare/workers-types": "^5.20260711.1",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.34.0"
+  }
+}
