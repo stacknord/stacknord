@@ -58,7 +58,7 @@ Each editable spot in the theme HTML gets a stable attribute:
 - `data-cms="hero.title"` — inner text/HTML replaced from `content` table
 - `data-cms-img="about.imageMain"` — `src` replaced (value = R2 URL)
 - `data-cms-bg="pageHeader.bgImage"` — inline `background-image` / CSS variable injected
-- `data-cms-attr="header.trackBtnUrl|href"` — a specific attribute replaced
+- `data-cms-attr="header.trackBtnUrl:href"` — a specific attribute replaced (key:attr, colon separator)
 
 **The original theme text/image is the fallback.** If a key is missing or empty, the theme's built-in value renders — nothing ever breaks, and pages stay SEO-valid (real content in the served HTML, no flash-of-empty-content).
 
