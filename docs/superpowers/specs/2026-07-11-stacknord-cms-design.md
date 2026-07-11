@@ -85,7 +85,7 @@ Hero slides, counters/stats, process steps, marquee items, promo icon blocks, fe
 | `submissions` | Contact + quote leads | `id`, `form_type`, `name`, `email`, `phone`, `departure`, `destination`, `weight`, `freight_type`, `message`, `ip`, `status`, `created_at` |
 | `blog_comments` | Reader comments (moderated) | `id`, `post_id`, `parent_id`, `name`, `email`, `comment`, `status` (pending\|approved\|spam), `created_at` |
 | `subscribers` | Newsletter signups (replaces dead Mailchimp) | `id`, `email` UNIQUE, `status`, `created_at` |
-| `admin` | Single CMS login | `id`, `username` UNIQUE, `password_hash`, `last_login`, `created_at` |
+| `admin` | Single CMS login | `id`, `username` UNIQUE, `email`, `password_hash`, `reset_token`, `reset_expires`, `last_login`, `created_at` |
 
 One generic `collection_items` table (JSON `data` per item) avoids table sprawl across 8 collections while keeping queries simple (`WHERE collection = ? ORDER BY sort_order`). Migrations managed via Wrangler D1 migrations.
 
@@ -125,14 +125,15 @@ All are **server-rendered** by the Worker (template filled → HTML served), so 
 ## 7. Admin panel (`/admin`)
 
 Server-rendered (Hono JSX / HTML templates — no heavy SPA). Sections:
-- **Login** — username + password (hashed, verified in Worker), HMAC-signed httpOnly session cookie.
+- **Login** — username + password (hashed with a slow KDF: PBKDF2/scrypt via Web Crypto), HMAC-signed httpOnly session cookie. Password is never stored or logged in plaintext; the production hash is set as a Wrangler secret / seeded into `admin.password_hash`.
+- **Change / reset password** — Settings → change password (verify current → set new hash). **Forgot password**: request a reset → a one-time `reset_token` (short expiry) is emailed to `admin.email` via Resend → sets a new hash. The password itself is never recoverable (hash is one-way) but is always resettable; a manual owner/agency reset (re-seed the hash) is the backstop.
 - **Site content** — grouped by section (Global, Home, About, Company, Contact, FAQ, …). Text inputs / textareas / rich-text where needed. Live edit of all ~208 fields.
 - **Media** — drag-drop image replace per image slot; uploads to R2; picker reused across fields. Icon fields use an **icon-picker** mapped to the theme's icon-font classes (not image upload).
 - **Pages** — Show/Hide toggle per page (**no hard delete** — see visibility rule below).
 - **Collections** — add / edit / reorder / **hide** / archive-with-restore for the 8 collections (no instant hard delete).
 - **Blog** — post list + create/edit (title, slug, cover, rich-text body, category, tags, status draft/published/archived), hide/restore, comment moderation.
 - **Leads inbox** — read + mark contact/quote submissions; newsletter subscriber list export.
-- **Settings** — password change; site-identity fields (unify the currently-inconsistent topbar vs footer phone/email into one source).
+- **Settings** — admin email (for reset); site-identity fields (unify the currently-inconsistent topbar vs footer phone/email into one source).
 
 ### Visibility rule — hide, don't delete (safety by default)
 - **Whole pages are never hard-deletable.** Each page has a `hidden` flag. Hidden ⇒ removed from nav + route returns 404 (or redirect home); content is preserved and restored with one toggle. The site cannot be structurally broken from the admin.

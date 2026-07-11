@@ -41,7 +41,7 @@ Everything lives in **one Cloudflare account** — nothing scattered across serv
 
 Managing the site is designed to feel like **editing a document**. You log in once, and everything is in front of you.
 
-1. **Log in** — go to `yoursite.com/admin` and enter your password.
+1. **Log in** — go to `yoursite.com/admin` and enter your password. You can change your password anytime, and reset it by email if you ever forget it.
 2. **Edit any text** — open a page, click a field, type your new text, and Save. It's live in seconds.
 3. **Replace images** — click an image and upload a new one from your computer. Done.
 4. **Manage your blog** — write a post, add a photo, and publish. Edit or hide older posts anytime.
