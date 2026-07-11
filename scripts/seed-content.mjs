@@ -17,7 +17,17 @@ function pageOf(key) {
 
 const rows = new Map(); // key → {value, type, page}  (first occurrence wins; globals dedupe across files)
 
-for (const file of (await readdir(TPL)).filter((f) => f.endsWith(".html"))) {
+// index.html is the reference-tagged template for global.* keys (Task 4) — process it
+// first so its default text always wins the "first occurrence" dedupe below, regardless
+// of readdir's (alphabetical) order. Without this, a page whose per-page markup differs
+// from index.html's for a shared global key (e.g. a Cloudflare-obfuscated email link, or
+// a page-specific copyright variant) could win the race just because its filename sorts
+// earlier than "index.html", silently seeding the wrong site-wide default.
+const files = (await readdir(TPL))
+  .filter((f) => f.endsWith(".html"))
+  .sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b)));
+
+for (const file of files) {
   const root = parse(await readFile(path.join(TPL, file), "utf8"));
 
   for (const el of root.querySelectorAll("[data-cms]")) {
