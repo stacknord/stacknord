@@ -26,6 +26,18 @@ registerAdminInline(app);
 registerMedia(app);
 
 // Non-page, non-API requests → static assets (css/js/img/fonts).
-app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
+// If the asset 404s and the client wants HTML, serve a friendly 404 page.
+app.all("*", async (c) => {
+  const res = await c.env.ASSETS.fetch(c.req.raw);
+  if (res.status === 404 && (c.req.header("accept") || "").includes("text/html")) {
+    return c.html(
+      `<!doctype html><meta charset="utf-8"><title>Page not found · StackNord</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;min-height:100vh;margin:0;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#e2e8f0;text-align:center}a{color:#818cf8;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:72px;margin:0}</style>
+<div><h1>404</h1><p>Sorry, this page doesn't exist.</p><p><a href="/">&larr; Back to home</a></p></div>`,
+      404,
+    );
+  }
+  return res;
+});
 
 export default app;

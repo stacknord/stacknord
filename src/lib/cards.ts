@@ -162,12 +162,25 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   // branch-item markup copied verbatim from company.html .branch-wrapper
   // (only lives on company.html - no other page uses it).
   branches(i: Item): string {
-    const country = esc(i.data.country ?? "");
+    const raw = String(i.data.country ?? "");
+    const country = esc(raw);
     const address = esc(i.data.address ?? "");
-    const flag = i.image || "/assets/img/germany.png";
+    // ponytail: theme shipped no flag files -> emoji flag from country name;
+    // if an admin uploads a real flag image, that wins.
+    const FLAG: Record<string, string> = {
+      germany: "\u{1F1E9}\u{1F1EA}", france: "\u{1F1EB}\u{1F1F7}", australia: "\u{1F1E6}\u{1F1FA}",
+      turkey: "\u{1F1F9}\u{1F1F7}", vietnam: "\u{1F1FB}\u{1F1F3}", india: "\u{1F1EE}\u{1F1F3}",
+      usa: "\u{1F1FA}\u{1F1F8}", "united states": "\u{1F1FA}\u{1F1F8}", uk: "\u{1F1EC}\u{1F1E7}",
+      "united kingdom": "\u{1F1EC}\u{1F1E7}", china: "\u{1F1E8}\u{1F1F3}", japan: "\u{1F1EF}\u{1F1F5}",
+      canada: "\u{1F1E8}\u{1F1E6}", brazil: "\u{1F1E7}\u{1F1F7}", uae: "\u{1F1E6}\u{1F1EA}",
+      singapore: "\u{1F1F8}\u{1F1EC}",
+    };
+    const flagHtml = i.image
+      ? `<img src="${i.image}" alt="flag" />`
+      : `<span class="branch-flag" style="font-size:32px;line-height:1">${FLAG[raw.toLowerCase().trim()] || "\u{1F30D}"}</span>`;
     return `<li class="wow fade-in-bottom" data-wow-delay="100ms">
               <a href="/contact" class="branch-item">
-                <img src="${flag}" alt="flag" />
+                ${flagHtml}
                 <h3>${country}</h3>
                 <p>${address}</p>
               </a>

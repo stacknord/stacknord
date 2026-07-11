@@ -11,98 +11,70 @@
 import type { Context, Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Env } from "../env";
-import { esc } from "../lib/collections";
+import { adminLayout, esc } from "../lib/admin-ui";
 import { signSession, verifyPassword, verifySession } from "../lib/auth";
 
 const COOKIE_NAME = "sn_admin";
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const COOKIE_MAX_AGE_SECONDS = 7 * 24 * 60 * 60; // mirrors SESSION_TTL_MS, in seconds for the cookie
 
+// Pre-auth page: deliberately NOT adminLayout (no sidebar to guard yet) - a
+// small centered card on the same admin.css tokens so it still reads as one
+// product with the rest of the panel.
 function loginPage(error?: string): string {
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Login - StackNord</title>
+  return `<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Login \u{00B7} StackNord</title>
+<link rel="stylesheet" href="/assets/css/admin.css">
 <style>
-  * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0;
-         display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
-  form { background: #1e293b; padding: 2.5rem; border-radius: 12px; width: 100%; max-width: 340px;
-         box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-  h1 { font-size: 1.25rem; margin: 0 0 1.5rem; text-align: center; }
-  label { display: block; font-size: .85rem; margin-bottom: .35rem; color: #94a3b8; }
-  input { width: 100%; padding: .6rem .75rem; margin-bottom: 1rem; border-radius: 6px; border: 1px solid #334155;
-          background: #0f172a; color: #e2e8f0; font-size: 1rem; }
-  button { width: 100%; padding: .65rem; border: none; border-radius: 6px; background: #2563eb; color: #fff;
-           font-size: 1rem; cursor: pointer; }
-  button:hover { background: #1d4ed8; }
-  .error { color: #f87171; font-size: .85rem; margin-bottom: 1rem; text-align: center; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  .login-card { width: 100%; max-width: 360px; }
+  .login-card h1 { margin: 0 0 4px; font-size: 20px; }
+  .login-card .sub { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
 </style>
 </head>
 <body>
-<form method="post" action="/admin/login" autocomplete="off">
-  <h1>StackNord Admin</h1>
-  ${error ? `<div class="error">${esc(error)}</div>` : ""}
-  <label for="username">Username</label>
-  <input type="text" id="username" name="username" autofocus required>
-  <label for="password">Password</label>
-  <input type="password" id="password" name="password" required>
-  <button type="submit">Log in</button>
-</form>
+<div class="card login-card">
+  <h1>\u{2699}\u{FE0F} StackNord</h1>
+  <p class="sub">Admin panel login</p>
+  ${error ? `<div class="banner err">${esc(error)}</div>` : ""}
+  <form method="post" action="/admin/login" autocomplete="off">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autofocus required>
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%">Log in</button>
+  </form>
+</div>
 </body>
 </html>`;
 }
 
-function dashboardPage(username: string): string {
-  const sections: Array<[string, string]> = [
-    ["Content", "#"],
-    ["Collections", "#"],
-    ["Blog", "#"],
-    ["Leads", "#"],
-    ["Pages", "#"],
-    ["Settings", "#"],
+// Dashboard tiles: every href is a real route (the old dashboard linked all
+// six sections to "#" - dead buttons). "Edit Website" is the primary tile,
+// it's the main entry point into inline on-page editing.
+function dashboardBody(): string {
+  const tiles: Array<{ href: string; blank?: boolean; primary?: boolean; ic: string; t: string; d: string }> = [
+    { href: "/", blank: true, primary: true, ic: "\u{270F}\u{FE0F}", t: "Edit Website", d: "Click any text or image on the live site to edit it" },
+    { href: "/admin/content", ic: "\u{1F4DD}", t: "Content", d: "Edit page text & images" },
+    { href: "/admin/collections", ic: "\u{1F4E6}", t: "Collections", d: "Services, projects, team, etc." },
+    { href: "/admin/blog", ic: "\u{270D}\u{FE0F}", t: "Blog", d: "Write & manage posts" },
+    { href: "/admin/media", ic: "\u{1F5BC}\u{FE0F}", t: "Media", d: "Upload images" },
+    { href: "/admin/leads", ic: "\u{1F4E5}", t: "Leads", d: "Form submissions" },
+    { href: "/admin/settings", ic: "\u{2699}\u{FE0F}", t: "Settings", d: "Site & account settings" },
   ];
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Dashboard - StackNord</title>
-<style>
-  * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem;
-           border-bottom: 1px solid #1e293b; }
-  header h1 { font-size: 1.1rem; margin: 0; }
-  .who { color: #94a3b8; font-size: .85rem; }
-  main { padding: 2rem; max-width: 900px; margin: 0 auto; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-  .card { background: #1e293b; border-radius: 10px; padding: 1.5rem; text-decoration: none; color: #e2e8f0;
-          font-weight: 600; text-align: center; }
-  .card:hover { background: #334155; }
-  button { padding: .5rem 1rem; border: none; border-radius: 6px; background: #334155; color: #e2e8f0; cursor: pointer; }
-  button:hover { background: #475569; }
-</style>
-</head>
-<body>
-<header>
-  <div>
-    <h1>StackNord Admin</h1>
-    <div class="who">Signed in as ${esc(username)}</div>
-  </div>
-  <form method="post" action="/admin/logout" style="margin:0;">
-    <button type="submit">Logout</button>
-  </form>
-</header>
-<main>
-  <div class="grid">
-    ${sections.map(([label, href]) => `<a class="card" href="${href}">${esc(label)}</a>`).join("\n    ")}
-  </div>
-</main>
-</body>
-</html>`;
+  const cards = tiles
+    .map(
+      (x) =>
+        `<a class="tile${x.primary ? " primary" : ""}" href="${x.href}"${x.blank ? ' target="_blank"' : ""}>` +
+        `<span class="ic">${x.ic}</span><div class="t">${esc(x.t)}</div><div class="d">${esc(x.d)}</div></a>`,
+    )
+    .join("");
+  return `<div class="tiles">${cards}</div>`;
 }
 
 // Reads the `sn_admin` cookie and verifies it. Returns the decoded session
@@ -171,7 +143,7 @@ export function registerAdmin(app: Hono<{ Bindings: Env }>) {
     // away any request without a valid session before this handler runs.
     const session = await requireAuth(c);
     const username = typeof session?.u === "string" ? session.u : "admin";
-    return c.html(dashboardPage(username));
+    return c.html(adminLayout("dashboard", "Dashboard", dashboardBody()));
   });
 
   app.post("/admin/logout", (c) => {

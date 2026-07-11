@@ -11,9 +11,14 @@
 // Auth: every /admin/* path (including all routes registered here) is
 // already gated by the session-cookie middleware in `admin.ts` - nothing
 // here re-checks auth.
+//
+// UI: pages are rendered via the shared adminLayout() shell (src/lib/admin-ui.ts)
+// + /assets/css/admin.css, same as the rest of the admin panel. This file only
+// builds the inner `body` HTML per route - no routes, DB logic, or field/status
+// semantics change from the plain-shell version.
 import type { Hono } from "hono";
 import type { Env } from "../env";
-import { esc } from "../lib/collections";
+import { adminLayout, esc } from "../lib/admin-ui";
 
 const COLLECTIONS = ["services", "projects", "team_members", "testimonials", "sponsors", "faq_items", "branches"] as const;
 type CollectionName = (typeof COLLECTIONS)[number];
@@ -67,61 +72,11 @@ function parseData(raw: string): Record<string, unknown> {
   }
 }
 
-// ---- shared admin shell -------------------------------------------------
-
-const NAV: Array<[string, string, string]> = [
-  ["Dashboard", "/admin", "dashboard"],
-  ["Content", "/admin/content", "content"],
-  ["Collections", "/admin/collections", "collections"],
-  ["Blog", "/admin/blog", "blog"],
-  ["Leads", "/admin/leads", "leads"],
-];
-
-function shell(active: string, title: string, body: string): string {
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} - StackNord Admin</title>
-<style>
-  * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; }
-  nav { display: flex; gap: 1.25rem; align-items: center; padding: 1rem 2rem; border-bottom: 1px solid #1e293b; flex-wrap: wrap; }
-  nav a { color: #94a3b8; text-decoration: none; font-size: .9rem; }
-  nav a.active, nav a:hover { color: #e2e8f0; }
-  nav form { margin-left: auto; }
-  main { padding: 2rem; max-width: 900px; margin: 0 auto; }
-  h1 { font-size: 1.3rem; margin-top: 0; }
-  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-  th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid #1e293b; font-size: .9rem; }
-  a.btn, button { display: inline-block; padding: .4rem .8rem; border: none; border-radius: 6px; background: #2563eb;
-                  color: #fff; cursor: pointer; text-decoration: none; font-size: .85rem; }
-  button.danger { background: #b91c1c; }
-  a.btn.ghost, button.ghost { background: #334155; }
-  label { display: block; font-size: .85rem; color: #94a3b8; margin: .8rem 0 .3rem; }
-  input, select, textarea { width: 100%; padding: .55rem .7rem; border-radius: 6px; border: 1px solid #334155;
-                             background: #0f172a; color: #e2e8f0; font-size: .95rem; font-family: inherit; }
-  textarea { min-height: 6rem; }
-  .row { display: flex; gap: .75rem; }
-  .row > div { flex: 1; }
-  .actions { display: flex; gap: .5rem; }
-  .actions form { margin: 0; }
-  .status { font-size: .8rem; padding: .15rem .5rem; border-radius: 4px; background: #334155; }
-  .crumb { font-size: .85rem; }
-  .crumb a { color: #94a3b8; }
-</style>
-</head>
-<body>
-<nav>
-  ${NAV.map(([label, href, key]) => `<a href="${href}"${key === active ? ' class="active"' : ""}>${esc(label)}</a>`).join("\n  ")}
-  <form method="post" action="/admin/logout"><button type="submit" class="ghost">Logout</button></form>
-</nav>
-<main>
-${body}
-</main>
-</body>
-</html>`;
+// camelCase/snake_case `data.*` key -> human label for a form field, e.g.
+// "readMoreLabel" -> "Read More Label". Cosmetic only, not a real i18n layer.
+function friendlyLabel(key: string): string {
+  const spaced = key.replace(/_/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2");
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 
 // ---- collections form ---------------------------------------------------
@@ -145,27 +100,36 @@ function collectionForm(name: CollectionName, item: CollectionRow): string {
       const tag = TEXTAREA_FIELDS.has(key)
         ? `<textarea name="data_${esc(key)}">${val}</textarea>`
         : `<input type="text" name="data_${esc(key)}" value="${val}">`;
-      return `<label>${esc(key)}</label>${tag}`;
+      return `<div class="form-group"><label>${esc(friendlyLabel(key))}</label>${tag}</div>`;
     })
     .join("\n    ");
 
-  return `<form method="post" action="/admin/collections/${name}/save">
+  return `<div class="card">
+  <form method="post" action="/admin/collections/${name}/save">
     <input type="hidden" name="id" value="${item.id ?? ""}">
-    <div class="row">
-      <div><label>Slug</label><input type="text" name="slug" value="${esc(item.slug ?? "")}"></div>
-      <div><label>Sort order</label><input type="number" name="sort_order" value="${item.sort_order ?? 0}"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Slug</label><input type="text" name="slug" value="${esc(item.slug ?? "")}"></div>
+      <div class="form-group"><label>Sort order</label><input type="number" name="sort_order" value="${item.sort_order ?? 0}"></div>
     </div>
-    <label>Image (URL)</label>
-    <input type="text" name="image" value="${esc(item.image ?? "")}">
-    <label>Status</label>
-    <select name="status">
-      <option value="published"${item.status !== "hidden" ? " selected" : ""}>Published</option>
-      <option value="hidden"${item.status === "hidden" ? " selected" : ""}>Hidden</option>
-    </select>
-    <h2>Fields</h2>
+    <div class="form-group">
+      <label>Image (URL)</label>
+      <input type="text" name="image" value="${esc(item.image ?? "")}">
+    </div>
+    <div class="form-group">
+      <label>Status</label>
+      <select name="status">
+        <option value="published"${item.status !== "hidden" ? " selected" : ""}>Published</option>
+        <option value="hidden"${item.status === "hidden" ? " selected" : ""}>Hidden</option>
+      </select>
+    </div>
+    <p class="section-title">Fields</p>
     ${fieldInputs}
-    <p><button type="submit">Save</button> <a class="btn ghost" href="/admin/collections/${name}">Cancel</a></p>
-  </form>`;
+    <div class="btn-bar">
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a class="btn" href="/admin/collections/${name}">Cancel</a>
+    </div>
+  </form>
+</div>`;
 }
 
 // ---- blog form ------------------------------------------------------------
@@ -184,31 +148,47 @@ type BlogRow = {
 };
 
 function blogForm(post: BlogRow): string {
-  return `<form method="post" action="/admin/blog/save">
+  return `<div class="card">
+  <form method="post" action="/admin/blog/save">
     <input type="hidden" name="id" value="${post.id ?? ""}">
-    <label>Title</label>
-    <input type="text" name="title" value="${esc(post.title ?? "")}" required>
-    <label>Slug (blank = auto from title)</label>
-    <input type="text" name="slug" value="${esc(post.slug ?? "")}">
-    <label>Excerpt</label>
-    <textarea name="excerpt">${esc(post.excerpt ?? "")}</textarea>
-    <label>Body</label>
-    <textarea name="body" style="min-height:14rem">${esc(post.body ?? "")}</textarea>
-    <div class="row">
-      <div><label>Image (URL)</label><input type="text" name="image" value="${esc(post.image ?? "")}"></div>
-      <div><label>Author</label><input type="text" name="author" value="${esc(post.author ?? "")}"></div>
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" name="title" value="${esc(post.title ?? "")}" required>
     </div>
-    <div class="row">
-      <div><label>Category</label><input type="text" name="category" value="${esc(post.category ?? "")}"></div>
-      <div><label>Date label</label><input type="text" name="date_label" value="${esc(post.date_label ?? "")}"></div>
+    <div class="form-group">
+      <label>Slug</label>
+      <input type="text" name="slug" value="${esc(post.slug ?? "")}">
+      <div class="hint">Blank = auto-generated from title</div>
     </div>
-    <label>Status</label>
-    <select name="status">
-      <option value="draft"${post.status !== "published" ? " selected" : ""}>Draft</option>
-      <option value="published"${post.status === "published" ? " selected" : ""}>Published</option>
-    </select>
-    <p><button type="submit">Save</button> <a class="btn ghost" href="/admin/blog">Cancel</a></p>
-  </form>`;
+    <div class="form-group">
+      <label>Excerpt</label>
+      <textarea name="excerpt">${esc(post.excerpt ?? "")}</textarea>
+    </div>
+    <div class="form-group">
+      <label>Body</label>
+      <textarea name="body" style="min-height:14rem">${esc(post.body ?? "")}</textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Image (URL)</label><input type="text" name="image" value="${esc(post.image ?? "")}"></div>
+      <div class="form-group"><label>Author</label><input type="text" name="author" value="${esc(post.author ?? "")}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Category</label><input type="text" name="category" value="${esc(post.category ?? "")}"></div>
+      <div class="form-group"><label>Date label</label><input type="text" name="date_label" value="${esc(post.date_label ?? "")}"></div>
+    </div>
+    <div class="form-group">
+      <label>Status</label>
+      <select name="status">
+        <option value="draft"${post.status !== "published" ? " selected" : ""}>Draft</option>
+        <option value="published"${post.status === "published" ? " selected" : ""}>Published</option>
+      </select>
+    </div>
+    <div class="btn-bar">
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a class="btn" href="/admin/blog">Cancel</a>
+    </div>
+  </form>
+</div>`;
 }
 
 export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
@@ -220,15 +200,20 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
     ).all<{ collection: string; cnt: number }>();
     const counts = new Map(results.map((r) => [r.collection, r.cnt]));
 
-    const rows = COLLECTIONS.map(
-      (name) =>
-        `<tr><td>${esc(name)}</td><td>${counts.get(name) ?? 0}</td><td><a class="btn" href="/admin/collections/${name}">Open</a></td></tr>`,
-    ).join("\n");
+    const tiles = COLLECTIONS.map((name) => {
+      const n = counts.get(name) ?? 0;
+      return `<a class="tile" href="/admin/collections/${name}">
+      <div class="ic">\u{1F4E6}</div>
+      <div class="t">${esc(name)}</div>
+      <div class="d">${n} item${n === 1 ? "" : "s"}</div>
+    </a>`;
+    }).join("\n    ");
 
-    const body = `<h1>Collections</h1>
-    <table><thead><tr><th>Collection</th><th>Items</th><th></th></tr></thead>
-    <tbody>${rows}</tbody></table>`;
-    return c.html(shell("collections", "Collections", body));
+    const body = `<p class="section-title">Collections</p>
+    <div class="tiles">
+    ${tiles}
+    </div>`;
+    return c.html(adminLayout("collections", "Collections", body));
   });
 
   // ---- collections: list one -------------------------------------------
@@ -249,23 +234,32 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
         const title = titleField(data, r.slug ?? `Item #${r.id}`);
         return `<tr>
       <td>${esc(title)}</td>
-      <td><span class="status">${esc(r.status)}</span></td>
-      <td class="actions">
-        <a class="btn ghost" href="/admin/collections/${name}/${r.id}/edit">Edit</a>
-        <form method="post" action="/admin/collections/${name}/${r.id}/delete" onsubmit="return confirm('Delete this item?')">
-          <button type="submit" class="danger">Delete</button>
-        </form>
+      <td><span class="badge badge-${esc(r.status)}">${esc(r.status)}</span></td>
+      <td>
+        <div class="btn-bar">
+          <a class="btn btn-sm" href="/admin/collections/${name}/${r.id}/edit">Edit</a>
+          <form class="inline" method="post" action="/admin/collections/${name}/${r.id}/delete" onsubmit="return confirm('Delete this item?')">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </div>
       </td>
     </tr>`;
       })
       .join("\n");
 
-    const body = `<p class="crumb"><a href="/admin/collections">&larr; Collections</a></p>
-    <h1>${esc(name)}</h1>
-    <p><a class="btn" href="/admin/collections/${name}/new">Add new</a></p>
-    <table><thead><tr><th>Title</th><th>Status</th><th></th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="3">No items yet.</td></tr>`}</tbody></table>`;
-    return c.html(shell("collections", name, body));
+    const list = rows
+      ? `<div class="table-wrap"><table class="table">
+      <thead><tr><th>Title</th><th>Status</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`
+      : `<div class="empty">No items yet.</div>`;
+
+    const body = `<p><a href="/admin/collections">&larr; Collections</a></p>
+    <div class="btn-bar" style="margin-bottom:14px">
+      <a class="btn btn-primary" href="/admin/collections/${name}/new">Add new</a>
+    </div>
+    ${list}`;
+    return c.html(adminLayout("collections", name, body));
   });
 
   // ---- collections: new / edit forms ------------------------------------
@@ -273,10 +267,9 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
   app.get("/admin/collections/:name/new", (c) => {
     const name = c.req.param("name");
     if (!isCollection(name)) return c.notFound();
-    const body = `<p class="crumb"><a href="/admin/collections/${name}">&larr; ${esc(name)}</a></p>
-    <h1>New ${esc(name)} item</h1>
+    const body = `<p><a href="/admin/collections/${name}">&larr; ${esc(name)}</a></p>
     ${collectionForm(name, {})}`;
-    return c.html(shell("collections", `New ${name}`, body));
+    return c.html(adminLayout("collections", `New ${name}`, body));
   });
 
   app.get("/admin/collections/:name/:id/edit", async (c) => {
@@ -300,10 +293,9 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
       status: row.status,
       data: parseData(row.data),
     };
-    const body = `<p class="crumb"><a href="/admin/collections/${name}">&larr; ${esc(name)}</a></p>
-    <h1>Edit ${esc(name)} item</h1>
+    const body = `<p><a href="/admin/collections/${name}">&larr; ${esc(name)}</a></p>
     ${collectionForm(name, item)}`;
-    return c.html(shell("collections", `Edit ${name}`, body));
+    return c.html(adminLayout("collections", `Edit ${name}`, body));
   });
 
   // ---- collections: save / delete ---------------------------------------
@@ -369,29 +361,39 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
       .map(
         (r) => `<tr>
       <td>${esc(r.title)}</td>
-      <td><span class="status">${esc(r.status)}</span></td>
-      <td class="actions">
-        <a class="btn ghost" href="/admin/blog/${r.id}/edit">Edit</a>
-        <form method="post" action="/admin/blog/${r.id}/delete" onsubmit="return confirm('Delete this post?')">
-          <button type="submit" class="danger">Delete</button>
-        </form>
+      <td><span class="badge badge-${esc(r.status)}">${esc(r.status)}</span></td>
+      <td>
+        <div class="btn-bar">
+          <a class="btn btn-sm" href="/admin/blog/${r.id}/edit">Edit</a>
+          <form class="inline" method="post" action="/admin/blog/${r.id}/delete" onsubmit="return confirm('Delete this post?')">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </div>
       </td>
     </tr>`,
       )
       .join("\n");
 
-    const body = `<h1>Blog posts</h1>
-    <p><a class="btn" href="/admin/blog/new">Add new</a> <a class="btn ghost" href="/admin/comments">Comments</a></p>
-    <table><thead><tr><th>Title</th><th>Status</th><th></th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="3">No posts yet.</td></tr>`}</tbody></table>`;
-    return c.html(shell("blog", "Blog", body));
+    const list = rows
+      ? `<div class="table-wrap"><table class="table">
+      <thead><tr><th>Title</th><th>Status</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`
+      : `<div class="empty">No posts yet.</div>`;
+
+    const body = `<div class="btn-bar" style="margin-bottom:14px">
+      <a class="btn btn-primary" href="/admin/blog/new">Add new</a>
+      <a class="btn" href="/admin/comments">Comments</a>
+    </div>
+    ${list}`;
+    return c.html(adminLayout("blog", "Blog", body));
   });
 
   // ---- blog: new / edit forms ---------------------------------------------
 
   app.get("/admin/blog/new", (c) => {
-    const body = `<h1>New post</h1>${blogForm({})}`;
-    return c.html(shell("blog", "New post", body));
+    const body = `${blogForm({})}`;
+    return c.html(adminLayout("blog", "New post", body));
   });
 
   app.get("/admin/blog/:id/edit", async (c) => {
@@ -405,8 +407,8 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
       .first<BlogRow>();
     if (!row) return c.notFound();
 
-    const body = `<h1>Edit post</h1>${blogForm(row)}`;
-    return c.html(shell("blog", "Edit post", body));
+    const body = `${blogForm(row)}`;
+    return c.html(adminLayout("blog", "Edit post", body));
   });
 
   // ---- blog: save / delete -------------------------------------------------
@@ -476,19 +478,27 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
         (r) => `<tr>
       <td>${esc(r.name ?? "")}</td>
       <td>${esc(r.comment ?? "")}</td>
-      <td><span class="status">${esc(r.status)}</span></td>
-      <td class="actions">
-        <form method="post" action="/admin/comments/${r.id}/approve"><button type="submit">Approve</button></form>
-        <form method="post" action="/admin/comments/${r.id}/spam"><button type="submit" class="danger">Spam</button></form>
+      <td><span class="badge badge-${esc(r.status)}">${esc(r.status)}</span></td>
+      <td>
+        <div class="btn-bar">
+          <form class="inline" method="post" action="/admin/comments/${r.id}/approve"><button type="submit" class="btn btn-sm">Approve</button></form>
+          <form class="inline" method="post" action="/admin/comments/${r.id}/spam"><button type="submit" class="btn btn-danger btn-sm">Spam</button></form>
+        </div>
       </td>
     </tr>`,
       )
       .join("\n");
 
-    const body = `<h1>Comments</h1>
-    <table><thead><tr><th>Name</th><th>Comment</th><th>Status</th><th></th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="4">No comments yet.</td></tr>`}</tbody></table>`;
-    return c.html(shell("blog", "Comments", body));
+    const list = rows
+      ? `<div class="table-wrap"><table class="table">
+      <thead><tr><th>Name</th><th>Comment</th><th>Status</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`
+      : `<div class="empty">No comments yet.</div>`;
+
+    const body = `<p><a href="/admin/blog">&larr; Blog</a></p>
+    ${list}`;
+    return c.html(adminLayout("blog", "Comments", body));
   });
 
   app.post("/admin/comments/:id/:action", async (c) => {
