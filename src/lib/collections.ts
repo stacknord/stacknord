@@ -94,6 +94,62 @@ export async function loadBlogPosts(env: Env): Promise<BlogPost[]> {
   return results;
 }
 
+/** Single published post by slug, for the /blog/:slug detail route. Drafts/archived → null (404). */
+export async function loadBlogPostBySlug(env: Env, slug: string): Promise<BlogPost | null> {
+  const row = await env.DB.prepare(
+    "SELECT id,slug,title,excerpt,body,image,author,category,date_label,tags,status,published_at FROM blog_posts WHERE slug=? AND status='published'",
+  )
+    .bind(slug)
+    .first<BlogPost>();
+  return row ?? null;
+}
+
+export type AdjacentPosts = { prev: BlogPost | null; next: BlogPost | null };
+
+/**
+ * Adjacent published posts by published_at, matching blog list order (newest
+ * first): prev = next-newer post (up the list), next = next-older post (down
+ * the list). Either side is null at the boundary (newest/oldest post).
+ */
+export async function loadAdjacentPosts(env: Env, publishedAt: number | null): Promise<AdjacentPosts> {
+  if (publishedAt == null) return { prev: null, next: null };
+  const cols = "id,slug,title,excerpt,body,image,author,category,date_label,tags,status,published_at";
+  const [prevRow, nextRow] = await Promise.all([
+    env.DB.prepare(
+      `SELECT ${cols} FROM blog_posts WHERE status='published' AND published_at > ? ORDER BY published_at ASC LIMIT 1`,
+    )
+      .bind(publishedAt)
+      .first<BlogPost>(),
+    env.DB.prepare(
+      `SELECT ${cols} FROM blog_posts WHERE status='published' AND published_at < ? ORDER BY published_at DESC LIMIT 1`,
+    )
+      .bind(publishedAt)
+      .first<BlogPost>(),
+  ]);
+  return { prev: prevRow ?? null, next: nextRow ?? null };
+}
+
+export type BlogComment = {
+  id: number;
+  post_id: number;
+  parent_id: number | null;
+  name: string | null;
+  email: string | null;
+  comment: string | null;
+  status: string;
+  created_at: number | null;
+};
+
+/** Approved comments for a post, oldest first. No caching - per-post detail traffic is low. */
+export async function loadApprovedComments(env: Env, postId: number): Promise<BlogComment[]> {
+  const { results } = await env.DB.prepare(
+    "SELECT id,post_id,parent_id,name,email,comment,status,created_at FROM blog_comments WHERE post_id=? AND status='approved' ORDER BY created_at",
+  )
+    .bind(postId)
+    .all<BlogComment>();
+  return results;
+}
+
 /** HTML-escape text for safe interpolation into card markup. */
 export function esc(s: string): string {
   return String(s ?? "").replace(/[&<>"']/g, (c) => {
