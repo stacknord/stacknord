@@ -15,7 +15,7 @@
     {
       "binding": "DB",
       "database_name": "stacknord",
-      "database_id": "PLACEHOLDER_SET_IN_TASK_5",
+      "database_id": "9f09e759-aa21-41f6-9591-113890dccc84",
       "preview_database_id": "stacknord-local",
       "migrations_dir": "migrations"
     }
