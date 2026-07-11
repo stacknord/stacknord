@@ -13,7 +13,10 @@
     "db:migrate:remote": "wrangler d1 migrations apply stacknord --remote",
     "seed:build": "node scripts/seed-content.mjs",
     "seed:local": "wrangler d1 execute stacknord --local --file=seed/content.sql",
-    "seed:remote": "wrangler d1 execute stacknord --remote --file=seed/content.sql"
+    "seed:remote": "wrangler d1 execute stacknord --remote --file=seed/content.sql",
+    "seedcol:build": "node scripts/seed-collections.mjs",
+    "seedcol:local": "wrangler d1 execute stacknord --local --file=seed/collections.sql",
+    "seedcol:remote": "wrangler d1 execute stacknord --remote --file=seed/collections.sql"
   },
   "dependencies": {
     "hono": "^4.6.0"
