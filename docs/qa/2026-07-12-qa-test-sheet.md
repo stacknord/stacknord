@@ -146,7 +146,18 @@
 
 ---
 
-## Summary
-- Total: __ · ✅ __ · ❌ __ · ⚠️ __
-- Bugs found: (list)
-- Fixed: (list)
+## Summary (executed 2026-07-12)
+- **Public (A/B/E/F/G/M):** 26 ✅ · 3 ❌ · 3 ⚠️ (⚠️ = verified in code, not exercisable live).
+- **Admin (H/I/J/K/L + inline):** 27 ✅ · 0 ❌.
+- **Browser interactive (C/D + inline UI + forms):** all ✅ — sliders (hero/projects/testimonials/sponsors) init, counters, FAQ accordion toggles, mobile menu opens on inner pages, inline-edit toolbar toggles 59 fields, forms.js wired, zero console errors.
+
+### Bugs found → ALL FIXED
+1. **Dead admin dashboard buttons** (found by user; curl QA missed it — hits routes directly). Dashboard links were `#`. → Fixed: professional redesign, tiles link real routes. Verified: all 6 sections 200.
+2. **A10** — ~12 asset 404s (contact.js, banner-add.jpg, post-6.jpg, /company flag+decorative imgs; never in theme). → Removed dead refs; post-6→post-5; branch flags = emoji. Verified: 0 missing on /company.
+3. **B3** — dead demo links /services/sample + /blog/sample. → Repointed to /services/road-freight + /blog. Verified 200.
+4. **M4** — blank 404 body. → Friendly styled 404 page. Verified: 481-byte body, status 404.
+
+### Not-bugs / deferred
+- F7 draft→404 verified in code (no draft rows live). E9 empty-collection fallback verified in code.
+- `/cdn-cgi/l/email-protection` 404 = Cloudflare zone feature, resolves after custom-domain cutover (Phase 6).
+- Redesign + fixes deployed (version 58252e17). Admin functional QA (27/27) unaffected by the presentation redesign.
