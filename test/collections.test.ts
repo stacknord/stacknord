@@ -1,6 +1,6 @@
 import { env } from "cloudflare:test";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { loadCollection, _resetCollectionsCache } from "../src/lib/collections";
+import { loadCollection, loadBlogPosts, _resetCollectionsCache } from "../src/lib/collections";
 
 describe("loadCollection", () => {
   beforeEach(async () => {
@@ -65,5 +65,52 @@ describe("loadCollection", () => {
 
     const items = await loadCollection(env, "services");
     expect(items[0].data.title).toBe("B");
+  });
+});
+
+describe("loadBlogPosts", () => {
+  beforeEach(async () => {
+    _resetCollectionsCache();
+    await env.DB.prepare("DELETE FROM blog_posts").run();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("returns only published posts, newest first by published_at", async () => {
+    await env.DB.prepare(
+      `INSERT INTO blog_posts (slug,title,status,published_at) VALUES
+       ('older','Older','published',1000),
+       ('newer','Newer','published',2000),
+       ('draft-post','Draft','draft',3000)`,
+    ).run();
+
+    const posts = await loadBlogPosts(env);
+    expect(posts.map((p) => p.slug)).toEqual(["newer", "older"]);
+  });
+
+  it("caches within the TTL window (second call does not see changed rows)", async () => {
+    await env.DB.prepare(
+      "INSERT INTO blog_posts (slug,title,status,published_at) VALUES ('a','A','published',1000)",
+    ).run();
+    await loadBlogPosts(env);
+    await env.DB.prepare("UPDATE blog_posts SET title='B' WHERE slug='a'").run();
+    const posts = await loadBlogPosts(env); // still cached
+    expect(posts[0].title).toBe("A");
+  });
+
+  it("re-queries after the TTL expires", async () => {
+    await env.DB.prepare(
+      "INSERT INTO blog_posts (slug,title,status,published_at) VALUES ('a','A','published',1000)",
+    ).run();
+    await loadBlogPosts(env); // populates cache with 'A'
+    await env.DB.prepare("UPDATE blog_posts SET title='B' WHERE slug='a'").run();
+
+    vi.useFakeTimers();
+    vi.setSystemTime(Date.now() + 31_000); // advance past the 30s TTL
+
+    const posts = await loadBlogPosts(env);
+    expect(posts[0].title).toBe("B");
   });
 });

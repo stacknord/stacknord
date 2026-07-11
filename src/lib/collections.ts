@@ -26,6 +26,7 @@ let cache: Map<string, { at: number; items: Item[] }> | null = null;
 /** Test-only: clear the module cache between tests. */
 export function _resetCollectionsCache() {
   cache = null;
+  blogCache = null;
 }
 
 export async function loadCollection(env: Env, name: string): Promise<Item[]> {
@@ -61,6 +62,36 @@ export async function loadCollection(env: Env, name: string): Promise<Item[]> {
 
   cache.set(name, { at: now, items });
   return items;
+}
+
+export type BlogPost = {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  body: string | null;
+  image: string | null;
+  author: string | null;
+  category: string | null;
+  date_label: string | null;
+  tags: string | null;
+  status: string;
+  published_at: number | null;
+};
+
+let blogCache: { at: number; items: BlogPost[] } | null = null;
+
+/** Blog cards read their own table (blog_posts), not collection_items. */
+export async function loadBlogPosts(env: Env): Promise<BlogPost[]> {
+  const now = Date.now();
+  if (blogCache && now - blogCache.at < TTL_MS) return blogCache.items;
+
+  const { results } = await env.DB.prepare(
+    "SELECT id,slug,title,excerpt,body,image,author,category,date_label,tags,status,published_at FROM blog_posts WHERE status='published' ORDER BY published_at DESC",
+  ).all<BlogPost>();
+
+  blogCache = { at: now, items: results };
+  return results;
 }
 
 /** HTML-escape text for safe interpolation into card markup. */

@@ -1,4 +1,4 @@
-import type { Item } from "./collections";
+import type { Item, BlogPost } from "./collections";
 import { esc } from "./collections";
 
 // Card markup copied verbatim from the theme's service-item card
@@ -17,7 +17,11 @@ import { esc } from "./collections";
 // "<collection>:carousel"; injectLists strips the ":carousel" suffix
 // before querying the DB (see listinject.ts) so both keys read the same
 // underlying collection.
-export const renderCard: Record<string, (i: Item) => string> = {
+// Registry value type is loosened to `any` because blog cards render
+// BlogPost rows (own table), not collection Item rows - one dictionary
+// keyed by data-cms-list name has to hold both shapes; each fn below still
+// declares its real parameter type for internal type-safety.
+export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   services(i: Item): string {
     const title = esc(i.data.title ?? "");
     const body = esc(i.data.body ?? "");
@@ -112,6 +116,107 @@ export const renderCard: Record<string, (i: Item) => string> = {
               <a href="${href}"><img src="${logo}" alt="img" /></a>
             </div>`;
   },
+
+  // faq-accordion markup copied verbatim from faq.html #faq-accordion
+  // .accordion-item. Bootstrap collapse requires unique ids per item -
+  // build them from the row's DB id (guaranteed unique) instead of the
+  // theme's static headingOne/collapseOne strings. `.map(renderCard[name])`
+  // (listinject.ts) calls this with (item, index), so `idx` arrives for
+  // free - used only to keep the first item expanded by default like the
+  // theme markup did, with no engine change needed.
+  faq_items(i: Item, idx?: number): string {
+    const question = esc(i.data.question ?? "");
+    const answer = esc(i.data.answer ?? "");
+    const headingId = `faq-heading-${i.id}`;
+    const collapseId = `faq-collapse-${i.id}`;
+    const isOpen = idx === 0;
+
+    return `<div class="accordion-item">
+              <h2 class="accordion-header" id="${headingId}">
+                <button
+                  class="accordion-button${isOpen ? "" : " collapsed"}"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#${collapseId}"
+                  aria-expanded="${isOpen ? "true" : "false"}"
+                  aria-controls="${collapseId}"
+                >
+                  ${question}
+                </button>
+              </h2>
+              <div
+                id="${collapseId}"
+                class="accordion-collapse collapse${isOpen ? " show" : ""}"
+                aria-labelledby="${headingId}"
+                data-bs-parent="#faq-accordion"
+              >
+                <div class="accordion-body">
+                  <p>
+                    ${answer}
+                  </p>
+                </div>
+              </div>
+            </div>`;
+  },
+
+  // branch-item markup copied verbatim from company.html .branch-wrapper
+  // (only lives on company.html - no other page uses it).
+  branches(i: Item): string {
+    const country = esc(i.data.country ?? "");
+    const address = esc(i.data.address ?? "");
+    const flag = i.image || "/assets/img/germany.png";
+    return `<li class="wow fade-in-bottom" data-wow-delay="100ms">
+              <a href="/contact" class="branch-item">
+                <img src="${flag}" alt="flag" />
+                <h3>${country}</h3>
+                <p>${address}</p>
+              </a>
+            </li>`;
+  },
+
+  // company.html's services section uses .service-card markup, distinct
+  // from the .service-item markup index/about use (T1) - same `services`
+  // collection (":card" suffix stripped for the DB lookup in listinject.ts),
+  // rendered in company's own card style: no icon-box wrapper, no
+  // read-more link (matches company.html verbatim).
+  "services:card"(i: Item): string {
+    const title = esc(i.data.title ?? "");
+    const body = esc(i.data.body ?? "");
+    const image = i.image || "/assets/img/post-1.jpg";
+    const icon = i.data.icon || "logis logis-truck-2";
+    const href = i.data.readMoreHref || (i.slug ? `/services/${i.slug}` : "/services/sample");
+
+    return `<div class="col-lg-4 col-md-6">
+            <div class="service-card wow fade-in-bottom" data-wow-delay="100ms">
+              <div class="service-thumb">
+                <img src="${image}" alt="thumb" />
+              </div>
+              <div class="service-content">
+                <i class="${icon}"></i>
+                <h3><a href="${href}">${title}</a></h3>
+                <p>
+                  ${body}
+                </p>
+              </div>
+            </div>
+          </div>`;
+  },
+
+  // blog cards read blog_posts (own table via loadBlogPosts, see
+  // listinject.ts), not collection_items - BlogPost fields are flat
+  // columns, not a `.data` JSON blob like Item.
+  //
+  // Inner card markup copied verbatim from post-card
+  // (blog-grid.html .grid-post + index.html .blog-section home teaser).
+  // The two pages' wrappers/card classes differ (blog-grid has no `.wow`
+  // reveal, index does) so this gets a second registry entry "blog:card"
+  // (listinject.ts strips the ":card" suffix -> same loadBlogPosts read).
+  blog(i: BlogPost): string {
+    return blogItem(i, `<div class="col-md-6 padding-15">`, `</div>`, "post-card");
+  },
+  "blog:card"(i: BlogPost): string {
+    return blogItem(i, `<div class="col-lg-4 col-md-6">`, `</div>`, "post-card wow fade-in-bottom");
+  },
 };
 
 function projectItem(i: Item, wrapOpen: string, wrapClose: string): string {
@@ -159,6 +264,48 @@ function testimonialItem(i: Item, wrapOpen: string, wrapClose: string): string {
                 </ul>
                 <div class="quote-icon">
                   <i class="fa-sharp fa-solid fa-quote-right"></i>
+                </div>
+              </div>
+            </div>
+          ${wrapClose}`;
+}
+
+function blogItem(i: BlogPost, wrapOpen: string, wrapClose: string, cardClass: string): string {
+  const title = esc(i.title ?? "");
+  const excerpt = esc(i.excerpt ?? "");
+  const author = esc(i.author ?? "");
+  const category = esc(i.category ?? "");
+  const dateLabel = esc(i.date_label ?? "");
+  const image = i.image || "/assets/img/post-1.jpg";
+  const href = i.slug ? `/blog/${i.slug}` : "/blog/sample";
+  // Only the index teaser variant carries the `wow` reveal class - only it
+  // gets the matching data-wow-delay attribute (blog-grid.html's post-card
+  // has neither, per theme markup).
+  const wowAttr = cardClass.includes("wow") ? ` data-wow-delay="100ms"` : "";
+
+  return `${wrapOpen}
+            <div class="${cardClass}"${wowAttr}>
+              <div class="post-thumb">
+                <img src="${image}" alt="post" />
+              </div>
+              <div class="post-content-wrap">
+                <a href="${href}" class="post-date"><time>${dateLabel}</time></a>
+                <ul class="post-meta">
+                  <li>
+                    <i class="fa-regular fa-user"></i><a href="#">${author}</a>
+                  </li>
+                  <li>
+                    <i class="fa-sharp fa-regular fa-bookmark"></i><a href="#">${category}</a>
+                  </li>
+                </ul>
+                <div class="post-content">
+                  <h3>
+                    <a href="${href}" class="hover">${title}</a>
+                  </h3>
+                  <p>
+                    ${excerpt}
+                  </p>
+                  <a href="${href}" class="read-more">Read More</a>
                 </div>
               </div>
             </div>

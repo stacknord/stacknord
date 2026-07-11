@@ -11,6 +11,7 @@ describe("injectLists", () => {
   beforeEach(async () => {
     _resetCollectionsCache();
     await env.DB.prepare("DELETE FROM collection_items").run();
+    await env.DB.prepare("DELETE FROM blog_posts").run();
   });
 
   it("replaces fallback markup with rendered cards, titles escaped", async () => {
@@ -148,6 +149,129 @@ describe("injectLists", () => {
       expect(out).toContain('class="swiper-slide"');
       expect(out).toContain("https://acme.example");
       expect(out).toContain("/img/sponsor-01.png");
+    });
+  });
+
+  describe("faq_items", () => {
+    it("leaves fallback markup when the collection is empty", async () => {
+      const out = await injectLists(res(`<div data-cms-list="faq_items">FALLBACK</div>`), env).text();
+      expect(out).toContain("FALLBACK");
+    });
+
+    it("renders escaped question/answer with unique accordion ids per item, first item expanded", async () => {
+      await env.DB.prepare(
+        `INSERT INTO collection_items (collection,slug,sort_order,data,status) VALUES
+         ('faq_items','q1',1,'{"question":"<b>What</b> is freight?","answer":"Answer one"}','published'),
+         ('faq_items','q2',2,'{"question":"Second question","answer":"Answer two"}','published')`,
+      ).run();
+
+      const out = await injectLists(res(`<div data-cms-list="faq_items">FALLBACK</div>`), env).text();
+      expect(out).not.toContain("FALLBACK");
+      expect(out).toContain("&lt;b&gt;What&lt;/b&gt; is freight?");
+      expect(out).not.toContain("<b>What</b> is freight?");
+      expect(out).toContain("Answer one");
+      expect(out).toContain("Second question");
+
+      // unique ids per item (Bootstrap collapse breaks on duplicate ids)
+      const headingIds = [...out.matchAll(/accordion-header" id="([^"]+)"/g)].map((m) => m[1]);
+      const collapseIds = [...out.matchAll(/data-bs-target="#([^"]+)"/g)].map((m) => m[1]);
+      expect(headingIds.length).toBe(2);
+      expect(new Set(headingIds).size).toBe(2);
+      expect(new Set(collapseIds).size).toBe(2);
+
+      // first item expanded, second collapsed (matches theme default)
+      expect(out).toContain('aria-expanded="true"');
+      expect(out).toContain('aria-expanded="false"');
+      expect(out).toContain("accordion-collapse collapse show");
+    });
+  });
+
+  describe("branches", () => {
+    it("leaves fallback markup when the collection is empty", async () => {
+      const out = await injectLists(res(`<div data-cms-list="branches">FALLBACK</div>`), env).text();
+      expect(out).toContain("FALLBACK");
+    });
+
+    it("renders escaped country/address and the flag image", async () => {
+      await env.DB.prepare(
+        `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+         ('branches','germany',1,'/img/germany.png','{"country":"<b>Germany</b>","address":"123 Main St"}','published')`,
+      ).run();
+
+      const out = await injectLists(res(`<div data-cms-list="branches">FALLBACK</div>`), env).text();
+      expect(out).not.toContain("FALLBACK");
+      expect(out).toContain("&lt;b&gt;Germany&lt;/b&gt;");
+      expect(out).not.toContain("<b>Germany</b>");
+      expect(out).toContain("123 Main St");
+      expect(out).toContain("/img/germany.png");
+    });
+  });
+
+  describe("services:card (company.html variant)", () => {
+    it("leaves fallback markup when the collection is empty", async () => {
+      const out = await injectLists(res(`<div data-cms-list="services:card">FALLBACK</div>`), env).text();
+      expect(out).toContain("FALLBACK");
+    });
+
+    it("renders the .service-card markup (not .service-item), reading the same services collection", async () => {
+      await env.DB.prepare(
+        `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+         ('services','road',1,'/img/road.jpg','{"title":"<i>Road</i> Freight","body":"fast"}','published')`,
+      ).run();
+
+      const out = await injectLists(res(`<div data-cms-list="services:card">FALLBACK</div>`), env).text();
+      expect(out).not.toContain("FALLBACK");
+      expect(out).toContain('class="service-card wow fade-in-bottom"');
+      expect(out).not.toContain('class="service-item');
+      expect(out).toContain("&lt;i&gt;Road&lt;/i&gt; Freight");
+      expect(out).not.toContain("<i>Road</i> Freight");
+      expect(out).toContain("/services/road");
+    });
+  });
+
+  describe("blog", () => {
+    it("leaves fallback markup when there are no published posts", async () => {
+      const out = await injectLists(res(`<div data-cms-list="blog">FALLBACK</div>`), env).text();
+      expect(out).toContain("FALLBACK");
+    });
+
+    it("renders only published posts, newest first, fields escaped, own-table read (not collection_items)", async () => {
+      await env.DB.prepare(
+        `INSERT INTO blog_posts (slug,title,excerpt,image,author,category,date_label,status,published_at) VALUES
+         ('older','Older Post','older excerpt','/img/post-2.jpg','Jane','Logistics','Jan 1 2025','published',1000),
+         ('newer','<b>Newer</b> Post','newer excerpt','/img/post-1.jpg','John','Freight','Jan 10 2025','published',2000),
+         ('draft-post','Draft Post','draft excerpt',NULL,'Jane','Logistics','Jan 5 2025','draft',3000)`,
+      ).run();
+
+      const out = await injectLists(res(`<div data-cms-list="blog">FALLBACK</div>`), env).text();
+      expect(out).not.toContain("FALLBACK");
+      expect(out).not.toContain("Draft Post");
+      expect(out).toContain("&lt;b&gt;Newer&lt;/b&gt; Post");
+      expect(out).not.toContain("<b>Newer</b> Post");
+      expect(out).toContain("/blog/newer");
+      expect(out).toContain("/blog/older");
+      expect(out.indexOf("newer")).toBeLessThan(out.indexOf("older")); // newest first
+      expect(out).toContain('class="post-card"');
+    });
+  });
+
+  describe("blog:card (index.html teaser variant)", () => {
+    it("leaves fallback markup when there are no published posts", async () => {
+      const out = await injectLists(res(`<div data-cms-list="blog:card">FALLBACK</div>`), env).text();
+      expect(out).toContain("FALLBACK");
+    });
+
+    it("renders the wow-reveal teaser card, reading the same blog_posts table", async () => {
+      await env.DB.prepare(
+        `INSERT INTO blog_posts (slug,title,excerpt,author,category,date_label,status,published_at) VALUES
+         ('sample-post','Sample Post','excerpt text','John','Freight','Jan 10 2025','published',1000)`,
+      ).run();
+
+      const out = await injectLists(res(`<div data-cms-list="blog:card">FALLBACK</div>`), env).text();
+      expect(out).not.toContain("FALLBACK");
+      expect(out).toContain('class="post-card wow fade-in-bottom"');
+      expect(out).toContain("/blog/sample-post");
+      expect(out).toContain("Sample Post");
     });
   });
 });
