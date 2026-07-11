@@ -270,7 +270,7 @@
                         <!--Comments-->
 
                         <h3 class="comment-title">Leave a Comment</h3>
-                        <form action="#" method="post" class="comment-form form-horizontal">
+                        <form action="#" method="post" class="comment-form form-horizontal" data-api="/api/comments">
                             <div class="form-group row">
                                 <div class="col-sm-6 padding-15">
                                     <input type="text" id="name" name="name" class="form-control" placeholder="Name*" required>
@@ -281,6 +281,7 @@
                                 <div class="col-md-12 padding-15">
                                     <textarea id="comment" name="comment" cols="30" rows="5" class="form-control comment" placeholder="Your Comment*" required></textarea>
                                 </div>
+                                <input type="hidden" name="post_id" value="">
                                 <div class="col-md-12 padding-15">
                                     <button id="submit" class="default-btn" type="submit">Submit Comment<span></span></button>
                                     <div id="form-messages" class="alert" role="alert"></div>
@@ -348,7 +349,7 @@
                             <div class="widget-title">
                                 <h3 data-cms="global.newsletter.title">Newslatter Signup</h3>
                             </div>
-                            <form action="#" class="subscribe-form" novalidate="true">
+                            <form action="#" class="subscribe-form" novalidate="true" data-api="/api/subscribe">
                                 <div class="mc-fields">
                                     <input class="form-control" type="email" name="EMAIL" placeholder="Your Email" required="">
                                     <input type="hidden" name="action" value="mailchimpsubscribe">
@@ -398,6 +399,7 @@
     <script src="/assets/js/swiper.min.js"></script>
     <script src="/assets/js/wow.min.js"></script>
     <script src="/assets/js/mailchimp.js"></script>
+    <script src="/assets/js/forms.js"></script>
     <script src="/assets/js/main.js"></script>
 
 

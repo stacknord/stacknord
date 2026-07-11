@@ -463,10 +463,11 @@
           <div class="col-lg-6 position-relative">
             <div class="quote-form wow fade-in-bottom" data-wow-delay="100ms">
               <form
-                action="contact.php"
+                action="#"
                 method="post"
                 id="ajax_contact"
                 class="form-horizontal contact-form"
+                data-api="/api/quote"
               >
                 <div class="form-heading mb-30">
                   <h2 data-cms="about.quote.formTitle">Quick Booking</h2>
@@ -872,7 +873,7 @@
                 <div class="widget-title">
                   <h3 data-cms="global.newsletter.title">Newslatter Signup</h3>
                 </div>
-                <form action="#" class="subscribe-form" novalidate="true">
+                <form action="#" class="subscribe-form" novalidate="true" data-api="/api/subscribe">
                   <div class="mc-fields">
                     <input
                       class="form-control"
@@ -939,6 +940,7 @@
     <script src="/assets/js/swiper.min.js"></script>
     <script src="/assets/js/wow.min.js"></script>
     <script src="/assets/js/mailchimp.js"></script>
+    <script src="/assets/js/forms.js"></script>
     <script src="/assets/js/main.js"></script>
   </body>
 </html>

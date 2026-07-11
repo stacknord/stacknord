@@ -1,6 +1,8 @@
 export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
+  RESEND_API_KEY?: string;
+  LEAD_EMAIL?: string;
 }
 
 // Mirrors `Env` onto the ambient `Cloudflare.Env` type (via a distinct alias
