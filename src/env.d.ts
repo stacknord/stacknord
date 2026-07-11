@@ -3,6 +3,9 @@ export interface Env {
   DB: D1Database;
   RESEND_API_KEY?: string;
   LEAD_EMAIL?: string;
+  ADMIN_USERNAME?: string;
+  ADMIN_PASSWORD_HASH?: string;
+  SESSION_SECRET?: string;
 }
 
 // Mirrors `Env` onto the ambient `Cloudflare.Env` type (via a distinct alias

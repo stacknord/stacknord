@@ -3,6 +3,7 @@ import type { Env } from "./env";
 import { registerPages } from "./routes/pages";
 import { registerDetail } from "./routes/detail";
 import { registerApi } from "./routes/api";
+import { registerAdmin } from "./routes/admin";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -12,6 +13,7 @@ registerPages(app);
 // "/blog" (list) route above always wins for the bare path, no collision.
 registerDetail(app);
 registerApi(app);
+registerAdmin(app);
 
 // Non-page, non-API requests → static assets (css/js/img/fonts).
 app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
