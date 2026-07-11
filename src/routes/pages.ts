@@ -3,6 +3,7 @@ import type { Env } from "../env";
 import { html } from "../lib/render";
 import { loadContent } from "../lib/content";
 import { injectContent } from "../lib/inject";
+import type { CmsValue } from "../lib/inject";
 
 import index from "../templates/index.html";
 import about from "../templates/about.html";
@@ -27,7 +28,10 @@ const STATIC_PAGES: Record<string, string> = {
 export function registerPages(app: Hono<{ Bindings: Env }>) {
   for (const [route, template] of Object.entries(STATIC_PAGES)) {
     app.get(route, async (c) => {
-      const content = await loadContent(c.env);
+      // D1 hiccup → empty map → injector leaves theme fallback → site stays up
+      const content = await loadContent(c.env).catch(
+        () => new Map<string, CmsValue>(),
+      );
       return injectContent(html(template), content);
     });
   }
