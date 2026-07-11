@@ -29,6 +29,25 @@ export function _resetCollectionsCache() {
   blogCache = null;
 }
 
+function rowToItem(r: Row): Item {
+  let data: Record<string, any> = {};
+  try {
+    const parsed = JSON.parse(r.data);
+    if (parsed && typeof parsed === "object") data = parsed;
+  } catch {
+    data = {};
+  }
+  return {
+    id: r.id,
+    collection: r.collection,
+    slug: r.slug,
+    sort_order: r.sort_order,
+    image: r.image,
+    data,
+    status: r.status,
+  };
+}
+
 export async function loadCollection(env: Env, name: string): Promise<Item[]> {
   const now = Date.now();
   if (!cache) cache = new Map();
@@ -41,27 +60,26 @@ export async function loadCollection(env: Env, name: string): Promise<Item[]> {
     .bind(name)
     .all<Row>();
 
-  const items: Item[] = results.map((r) => {
-    let data: Record<string, any> = {};
-    try {
-      const parsed = JSON.parse(r.data);
-      if (parsed && typeof parsed === "object") data = parsed;
-    } catch {
-      data = {};
-    }
-    return {
-      id: r.id,
-      collection: r.collection,
-      slug: r.slug,
-      sort_order: r.sort_order,
-      image: r.image,
-      data,
-      status: r.status,
-    };
-  });
+  const items: Item[] = results.map(rowToItem);
 
   cache.set(name, { at: now, items });
   return items;
+}
+
+/**
+ * Single published item by (collection, slug), for the /services/:slug,
+ * /projects/:slug, /team/:slug detail routes. Draft/archived/unknown slug ->
+ * null (404). Not cached (unlike loadCollection) - same call as
+ * loadBlogPostBySlug: per-detail-page traffic is low, and a stale 30s cache
+ * would delay a just-unpublished item's 404.
+ */
+export async function loadCollectionItemBySlug(env: Env, collection: string, slug: string): Promise<Item | null> {
+  const row = await env.DB.prepare(
+    "SELECT id,collection,slug,sort_order,image,data,status FROM collection_items WHERE collection=? AND slug=? AND status='published'",
+  )
+    .bind(collection, slug)
+    .first<Row>();
+  return row ? rowToItem(row) : null;
 }
 
 export type BlogPost = {

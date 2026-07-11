@@ -9,11 +9,16 @@ import {
   loadBlogPostBySlug,
   loadAdjacentPosts,
   loadApprovedComments,
+  loadCollectionItemBySlug,
   esc,
   type BlogPost,
+  type Item,
 } from "../lib/collections";
 
 import blogDetails from "../templates/blog-details.html";
+import serviceDetails from "../templates/service-details.html";
+import projectDetails from "../templates/project-details.html";
+import teamDetails from "../templates/team-details.html";
 
 export function registerDetail(app: Hono<{ Bindings: Env }>) {
   app.get("/blog/:slug", async (c) => {
@@ -37,6 +42,109 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
 
     return injectLists(injectContent(html(blogDetails), content), c.env);
   });
+
+  // /services/:slug, /projects/:slug, /team/:slug - same shape as /blog/:slug:
+  // load the one published collection_items row by slug (404 if missing/draft/
+  // archived), merge globals + item fields, inject, done. No adjacent-post nav
+  // on these three (theme doesn't need it here; unlike blog there's no
+  // published_at ordering on collection_items to build "prev/next" from).
+  app.get("/services/:slug", async (c) => {
+    const item = await loadCollectionItemBySlug(c.env, "services", c.req.param("slug")).catch(() => null);
+    if (!item) return c.text("Not found", 404);
+
+    const globals = await loadContent(c.env).catch(() => new Map<string, CmsValue>());
+    const content = new Map<string, CmsValue>(globals);
+    setServiceFields(content, item);
+
+    return injectLists(injectContent(html(serviceDetails), content), c.env);
+  });
+
+  app.get("/projects/:slug", async (c) => {
+    const item = await loadCollectionItemBySlug(c.env, "projects", c.req.param("slug")).catch(() => null);
+    if (!item) return c.text("Not found", 404);
+
+    const globals = await loadContent(c.env).catch(() => new Map<string, CmsValue>());
+    const content = new Map<string, CmsValue>(globals);
+    setProjectFields(content, item);
+
+    return injectLists(injectContent(html(projectDetails), content), c.env);
+  });
+
+  app.get("/team/:slug", async (c) => {
+    const item = await loadCollectionItemBySlug(c.env, "team_members", c.req.param("slug")).catch(() => null);
+    if (!item) return c.text("Not found", 404);
+
+    const globals = await loadContent(c.env).catch(() => new Map<string, CmsValue>());
+    const content = new Map<string, CmsValue>(globals);
+    setMemberFields(content, item);
+
+    return injectLists(injectContent(html(teamDetails), content), c.env);
+  });
+}
+
+function setServiceFields(content: Map<string, CmsValue>, item: Item) {
+  // service-details.html's page-header h2 is the title slot (same slot
+  // pattern as post.title on blog-details.html), .service-featured-img the
+  // image, and the first paragraph under it the body.
+  content.set("service.title", { value: item.data.title ?? "", type: "text" });
+  content.set("service.body", { value: item.data.body ?? "", type: "richtext" });
+  if (item.image) content.set("service.image", { value: item.image, type: "image" });
+}
+
+function setProjectFields(content: Map<string, CmsValue>, item: Item) {
+  content.set("project.title", { value: item.data.title ?? "", type: "text" });
+  content.set("project.category", { value: item.data.category ?? "", type: "text" });
+  // No "body" field in the seeded projects data (project-item cards only ever
+  // carried category+title+image) - set it anyway so an admin-added
+  // description (Phase 5) renders; empty value = TextHandler leaves the
+  // theme's own placeholder paragraph (fallback proven).
+  content.set("project.body", { value: item.data.body ?? "", type: "richtext" });
+  if (item.image) content.set("project.image", { value: item.image, type: "image" });
+}
+
+function setMemberFields(content: Map<string, CmsValue>, item: Item) {
+  // team-details.html's page-header doubles as the title slot on this theme
+  // (its demo h2 is already a specific "Abraham McGraw", not generic copy
+  // like service/project-details' page-header) - h4 kicker ("Team Details")
+  // has no other per-item slot on this template, so it's repurposed as the
+  // position/role line (kicker-over-heading is a standard hero pattern).
+  content.set("member.name", { value: item.data.name ?? "", type: "text" });
+  content.set("member.position", { value: item.data.position ?? "", type: "text" });
+  if (item.image) content.set("member.photo", { value: item.image, type: "image" });
+  content.set("member.bio", { value: item.data.bio ?? "", type: "richtext" });
+
+  for (const key of ["facebook", "twitter", "instagram", "tiktok"] as const) {
+    const href = item.data[key];
+    if (href) content.set(`member.${key}`, { value: href, type: "url" });
+  }
+
+  // Skill bars are a nested repeating structure (label + %), not a plain
+  // text/image/href slot - render them as one richtext blob replacing
+  // <ul class="skill-wrap">'s inner HTML (same "build the HTML string,
+  // richtext-inject the whole list" trick post.tags already uses below).
+  // No collection_items seeded today carry item.data.skills (theme's demo
+  // team cards never had a skills field to scrape) - until an admin (Phase 5)
+  // adds some, this stays unset and the theme's own two static skill bars
+  // are the fallback.
+  if (Array.isArray(item.data.skills) && item.data.skills.length) {
+    const bars = item.data.skills
+      .map((s: any, idx: number) => {
+        const label = esc(s?.label ?? "");
+        const pct = Math.max(0, Math.min(100, Math.round(Number(s?.percent) || 0)));
+        return `<li class="skill-item">
+              <h4>${label}</h4>
+              <div class="progress-box">
+                <div class="progress">
+                  <div class="progress-bar wow progress-bar-anim" data-wow-delay="${idx * 200}ms" data-wow-duration="2000ms" role="progressbar" style="--progress-bar-count: ${pct}%">
+                    <span>${pct}%</span>
+                  </div>
+                </div>
+              </div>
+            </li>`;
+      })
+      .join("");
+    content.set("member.skills", { value: bars, type: "richtext" });
+  }
 }
 
 function setPostFields(content: Map<string, CmsValue>, post: BlogPost, commentCount: number) {
