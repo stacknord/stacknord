@@ -4,6 +4,7 @@ import { html } from "../lib/render";
 import { loadContent } from "../lib/content";
 import { injectContent } from "../lib/inject";
 import type { CmsValue } from "../lib/inject";
+import { injectLists } from "../lib/listinject";
 
 import index from "../templates/index.html";
 import about from "../templates/about.html";
@@ -32,7 +33,7 @@ export function registerPages(app: Hono<{ Bindings: Env }>) {
       const content = await loadContent(c.env).catch(
         () => new Map<string, CmsValue>(),
       );
-      return injectContent(html(template), content);
+      return injectLists(injectContent(html(template), content), c.env);
     });
   }
 }
