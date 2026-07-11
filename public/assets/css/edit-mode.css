@@ -1,0 +1,179 @@
+/* StackNord inline edit mode (v1). Only ever loaded on a page an
+   authenticated admin is viewing (see src/lib/editmode.ts) - never shipped
+   to an anonymous visitor. Dark, unobtrusive, deliberately separate from the
+   theme's own CSS so it never gets overridden by (or overrides) theme rules. */
+
+#cms-toolbar,
+#cms-toolbar * {
+  box-sizing: border-box;
+}
+
+#cms-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  font: 13px/1.4 system-ui, -apple-system, sans-serif;
+  color: #e2e8f0;
+}
+
+/* The toolbar is always present on an admin's view of a public page, so the
+   page content itself must always make room for it - not just while
+   "Edit mode" is toggled ON. */
+body[data-cms-edit="1"] {
+  padding-top: 44px !important;
+}
+
+#cms-toolbar .cms-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #93c5fd;
+}
+
+#cms-toolbar button,
+#cms-toolbar a#cms-exit {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  background: #334155;
+  color: #e2e8f0;
+  text-decoration: none;
+}
+
+#cms-toolbar button:hover,
+#cms-toolbar a#cms-exit:hover {
+  background: #475569;
+}
+
+#cms-toggle {
+  background: #334155;
+}
+
+body.cms-editing #cms-toggle {
+  background: #2563eb;
+}
+
+body.cms-editing #cms-toggle:hover {
+  background: #1d4ed8;
+}
+
+#cms-save {
+  background: #14532d;
+}
+
+#cms-save:hover:not(:disabled) {
+  background: #166534;
+}
+
+#cms-save:disabled {
+  background: #334155;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+#cms-exit {
+  margin-left: auto;
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid #334155;
+}
+
+#cms-exit:hover {
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+/* Editable-field affordance - only while "Edit mode" is ON, so anonymous
+   visitors (who never get this stylesheet at all) and an admin just
+   browsing with edit mode OFF both see the normal theme, untouched. */
+body.cms-editing [data-cms] {
+  cursor: text;
+  border-radius: 3px;
+  transition: outline-color 0.1s ease, background-color 0.1s ease;
+  outline: 1px dashed transparent;
+  outline-offset: 2px;
+}
+
+body.cms-editing [data-cms]:hover {
+  outline-color: rgba(37, 99, 235, 0.55);
+  background-color: rgba(37, 99, 235, 0.06);
+}
+
+body.cms-editing [data-cms]:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  background-color: rgba(37, 99, 235, 0.1);
+}
+
+body.cms-editing [data-cms-img] {
+  cursor: pointer;
+}
+
+body.cms-editing [data-cms-img]:hover {
+  outline: 2px dashed #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Floating "Change image" badge - positioned in JS (fixed, tracks whichever
+   [data-cms-img] is hovered) rather than inserted into the theme's own DOM,
+   so it never fights the theme's layout/overflow rules. */
+#cms-image-badge {
+  position: fixed;
+  display: none;
+  z-index: 2147483000;
+  font: 12px/1 system-ui, -apple-system, sans-serif;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #f59e0b;
+  color: #1e293b;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+#cms-image-badge:hover {
+  background: #d97706;
+}
+
+#cms-file-input {
+  display: none;
+}
+
+/* Toast */
+#cms-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #14532d;
+  color: #bbf7d0;
+  font: 13px/1.4 system-ui, -apple-system, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+#cms-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#cms-toast.error {
+  background: #7f1d1d;
+  color: #fecaca;
+}

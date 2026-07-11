@@ -5,6 +5,7 @@ import { loadContent } from "../lib/content";
 import { injectContent } from "../lib/inject";
 import type { CmsValue } from "../lib/inject";
 import { injectLists } from "../lib/listinject";
+import { isAdminRequest, injectEditMode } from "../lib/editmode";
 
 import index from "../templates/index.html";
 import about from "../templates/about.html";
@@ -33,7 +34,11 @@ export function registerPages(app: Hono<{ Bindings: Env }>) {
       const content = await loadContent(c.env).catch(
         () => new Map<string, CmsValue>(),
       );
-      return injectLists(injectContent(html(template), content), c.env);
+      let response = injectLists(injectContent(html(template), content), c.env);
+      // Anonymous visitors never reach injectEditMode: no extra script, no
+      // extra CSS, no perf cost. Only a valid sn_admin session gets it.
+      if (await isAdminRequest(c)) response = injectEditMode(response);
+      return response;
     });
   }
 }

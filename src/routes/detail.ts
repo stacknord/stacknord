@@ -5,6 +5,7 @@ import { loadContent } from "../lib/content";
 import { injectContent } from "../lib/inject";
 import type { CmsValue } from "../lib/inject";
 import { injectLists } from "../lib/listinject";
+import { isAdminRequest, injectEditMode } from "../lib/editmode";
 import {
   loadBlogPostBySlug,
   loadAdjacentPosts,
@@ -40,7 +41,9 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
     setAdjacent(content, "prev", adjacent.prev, "Previous", "fa-arrow-left");
     setAdjacent(content, "next", adjacent.next, "Next", "fa-arrow-right");
 
-    return injectLists(injectContent(html(blogDetails), content), c.env);
+    let response = injectLists(injectContent(html(blogDetails), content), c.env);
+    if (await isAdminRequest(c)) response = injectEditMode(response);
+    return response;
   });
 
   // /services/:slug, /projects/:slug, /team/:slug - same shape as /blog/:slug:
@@ -56,7 +59,9 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
     const content = new Map<string, CmsValue>(globals);
     setServiceFields(content, item);
 
-    return injectLists(injectContent(html(serviceDetails), content), c.env);
+    let response = injectLists(injectContent(html(serviceDetails), content), c.env);
+    if (await isAdminRequest(c)) response = injectEditMode(response);
+    return response;
   });
 
   app.get("/projects/:slug", async (c) => {
@@ -67,7 +72,9 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
     const content = new Map<string, CmsValue>(globals);
     setProjectFields(content, item);
 
-    return injectLists(injectContent(html(projectDetails), content), c.env);
+    let response = injectLists(injectContent(html(projectDetails), content), c.env);
+    if (await isAdminRequest(c)) response = injectEditMode(response);
+    return response;
   });
 
   app.get("/team/:slug", async (c) => {
@@ -78,7 +85,9 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
     const content = new Map<string, CmsValue>(globals);
     setMemberFields(content, item);
 
-    return injectLists(injectContent(html(teamDetails), content), c.env);
+    let response = injectLists(injectContent(html(teamDetails), content), c.env);
+    if (await isAdminRequest(c)) response = injectEditMode(response);
+    return response;
   });
 }
 

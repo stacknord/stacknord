@@ -73,17 +73,24 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
   });
 
   app.post("/admin/media", async (c) => {
-    if (!c.env.MEDIA) return c.text("R2 not configured", 500);
+    // ?json=1 -> the inline editor's image-replace flow (edit-mode.js): it
+    // wants the uploaded URL back to set as img.src, not a redirect to the
+    // media-library page. Plain form posts (media-library upload form) keep
+    // the existing redirect.
+    const wantsJson = c.req.query("json") === "1";
+    if (!c.env.MEDIA)
+      return wantsJson ? c.json({ ok: false, error: "R2 not configured" }, 500) : c.text("R2 not configured", 500);
     const body = await c.req.parseBody();
     const file = body["file"];
     if (!(file instanceof File) || file.size === 0)
-      return c.text("No file", 400);
+      return wantsJson ? c.json({ ok: false, error: "No file" }, 400) : c.text("No file", 400);
     // sanitize name; prefix with time so re-uploads don't clobber
     const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, "-").slice(-80);
     const key = `${Date.now()}-${safe}`;
     await c.env.MEDIA.put(key, await file.arrayBuffer(), {
       httpMetadata: { contentType: file.type || "application/octet-stream" },
     });
+    if (wantsJson) return c.json({ ok: true, url: `/media/${key}` }, 200);
     return c.redirect("/admin/media?uploaded=1", 302);
   });
 }
