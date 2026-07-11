@@ -1,0 +1,29 @@
+import type { Hono } from "hono";
+import type { Env } from "../env";
+import { html } from "../lib/render";
+
+import index from "../templates/index.html";
+import about from "../templates/about.html";
+import company from "../templates/company.html";
+import contact from "../templates/contact.html";
+import faq from "../templates/faq.html";
+import projects from "../templates/projects.html";
+import testimonials from "../templates/testimonials.html";
+import blogGrid from "../templates/blog-grid.html";
+
+const STATIC_PAGES: Record<string, string> = {
+  "/": index,
+  "/about": about,
+  "/company": company,
+  "/contact": contact,
+  "/faq": faq,
+  "/projects": projects,
+  "/testimonials": testimonials,
+  "/blog": blogGrid,
+};
+
+export function registerPages(app: Hono<{ Bindings: Env }>) {
+  for (const [route, template] of Object.entries(STATIC_PAGES)) {
+    app.get(route, (c) => html(template));
+  }
+}
