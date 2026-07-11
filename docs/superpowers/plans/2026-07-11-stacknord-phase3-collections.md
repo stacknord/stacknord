@@ -102,6 +102,7 @@ Field lists (from audit) for each renderCard:
 - faq_items: question, answer (accordion item markup; unique ids per index)
 - branches: flagImage, country, address
 - blog cards: image, title, slug→`/blog/{slug}`, excerpt, author, category, date_label
+- **company services** (`company.html` uses `.service-card` markup — DIFFERENT from index/about `.service-item`, done in T1): render the SAME `services` collection in company's card style. Add a `renderCard['services-card']` variant + tag company's services row `data-cms-list="services-card"`, OR give `injectLists` a page/style-aware branch. (index + about services already live from T1.)
 
 - [ ] Step per collection: add renderCard, tag container(s), verify fallback + injection (seed a row, see it), tests for each renderCard escaping. FAQ accordion needs unique `id`/`data-bs-target` per item (use item.id) or Bootstrap collapse breaks — generate unique ids.
 - [ ] `loadBlogPosts(env)` in `collections.ts`: `SELECT ... FROM blog_posts WHERE status='published' ORDER BY published_at DESC`.
