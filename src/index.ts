@@ -4,6 +4,9 @@ import { registerPages } from "./routes/pages";
 import { registerDetail } from "./routes/detail";
 import { registerApi } from "./routes/api";
 import { registerAdmin } from "./routes/admin";
+import { registerAdminContent } from "./routes/admin-content";
+import { registerAdminCollections } from "./routes/admin-collections";
+import { registerAdminLeads } from "./routes/admin-leads";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -14,6 +17,9 @@ registerPages(app);
 registerDetail(app);
 registerApi(app);
 registerAdmin(app);
+registerAdminContent(app);
+registerAdminCollections(app);
+registerAdminLeads(app);
 
 // Non-page, non-API requests → static assets (css/js/img/fonts).
 app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));

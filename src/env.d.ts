@@ -6,6 +6,7 @@ export interface Env {
   ADMIN_USERNAME?: string;
   ADMIN_PASSWORD_HASH?: string;
   SESSION_SECRET?: string;
+  MEDIA?: R2Bucket;
 }
 
 // Mirrors `Env` onto the ambient `Cloudflare.Env` type (via a distinct alias
