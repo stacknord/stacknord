@@ -89,6 +89,8 @@ Hero slides, counters/stats, process steps, marquee items, promo icon blocks, fe
 
 One generic `collection_items` table (JSON `data` per item) avoids table sprawl across 8 collections while keeping queries simple (`WHERE collection = ? ORDER BY sort_order`). Migrations managed via Wrangler D1 migrations.
 
+**Status / visibility (supports the hide-don't-delete rule in §7):** `blog_posts.status` and `collection_items.status` take `published | hidden | archived`; public queries filter `status = 'published'`, admin excludes `archived` from default lists. Per-page visibility is stored as boolean `hidden` flags in the `content` table (keys like `page.about.hidden`); the router and nav renderer treat a hidden page as non-existent publicly while preserving its content. No row is ever hard-deleted from the admin UI — "delete" sets `archived`, restorable from an Archive view.
+
 ---
 
 ## 5. Rendering & caching
@@ -126,10 +128,16 @@ Server-rendered (Hono JSX / HTML templates — no heavy SPA). Sections:
 - **Login** — username + password (hashed, verified in Worker), HMAC-signed httpOnly session cookie.
 - **Site content** — grouped by section (Global, Home, About, Company, Contact, FAQ, …). Text inputs / textareas / rich-text where needed. Live edit of all ~208 fields.
 - **Media** — drag-drop image replace per image slot; uploads to R2; picker reused across fields. Icon fields use an **icon-picker** mapped to the theme's icon-font classes (not image upload).
-- **Collections** — add/edit/delete/reorder for the 8 collections.
-- **Blog** — post list + create/edit (title, slug, cover, rich-text body, category, tags, status draft/publish), comment moderation.
+- **Pages** — Show/Hide toggle per page (**no hard delete** — see visibility rule below).
+- **Collections** — add / edit / reorder / **hide** / archive-with-restore for the 8 collections (no instant hard delete).
+- **Blog** — post list + create/edit (title, slug, cover, rich-text body, category, tags, status draft/published/archived), hide/restore, comment moderation.
 - **Leads inbox** — read + mark contact/quote submissions; newsletter subscriber list export.
 - **Settings** — password change; site-identity fields (unify the currently-inconsistent topbar vs footer phone/email into one source).
+
+### Visibility rule — hide, don't delete (safety by default)
+- **Whole pages are never hard-deletable.** Each page has a `hidden` flag. Hidden ⇒ removed from nav + route returns 404 (or redirect home); content is preserved and restored with one toggle. The site cannot be structurally broken from the admin.
+- **Collection items + blog posts use `status`** for the everyday hide: `published` (live), `hidden` (off the public site, still listed in admin), `archived` (soft-deleted). "Delete" in the UI sets `archived` and moves the item to an **Archive/Trash** view with a **Restore** action — no instant permanent removal. (A permanent purge, if ever needed, is a separate deliberate action from the Archive view.)
+- Public rendering shows only `published` items and non-hidden pages; admin lists default to `published`+`hidden` and expose Archive separately.
 
 ---
 
