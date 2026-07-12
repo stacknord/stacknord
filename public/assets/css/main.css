@@ -3187,3 +3187,6 @@
     font-weight: 700;
     text-decoration: underline;
 }
+
+/* CMS mobile fix: clip stray horizontal overflow (marquee ticker + swiper duplicate slides) so mobile has no sideways scroll. overflow-x:clip does not create a scroll container, so lenis smooth-scroll + sticky/fixed are unaffected. */
+html { overflow-x: clip; }
