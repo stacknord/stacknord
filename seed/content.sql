@@ -9,6 +9,10 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.title','H
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.subtitle','logistics company specializes in managing the
                         transportation <br>storage and distribution of goods.','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.ctaLabel','Book Your Parcel','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.title2','Flaxible Global Quick <br>Logistic
+                        <span>Solution!</span>','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.title3','Global Logistic And <br>Transport <span>Agency!</span>','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.badge','Since 1995','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
                   ><img 
                     class="sh-truck"
@@ -21,6 +25,20 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.body','l
                 storage, and distribution of goods. It offers services such as
                 freight forwarding, warehousing, inventory management, supply
                 chain transportation logistic solutions.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.promo1.title','Real-Time Tracking','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.promo1.body','logistics company specializes in managing the
+                    transportation.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.promo2.title','Global Leaders','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.promo2.body','logistics company specializes in managing the
+                    transportation.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.check1','<i class="fa-solid fa-check"></i>Efficient management of freight
+                transportation','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.check2','<i class="fa-solid fa-check"></i>Specialized transport options
+                for fragile perishable','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.check3','<i class="fa-solid fa-check"></i>Real-time tracking of shipments
+                with updates','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.aboutBtn','More About Us','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.callLabel','Have Any Questions? <span>+1840 8415 2569</span>','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.services.eyebrow','Our Logistics Services!<span class="sh-underline"
               ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
             ></span>','richtext','home');
@@ -28,6 +46,18 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.services.title
             <span class="hl">Shipping!</span>','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.services.subtitle','logistics company specializes in managing the transportation
             <br>storage and distribution of goods.','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.marquee.item1','Global logistics experts','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.marquee.item2','Trusted by all over the world','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.marquee.item3','Cost efficient transportation','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.marquee.item4','Leading global logistic company','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.projects.eyebrow','Discover Our Projects!<span class="sh-underline"
+                ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
+              ></span>','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.projects.title','Optimizing Routes for <br>Faster
+              <span class="hl">Delivery!</span>','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.projects.subtitle','logistics company specializes in managing the transportation
+              <br>storage and distribution of goods.','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.projects.viewAllLabel','View All Projects','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.counter1.label','Distribution Center','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.counter2.label','Years Of Exprience','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.counter3.label','Countries and Regions','text','home');
@@ -40,12 +70,48 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.eyebrow'
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.title','Logistics Redefined <br>For <span class="hl">Tomorrow!</span>','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.subtitle','logistics company specializes in managing the
                 <br>transportation storage, and distribution of goods.','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.promo1.title','Real-Time Tracking','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.promo1.body','logistics company specializes in <br>managing the
+                    transportation.','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.promo2.title','Global Leaders','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.promo2.body','logistics company specializes in <br>managing the
+                    transportation.','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab1.navLabel','Real Time Tracking','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab2.navLabel','Global Operation','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab1.title','Real Time Tracking','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab1.body','logistics company specializes in managing the
+                        transportation.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab1.check1','<i class="fa-solid fa-check"></i>Efficient management
+                          transportation','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab1.check2','<i class="fa-solid fa-check"></i>Specialized transport
+                          options for fragile','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab1.check3','<i class="fa-solid fa-check"></i>Real-time tracking of
+                          shipments','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab1.btnLabel','Discover More','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab2.title','Global Operation','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab2.body','logistics company specializes in managing the
+                        transportation.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab2.check1','<i class="fa-solid fa-check"></i>Efficient management
+                          transportation','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab2.check2','<i class="fa-solid fa-check"></i>Specialized transport
+                          options for fragile','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab2.check3','<i class="fa-solid fa-check"></i>Real-time tracking of
+                          shipments','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab2.btnLabel','Discover More','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.eyebrow','Our Working Process!<span class="sh-underline"
               ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
             ></span>','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.title','How We Deliver <br>Your <span class="hl">Parcel!</span>','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.subtitle','logistics company specializes in managing the transportation
             <br>storage and distribution of goods.','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step1.title','Parcel Register','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step1.body','logistics company specializes in managing transportation.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step2.title','Packaging','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step2.body','logistics company specializes in managing transportation.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step3.title','Parcel In-Transit','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step3.body','logistics company specializes in managing transportation.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step4.title','Deliver Parcel','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step4.body','logistics company specializes in managing transportation.','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.eyebrow','Trusted Global Shipping!<span class="sh-underline"
                   ><img 
                     class="sh-truck"
@@ -55,6 +121,18 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.eyebrow','
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.title','Ensure Safe Transportation<br>Fast Delivery
                 <span class="hl">Service!</span>','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.label','Book Your Parcel','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.promo1.title','Road Freight','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.promo1.body','Logistics company specializes in managing transport.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.promo2.title','Ocean Freight','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.promo2.body','Logistics company specializes in managing transport.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.promo3.title','Air Freight','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.promo3.body','Logistics company specializes in managing transport.','text','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.team.eyebrow','Dedicated Transportation Team<span class="sh-underline"
+              ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
+            ></span>','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.team.title','Deliver Fast <span class="hl">Efficient</span><br>Transportation!','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.team.subtitle','logistics company specializes in managing the transportation
+            <br>storage and distribution of goods.','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.callLabel','Have Any Questions? <span>+1840 8415 2569</span>','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.formTitle','Quick Booking','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.submitLabel','Get Solution','text','home');
@@ -69,8 +147,11 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.blog.eyebrow',
               ></span>','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.blog.title','Find All Our Logistics <br>Insights
               <span class="hl">Here!</span>','richtext','home');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.blog.viewAllLabel','View All Insights','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.about','logistics company specializes in efficient transport
                   warehousing and distribution of goods.','text','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.companyTitle','Company','text','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.touchTitle','Get In Touch','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.address','<span>Address:</span>3770 Hidden Meadow Drive
                       <br>Venturia, ND 58489','richtext','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.phone','<span>Phone:</span>(704) 555-0127','richtext','global');
@@ -102,6 +183,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.header.eyebro
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.header.title','Global logistic and <br>transport <span>agency!</span>','richtext','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.header.subtitle','Our versatile team is built of designers, developers and
             <br>digital marketers who all bring unique experience.','richtext','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.badge','Since 1995','text','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
                   ><img 
                     class="sh-truck"
@@ -114,6 +196,20 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.body','
                 storage, and distribution of goods. It offers services such as
                 freight forwarding, warehousing, inventory management, supply
                 chain transportation logistic solutions.','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.promo1Title','Real-Time Tracking','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.promo1Body','logistics company specializes in managing the
+                    transportation.','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.promo2Title','Global Leaders','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.promo2Body','logistics company specializes in managing the
+                    transportation.','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.check1','<i class="fa-solid fa-check"></i>Efficient management of freight
+                transportation','richtext','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.check2','<i class="fa-solid fa-check"></i>Specialized transport options
+                for fragile perishable','richtext','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.check3','<i class="fa-solid fa-check"></i>Real-time tracking of shipments
+                with updates','richtext','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.moreLabel','More About Us','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.callLabel','Have Any Questions? <span>+1840 8415 2569</span>','richtext','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.services.eyebrow','Our Logistics Services!<span class="sh-underline"
               ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
             ></span>','richtext','about');
@@ -121,6 +217,10 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.services.titl
             <span class="hl">Shipping!</span>','richtext','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.services.subtitle','logistics company specializes in managing the transportation
             <br>storage and distribution of goods.','richtext','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.marquee.item1','Global logistics experts','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.marquee.item2','Trusted by all over the world','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.marquee.item3','Cost efficient transportation','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.marquee.item4','Leading global logistic company','text','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.quote.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
                   ><img 
                     class="sh-truck"
@@ -148,18 +248,34 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.eyebrow',
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.title','Ensure Safe Transportation<br>Fast Delivery
                 <span class="hl">Service!</span>','richtext','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.label','Book Your Parcel','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.ctaPromo.item1Title','Road Freight','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.ctaPromo.item1Body','Logistics company specializes in managing transport.','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.ctaPromo.item2Title','Ocean Freight','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.ctaPromo.item2Body','Logistics company specializes in managing transport.','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.ctaPromo.item3Title','Air Freight','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.ctaPromo.item3Body','Logistics company specializes in managing transport.','text','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.contactTitle','Get In Touch','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.image1','/assets/img/content-bg-1.jpg','image','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.image2','/assets/img/post-2.jpg','image','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.image3','/assets/img/delivery-man.png','image','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.header.bg','','image','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.quote.bg','','image','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.bg','','image','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.moreHref','/about','url','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.href','/contact','url','about');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-details.header.eyebrow','Blog Details','text','blog-details');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.title','Transforming Multi Global <br>Logistics Operations','text','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-details.header.subtitle','Our versatile team is built of designers, developers and <br>digital marketers who all bring unique experience.','richtext','blog-details');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.authorMeta','<i class="fa-regular fa-user"></i>Elliot Alderson','richtext','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.dateMeta','<i class="fa-regular fa-calendar-lines"></i>Jan 10 2025','richtext','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.commentsMeta','<i class="fa-regular fa-message-dots"></i>Comments 0','richtext','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.body','The Logistics transport industry, a cornerstone of the global economy, is a remarkable transformation. More data technological advancements, sustainability initiatives, and evolving consumer demands, the future of construction promises to be more efficient, innovative, and eco-friendly. In this blog post, we’ll explore some of the key trends and innovations in building industrial construction.','richtext','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.body2','Transportation Information Modeling (BIM) is revolutionizing how construction projects are designed, managed, and executed. BIM allows for the creation of detailed digital building construction marketing representations of buildings, facilitating better planning, collaboration, and decision-making.','text','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.quote','<i class="fa-sharp fa-regular fa-quote-right"></i>
+                            The information about package is as important as the <br>delivery of the package itself…<span>Elliot Anderson</span>','richtext','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.body3','Transportation management software is streamlining project planning, scheduling, and resource allocation. These platforms enable real-time collaboration among stakeholders, ensuring that everyone is on the same page. Features like document sharing','text','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.heading1','Future of Transportation:','text','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.body4','Energy efficiency is a top priority in modern construction. Buildings are designed with advanced insulation, energy-efficient windows, and smart HVAC systems to minimize energy consumption. Renewable energy sources, such as solar panels and wind turbines, are also being integrated into building designs to reduce reliance on fossil fuels.','text','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.tags','<li><a href="#">Business</a></li>
                             <li><a href="#">Marketing</a></li>
                             <li><a href="#">Startup</a></li>
@@ -167,6 +283,11 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.tags','<li><a 
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.prevTitle','<span><i class="fa-regular fa-arrow-left"></i>Previous</span>Transforming Multi Global Logistics Operations','richtext','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.nextTitle','<span>Next<i class="fa-regular fa-arrow-right"></i></span>Importance of Logistics in Global National Trade','richtext','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.author','Elliot Alderson','text','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.authorBio','Our versatile team is built of designers, developers and digital marketers who all bring unique experience.','text','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-details.comments.title','Post Comments','text','blog-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-details.commentForm.title','Leave a Comment','text','blog-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.col1Title','Company','text','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.col2Title','Get In Touch','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.image','/assets/img/post-1.jpg','image','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.gallery1','/assets/img/post-1.jpg','image','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.gallery2','/assets/img/post-2.jpg','image','post');
@@ -174,11 +295,20 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.author.photo',
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-details.header.bg','','image','blog-details');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.prevHref','/blog','url','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.nextHref','/blog','url','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.header.eyebrow','Blog Grid','text','blog-grid');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.header.title','News and <span>Insights</span>','richtext','blog-grid');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.header.text','Our versatile team is built of designers, developers and
+            <br>digital marketers who all bring unique experience.','richtext','blog-grid');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.sidebar.categoriesTitle','Categories','text','blog-grid');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.sidebar.recentTitle','Recent Articles','text','blog-grid');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.sidebar.tagsTitle','Tags','text','blog-grid');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.getInTouchTitle','Get In Touch','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.header.bg','','image','blog-grid');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.header.eyebrow','About Company!','text','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.header.title','Global logistic and <br>transport <span>agency!</span>','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.header.subtitle','Our versatile team is built of designers, developers and
             <br>digital marketers who all bring unique experience.','richtext','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.certBadge','100% <span>Trusted Logistics</span>','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
                   ><img 
                     class="sh-truck"
@@ -191,7 +321,17 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.bod
                 storage, and distribution of goods. It offers services such as
                 freight forwarding, warehousing, inventory management, supply
                 chain transportation logistic solutions.','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.check1','<i class="fa-solid fa-check"></i>Efficient management of
+                  freight transportation','richtext','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.check2','<i class="fa-solid fa-check"></i>Specialized transport options
+                  for fragile perishable','richtext','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.check3','<i class="fa-solid fa-check"></i>Real-time tracking of
+                  shipments with updates','richtext','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.check4','<i class="fa-solid fa-check"></i>Optimized freight
+                  transportation management streamling','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.founderName','Félix Thomas <span>Founder</span>','richtext','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.aboutBtn','More About Us','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.callLabel','Have Any Questions? <span>+1840 8415 2569</span>','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.services.eyebrow','Our Logistics Services!<span class="sh-underline"
               ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
             ></span>','richtext','company');
@@ -199,6 +339,10 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.services.ti
             <span class="hl">Shipping!</span>','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.services.subtitle','logistics company specializes in managing the transportation
             <br>storage and distribution of goods.','richtext','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.marquee.item1','Global logistics experts','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.marquee.item2','Trusted by all over the world','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.marquee.item3','Cost efficient transportation','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.marquee.item4','Leading global logistic company','text','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.quote.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
                   ><img 
                     class="sh-truck"
@@ -229,6 +373,11 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.skill.subti
                 storage, and distribution of goods. It offers services such as
                 freight forwarding warehousing inventory transportation
                 management.','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.skill.skill1Label','On Time Delivery','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.skill.skill1Value','85%','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.skill.skill2Label','Real Time Tracking','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.skill.skill2Value','75%','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.skill.quoteBtn','Request a Quote','text','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.branches.eyebrow','Worldwide Branches!<span class="sh-underline"
               ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
             ></span>','richtext','company');
@@ -244,6 +393,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.cta.eyebrow
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.cta.title','Ensure Safe Transportation<br>Fast Delivery
                 <span class="hl">Service!</span>','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.cta.label','Book Your Parcel','text','company');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.linksTitle','Company','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.image1','/assets/img/content-bg-5.jpg','image','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.image2','/assets/img/forklift.png','image','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.founderPhoto','/assets/img/team-4.jpg','image','company');
@@ -287,11 +437,46 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.header.subtitle
             <br>digital marketers who all bring unique experience.','richtext','faq');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.categoriesTitle','Categories','text','faq');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recentTitle','Recent Articles','text','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent1Title','Transforming Multi Global Logistics Operations','text','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent1Date','Jan 10 2025','text','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent2Title','Importance of Logistics in Global National Trade','text','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent2Date','Jan 10 2025','text','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent3Title','Enhancing Supply Chain Visibility Efficiency','text','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent3Date','Jan 10 2025','text','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent4Title','Online Business Impact on Global Logistics','text','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent4Date','Jan 10 2025','text','faq');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.tagsTitle','Tags','text','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent1Img','/assets/img/post-1.jpg','image','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent2Img','/assets/img/post-2.jpg','image','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent3Img','/assets/img/post-3.jpg','image','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.sidebar.recent4Img','/assets/img/post-4.jpg','image','faq');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('faq.header.bg','','image','faq');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.eyebrow','Project Details','text','project');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.title','Your Trusted Path to <br>Global <span>Shipping</span>','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.subtitle','Our versatile team is built of designers, developers and <br>digital marketers who all bring unique experience.','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.heading1','Delivering Beyond Boundaries:','text','project');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.body','logistics company specializes in managing the transportation, storage, and distribution of goods. It offers services such as freight forwarding, warehousing, inventory management, supply chain solutions, and last-mile delivery to streamline.','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.feature1','<i class="fa-solid fa-thumbs-up"></i>Create & save notes with media','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.feature2','<i class="fa-solid fa-thumbs-up"></i>Automatically sync in ultimate time','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.feature3','<i class="fa-solid fa-thumbs-up"></i>Complete note editor with options','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.feature4','<i class="fa-solid fa-thumbs-up"></i>Web clipper extensions','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.feature5','<i class="fa-solid fa-thumbs-up"></i>Create & save notes with media','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.feature6','<i class="fa-solid fa-thumbs-up"></i>Automatically sync in ultimate time','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.feature7','<i class="fa-solid fa-thumbs-up"></i>Complete note editor with options','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.feature8','<i class="fa-solid fa-thumbs-up"></i>Web clipper extensions','richtext','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.body2','Transportation Information Modeling (BIM) is revolutionizing how construction projects are designed, managed, and executed. BIM allows for the creation of detailed digital building construction marketing representations of buildings, facilitating better planning, collaboration, and decision-making.','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.heading2','Solution And Results:','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.body3','Modular and prefabricated construction techniques are gaining traction due to their ability to significantly reduce construction time and cost. By assembling building components off-site in controlled environments.','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.sidebarTitle','Project Details','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.clientLabel','Client Name:','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.clientName','Fiorella Ibáñez','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.categoryLabel','Categories:','text','project');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.category','Logistics','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.costLabel','Project Cost:','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.cost','450000 USD','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.handoverLabel','Handover:','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.handover','Jan 10, 2025','text','project');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.categoriesTitle','Categories','text','project');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.image','/assets/img/post-1.jpg','image','project');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.gallery1','/assets/img/post-1.jpg','image','project');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('project.gallery2','/assets/img/post-2.jpg','image','project');
@@ -309,20 +494,64 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.eyebro
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.title','Ensure Safe Transportation<br>Fast Delivery
                 <span class="hl">Service!</span>','richtext','projects');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.label','Book Your Parcel','text','projects');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.promo.title1','Road Freight','text','projects');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.promo.text1','Logistics company specializes in managing transport.','text','projects');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.promo.title2','Ocean Freight','text','projects');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.promo.text2','Logistics company specializes in managing transport.','text','projects');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.promo.title3','Air Freight','text','projects');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.promo.text3','Logistics company specializes in managing transport.','text','projects');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.header.bg','','image','projects');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.bg','','image','projects');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.href','/contact','url','projects');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.header.eyebrow','Service Details','text','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.title','Your Trusted Path to <br>Global <span>Shipping</span>','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.header.subtitle','Our versatile team is built of designers, developers and
+            <br>digital marketers who all bring unique experience.','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.body.heading1','Delivering Beyond Boundaries:','text','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.body','logistics company specializes in managing the transportation,
                   storage, and distribution of goods. It offers services such as
                   freight forwarding, warehousing, inventory management, supply
                   chain solutions, and last-mile delivery to streamline.','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.features.item1','<i class="fa-solid fa-thumbs-up"></i>Create & save notes
+                      with media','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.features.item2','<i class="fa-solid fa-thumbs-up"></i>Automatically sync in
+                      ultimate time','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.features.item3','<i class="fa-solid fa-thumbs-up"></i>Complete note editor
+                      with options','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.features.item4','<i class="fa-solid fa-thumbs-up"></i>Web clipper
+                      extensions','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.features.item5','<i class="fa-solid fa-thumbs-up"></i>Create & save notes
+                      with media','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.features.item6','<i class="fa-solid fa-thumbs-up"></i>Automatically sync in
+                      ultimate time','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.features.item7','<i class="fa-solid fa-thumbs-up"></i>Complete note editor
+                      with options','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.features.item8','<i class="fa-solid fa-thumbs-up"></i>Web clipper
+                      extensions','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.body.para2','Transportation Information Modeling (BIM) is revolutionizing
+                  how construction projects are designed, managed, and executed.
+                  BIM allows for the creation of detailed digital building
+                  construction marketing representations of buildings,
+                  facilitating better planning, collaboration, and
+                  decision-making.','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.body.heading2','Solution And Results:','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.body.para3','Modular and prefabricated construction techniques are gaining
+                  traction due to their ability to significantly reduce
+                  construction time and cost. By assembling building components
+                  off-site in controlled environments.','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.categoriesTitle','Categories','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recentTitle','Recent Articles','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.tagsTitle','Tags','text','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.image','/assets/img/post-1.jpg','image','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.gallery1','/assets/img/post-1.jpg','image','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.gallery2','/assets/img/post-2.jpg','image','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service-details.header.bg','','image','service-details');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.position','Team Details','text','member');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.name','Abraham <span>McGraw</span>','text','member');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.header.text','Our versatile team is built of designers, developers and <br>digital marketers who all bring unique experience.','richtext','team-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.thumb.badge','100% <span>Trusted Logistics</span>','richtext','team-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.about.eyebrow','Team Details<span class="sh-underline"><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span>','richtext','team-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.about.title','Personal Experience And <br>Overall <span class="hl">Biography!</span>','richtext','team-details');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.bio','Logistics company specializes in managing the distribution of goods. It offers services such as freight forwarding warehousing inventory management supply chain solutions and last-mile delivery to streamline the movement of products from manufacturers to consumers.','richtext','member');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.skills','<li class="skill-item">
                             <h4>On Time Delivery</h4>
@@ -344,6 +573,15 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.skills','<li
                                 </div>
                             </div>
                         </li>','richtext','member');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.joinForm.eyebrow','Send Us Mail<span class="sh-underline"><img src="/assets/img/truck.svg" alt="truck"></span>','richtext','team-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.joinForm.title','Feel free to <span>write</span>','richtext','team-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.joinForm.text','Logistics involves the efficient management and coordination of the movement of goods.','text','team-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.joinForm.submitLabel','Send Massage','text','team-details');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.linkAbout','About Us','text','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.linkCompany','Company','text','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.linkNews','Recent News','text','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.linkFaqs','Help &amp; Faqs','text','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.linkContact','Contact','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.photo','/assets/img/team-1.jpg','image','member');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.joinForm.image','/assets/img/content-bg-1.jpg','image','team-details');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('team-details.header.bg','','image','team-details');
@@ -357,6 +595,12 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.header
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.cta.eyebrow','Trusted Global Shipping!<span class="sh-underline"><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span>','richtext','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.cta.title','Ensure Safe Transportation<br>Fast Delivery <span class="hl">Service!</span>','richtext','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.cta.label','Book Your Parcel','text','testimonials');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.promo1.title','Road Freight','text','testimonials');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.promo1.text','Logistics company specializes in managing transport.','text','testimonials');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.promo2.title','Ocean Freight','text','testimonials');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.promo2.text','Logistics company specializes in managing transport.','text','testimonials');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.promo3.title','Air Freight','text','testimonials');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.promo3.text','Logistics company specializes in managing transport.','text','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.header.bg','','image','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.cta.bg','','image','testimonials');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('testimonials.cta.href','/contact','url','testimonials');

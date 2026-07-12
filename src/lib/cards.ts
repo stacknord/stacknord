@@ -33,14 +33,14 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
     return `<div class="col-lg-4 col-md-6">
             <div class="service-item wow fade-in-bottom" data-wow-delay="100ms">
               <div class="service-thumb">
-                <img src="${image}" alt="thumb" />
+                <img src="${image}" alt="thumb" data-ci-img="services:${i.id}:image" />
               </div>
               <div class="service-content">
                 <div class="service-icon">
                   <i class="${icon}"></i>
                 </div>
-                <h3><a href="${href}">${title}</a></h3>
-                <p>
+                <h3><a href="${href}" data-ci="services:${i.id}:title">${title}</a></h3>
+                <p data-ci="services:${i.id}:body">
                   ${body}
                 </p>
                 <a class="read-more" href="${href}">${readMoreLabel}</a>
@@ -74,7 +74,7 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
     return `<div class="col-lg-3 col-md-6">
             <div class="team-item wow fade-in-bottom" data-wow-delay="100ms">
               <div class="team-thumb">
-                <img src="${photo}" alt="thumb" />
+                <img src="${photo}" alt="thumb" data-ci-img="team_members:${i.id}:image" />
                 <ul class="team-social">
                   <li>
                     <a href="${facebook}"><i class="fa-brands fa-facebook-f"></i></a>
@@ -91,8 +91,8 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
                 </ul>
               </div>
               <div class="team-content">
-                <h4 class="position">${position}</h4>
-                <h3><a href="${href}">${name}</a></h3>
+                <h4 class="position" data-ci="team_members:${i.id}:position">${position}</h4>
+                <h3><a href="${href}" data-ci="team_members:${i.id}:name">${name}</a></h3>
               </div>
             </div>
           </div>`;
@@ -113,7 +113,7 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
     const logo = i.image || "/assets/img/sponsor-01.png";
     const href = i.data.href || "#";
     return `<div class="swiper-slide">
-              <a href="${href}"><img src="${logo}" alt="img" /></a>
+              <a href="${href}"><img src="${logo}" alt="img" data-ci-img="sponsors:${i.id}:image" /></a>
             </div>`;
   },
 
@@ -140,6 +140,7 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
                   data-bs-target="#${collapseId}"
                   aria-expanded="${isOpen ? "true" : "false"}"
                   aria-controls="${collapseId}"
+                  data-ci="faq_items:${i.id}:question"
                 >
                   ${question}
                 </button>
@@ -151,7 +152,7 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
                 data-bs-parent="#faq-accordion"
               >
                 <div class="accordion-body">
-                  <p>
+                  <p data-ci="faq_items:${i.id}:answer">
                     ${answer}
                   </p>
                 </div>
@@ -176,13 +177,13 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
       singapore: "\u{1F1F8}\u{1F1EC}",
     };
     const flagHtml = i.image
-      ? `<img src="${i.image}" alt="flag" />`
-      : `<span class="branch-flag" style="font-size:32px;line-height:1">${FLAG[raw.toLowerCase().trim()] || "\u{1F30D}"}</span>`;
+      ? `<img src="${i.image}" alt="flag" data-ci-img="branches:${i.id}:image" />`
+      : `<span class="branch-flag" style="font-size:32px;line-height:1" data-ci-img="branches:${i.id}:image">${FLAG[raw.toLowerCase().trim()] || "\u{1F30D}"}</span>`;
     return `<li class="wow fade-in-bottom" data-wow-delay="100ms">
               <a href="/contact" class="branch-item">
                 ${flagHtml}
-                <h3>${country}</h3>
-                <p>${address}</p>
+                <h3 data-ci="branches:${i.id}:country">${country}</h3>
+                <p data-ci="branches:${i.id}:address">${address}</p>
               </a>
             </li>`;
   },
@@ -202,12 +203,12 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
     return `<div class="col-lg-4 col-md-6">
             <div class="service-card wow fade-in-bottom" data-wow-delay="100ms">
               <div class="service-thumb">
-                <img src="${image}" alt="thumb" />
+                <img src="${image}" alt="thumb" data-ci-img="services:${i.id}:image" />
               </div>
               <div class="service-content">
                 <i class="${icon}"></i>
-                <h3><a href="${href}">${title}</a></h3>
-                <p>
+                <h3><a href="${href}" data-ci="services:${i.id}:title">${title}</a></h3>
+                <p data-ci="services:${i.id}:body">
                   ${body}
                 </p>
               </div>
@@ -243,12 +244,12 @@ function projectItem(i: Item, wrapOpen: string, wrapClose: string): string {
             <div class="project-item wow fade-in-bottom" data-wow-delay="100ms">
               <div class="project-thumb project-view">
                 <a class="venobox" href="${image}" data-gall="projects"
-                  ><img src="${image}" alt="img"
+                  ><img src="${image}" alt="img" data-ci-img="projects:${i.id}:image"
                 /></a>
               </div>
               <div class="project-content">
-                <a href="${categoryHref}" class="category">${category}</a>
-                <h3><a href="${href}">${title}</a></h3>
+                <a href="${categoryHref}" class="category" data-ci="projects:${i.id}:category">${category}</a>
+                <h3><a href="${href}" data-ci="projects:${i.id}:title">${title}</a></h3>
               </div>
             </div>
           ${wrapClose}`;
@@ -265,13 +266,13 @@ function testimonialItem(i: Item, wrapOpen: string, wrapClose: string): string {
   return `${wrapOpen}
             <div class="testimonial-item">
               <div class="testi-thumb">
-                <img src="${photo}" alt="thumb" />
+                <img src="${photo}" alt="thumb" data-ci-img="testimonials:${i.id}:image" />
               </div>
               <div class="testi-content">
                 <div class="client-info">
-                  <h3>${name} <span>${role}</span></h3>
+                  <h3><span data-ci="testimonials:${i.id}:name">${name}</span> <span data-ci="testimonials:${i.id}:role">${role}</span></h3>
                 </div>
-                <p>${quote}</p>
+                <p data-ci="testimonials:${i.id}:quote">${quote}</p>
                 <ul class="rattings">
                   ${stars}
                 </ul>
@@ -299,7 +300,7 @@ function blogItem(i: BlogPost, wrapOpen: string, wrapClose: string, cardClass: s
   return `${wrapOpen}
             <div class="${cardClass}"${wowAttr}>
               <div class="post-thumb">
-                <img src="${image}" alt="post" />
+                <img src="${image}" alt="post" data-ci-img="blog_posts:${i.id}:image" />
               </div>
               <div class="post-content-wrap">
                 <a href="${href}" class="post-date"><time>${dateLabel}</time></a>
@@ -313,9 +314,9 @@ function blogItem(i: BlogPost, wrapOpen: string, wrapClose: string, cardClass: s
                 </ul>
                 <div class="post-content">
                   <h3>
-                    <a href="${href}" class="hover">${title}</a>
+                    <a href="${href}" class="hover" data-ci="blog_posts:${i.id}:title">${title}</a>
                   </h3>
-                  <p>
+                  <p data-ci="blog_posts:${i.id}:excerpt">
                     ${excerpt}
                   </p>
                   <a href="${href}" class="read-more">Read More</a>

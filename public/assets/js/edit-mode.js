@@ -15,7 +15,8 @@
   "use strict";
   if (!document.body || !document.body.hasAttribute("data-cms-edit")) return;
 
-  var edits = new Map(); // key -> pending value (text/richtext HTML, or image URL)
+  var edits = new Map(); // key -> pending value (text/richtext HTML, or image URL) - static [data-cms] fields
+  var itemEdits = new Map(); // ref ("coll:id:field") -> pending value - dynamic collection-card [data-ci] fields
   var editing = false;
   var hoveredImg = null;
 
@@ -96,7 +97,7 @@
     document.body.classList.toggle("cms-editing", editing);
     toggleBtn.textContent = "Edit mode: " + (editing ? "ON" : "OFF");
 
-    var fields = document.querySelectorAll("[data-cms]");
+    var fields = document.querySelectorAll("[data-cms], [data-ci]");
     for (var i = 0; i < fields.length; i++) {
       if (editing) fields[i].setAttribute("contenteditable", "true");
       else fields[i].removeAttribute("contenteditable");
@@ -112,15 +113,22 @@
 
   function trackField(target) {
     var key = target.getAttribute("data-cms");
-    if (!key) return;
-    edits.set(key, target.innerHTML.trim());
-    updateSaveState();
+    if (key) {
+      edits.set(key, target.innerHTML.trim());
+      updateSaveState();
+      return;
+    }
+    var ref = target.getAttribute("data-ci");
+    if (ref) {
+      itemEdits.set(ref, target.innerHTML.trim());
+      updateSaveState();
+    }
   }
 
   function wireGlobalEvents() {
     document.addEventListener("input", function (ev) {
       if (!editing) return;
-      var target = ev.target.closest && ev.target.closest("[data-cms]");
+      var target = ev.target.closest && ev.target.closest("[data-cms], [data-ci]");
       if (target && target.isContentEditable) trackField(target);
     });
 
@@ -131,7 +139,7 @@
       "blur",
       function (ev) {
         if (!editing) return;
-        var target = ev.target.closest && ev.target.closest("[data-cms]");
+        var target = ev.target.closest && ev.target.closest("[data-cms], [data-ci]");
         if (target && target.isContentEditable) trackField(target);
       },
       true,
@@ -140,18 +148,23 @@
     document.addEventListener("keydown", function (ev) {
       if (ev.key !== "Escape" || !editing) return;
       var active = document.activeElement;
-      if (active && active.hasAttribute && active.hasAttribute("data-cms") && active.isContentEditable) {
+      if (
+        active &&
+        active.hasAttribute &&
+        (active.hasAttribute("data-cms") || active.hasAttribute("data-ci")) &&
+        active.isContentEditable
+      ) {
         active.blur();
       }
     });
 
     // Image/bg hover affordance - delegated at document level (pointerover/out
-    // bubble) rather than one listener per [data-cms-img]/[data-cms-bg], so
-    // images added later (e.g. after a save-triggered re-render) still work
-    // with no re-wiring.
+    // bubble) rather than one listener per [data-cms-img]/[data-cms-bg]/
+    // [data-ci-img], so images added later (e.g. after a save-triggered
+    // re-render) still work with no re-wiring.
     document.addEventListener("pointerover", function (ev) {
       if (!editing) return;
-      var img = ev.target.closest && ev.target.closest("[data-cms-img], [data-cms-bg]");
+      var img = ev.target.closest && ev.target.closest("[data-cms-img], [data-cms-bg], [data-ci-img]");
       if (!img) return;
       hoveredImg = img;
       positionBadge(img);
@@ -162,7 +175,10 @@
       var related = ev.relatedTarget;
       if (related === imageBadge) return; // moving onto the badge - keep it visible
       var stillOverSameImg =
-        related && related.closest && hoveredImg && related.closest("[data-cms-img], [data-cms-bg]") === hoveredImg;
+        related &&
+        related.closest &&
+        hoveredImg &&
+        related.closest("[data-cms-img], [data-cms-bg], [data-ci-img]") === hoveredImg;
       if (stillOverSameImg) return;
       hoveredImg = null;
       imageBadge.style.display = "none";
@@ -207,7 +223,9 @@
         } else {
           imgEl.src = r.data.url;
           var key = imgEl.getAttribute("data-cms-img");
+          var ref = imgEl.getAttribute("data-ci-img");
           if (key) edits.set(key, r.data.url);
+          if (ref) itemEdits.set(ref, r.data.url);
         }
         updateSaveState();
         toastMsg("Image updated – click Save changes");
@@ -220,30 +238,57 @@
   // ---- save ---------------------------------------------------------------
 
   function updateSaveState() {
-    saveBtn.disabled = edits.size === 0;
+    saveBtn.disabled = edits.size === 0 && itemEdits.size === 0;
   }
 
-  function save() {
-    if (edits.size === 0) return;
-    var payload = {
-      edits: Array.from(edits, function (pair) {
-        return { key: pair[0], value: pair[1] };
-      }),
-    };
-    saveBtn.disabled = true;
-    fetch("/admin/inline-save", {
+  // Posts one batch to `url` and rejects if the server didn't confirm ok:true
+  // - shared by both the static [data-cms] save and the collection-card
+  // [data-ci] save below, so a single Save click can fire both without
+  // duplicating the fetch/parse/error-shape boilerplate.
+  function postEdits(url, payload) {
+    return fetch(url, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(payload),
-    })
-      .then(function (res) {
-        return res.json().then(function (data) {
-          return { ok: res.ok, data: data };
-        });
-      })
-      .then(function (r) {
-        if (!r.ok || !r.data || !r.data.ok) throw new Error((r.data && r.data.error) || "Save failed");
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || "Save failed");
+        return data;
+      });
+    });
+  }
+
+  function save() {
+    if (edits.size === 0 && itemEdits.size === 0) return;
+    var tasks = [];
+
+    if (edits.size > 0) {
+      var staticPayload = {
+        edits: Array.from(edits, function (pair) {
+          return { key: pair[0], value: pair[1] };
+        }),
+      };
+      tasks.push(postEdits("/admin/inline-save", staticPayload).then(function (r) {
         edits.clear();
+        return r;
+      }));
+    }
+
+    if (itemEdits.size > 0) {
+      var itemPayload = {
+        edits: Array.from(itemEdits, function (pair) {
+          return { ref: pair[0], value: pair[1] };
+        }),
+      };
+      tasks.push(postEdits("/admin/inline-save-item", itemPayload).then(function (r) {
+        itemEdits.clear();
+        return r;
+      }));
+    }
+
+    saveBtn.disabled = true;
+    Promise.all(tasks)
+      .then(function () {
         toastMsg("Saved ✓");
         updateSaveState();
       })

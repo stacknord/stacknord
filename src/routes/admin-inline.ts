@@ -24,6 +24,21 @@ function isEdit(v: unknown): v is Edit {
   );
 }
 
+type ItemEdit = { ref: string; value: string };
+
+function isItemEdit(v: unknown): v is ItemEdit {
+  return (
+    typeof v === "object" &&
+    v !== null &&
+    typeof (v as Record<string, unknown>).ref === "string" &&
+    typeof (v as Record<string, unknown>).value === "string"
+  );
+}
+
+// blog_posts columns an inline card edit is allowed to touch - anything else
+// (id, slug, status, published_at, ...) is rejected rather than written.
+const BLOG_FIELD_WHITELIST = new Set(["title", "excerpt", "image", "body", "author", "category"]);
+
 export function registerAdminInline(app: Hono<{ Bindings: Env }>) {
   app.post("/admin/inline-save", async (c) => {
     let body: unknown;
@@ -55,4 +70,82 @@ export function registerAdminInline(app: Hono<{ Bindings: Env }>) {
 
     return c.json({ ok: true, count, skipped });
   });
+
+  // Save endpoint for the inline edit markers cards.ts renders onto DYNAMIC
+  // collection cards (data-ci="<coll>:<id>:<field>" / data-ci-img="...:image")
+  // - a sibling to /admin/inline-save above, which only ever touches the
+  // static `content` table. Ref format is "<collection>:<id>:<field>" where
+  // <collection> is either "blog_posts" (own table) or one of the
+  // collection_items collection names (services, projects, team_members,
+  // testimonials, sponsors, faq_items, branches) - field writes are
+  // whitelisted so a crafted ref can't touch an arbitrary column/JSON key.
+  app.post("/admin/inline-save-item", async (c) => {
+    let body: unknown;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ ok: false, error: "invalid JSON body" }, 400);
+    }
+
+    const edits = (body as { edits?: unknown } | null)?.edits;
+    if (!Array.isArray(edits)) {
+      return c.json({ ok: false, error: "edits must be an array" }, 400);
+    }
+
+    const now = Date.now();
+    let count = 0;
+    let skipped = 0;
+    for (const raw of edits) {
+      if (!isItemEdit(raw) || (await applyItemEdit(c.env, raw, now))) count++;
+      else skipped++;
+    }
+
+    return c.json({ ok: true, count, skipped });
+  });
+}
+
+/** Applies one `{ref, value}` item edit. Returns true iff a row was actually written. */
+async function applyItemEdit(env: Env, edit: ItemEdit, now: number): Promise<boolean> {
+  const parts = edit.ref.split(":");
+  if (parts.length !== 3) return false;
+  const [collection, idRaw, field] = parts;
+  const id = Number(idRaw);
+  if (!collection || !field || !Number.isInteger(id) || id <= 0) return false;
+
+  if (collection === "blog_posts") {
+    if (!BLOG_FIELD_WHITELIST.has(field)) return false;
+    const result = await env.DB.prepare(`UPDATE blog_posts SET ${field}=?, updated_at=? WHERE id=?`)
+      .bind(edit.value, now, id)
+      .run();
+    return result.meta.changes > 0;
+  }
+
+  const row = await env.DB.prepare("SELECT data FROM collection_items WHERE collection=? AND id=?")
+    .bind(collection, id)
+    .first<{ data: string }>();
+  if (!row) return false;
+
+  if (field === "image") {
+    const result = await env.DB.prepare("UPDATE collection_items SET image=?, updated_at=? WHERE collection=? AND id=?")
+      .bind(edit.value, now, collection, id)
+      .run();
+    return result.meta.changes > 0;
+  }
+
+  let data: Record<string, unknown>;
+  try {
+    const parsed = JSON.parse(row.data);
+    data = parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    data = {};
+  }
+  // Only an already-present data key can be edited inline - blocks a crafted
+  // ref from injecting a brand-new arbitrary JSON key.
+  if (!Object.prototype.hasOwnProperty.call(data, field)) return false;
+
+  data[field] = edit.value;
+  const result = await env.DB.prepare("UPDATE collection_items SET data=?, updated_at=? WHERE collection=? AND id=?")
+    .bind(JSON.stringify(data), now, collection, id)
+    .run();
+  return result.meta.changes > 0;
 }
