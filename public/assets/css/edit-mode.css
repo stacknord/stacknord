@@ -39,6 +39,9 @@ body[data-cms-edit="1"] {
   #cms-toolbar {
     gap: 6px;
     padding: 0 8px;
+    width: 100vw;
+    max-width: 100vw;
+    overflow: hidden;
   }
   #cms-toolbar .cms-brand {
     display: none;
