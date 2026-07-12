@@ -11,6 +11,14 @@
 // output using Node's `node:crypto` (`pbkdf2Sync`) with the identical
 // algorithm, iteration count, salt length, and key length, so a hash
 // generated on the command line verifies correctly here at runtime.
+//
+// `currentAdminHash` / `setAdminPassword` below let the in-app "Change
+// password" flow (POST /admin/settings/password) rewrite the admin's
+// password hash at runtime by storing it in the D1 `admin` table - a
+// Worker can read/write D1 but cannot rewrite its own `ADMIN_PASSWORD_HASH`
+// secret, so the env secret is kept only as a bootstrap fallback for a
+// fresh deploy that has never had its password changed in-app.
+import type { Env } from "../env";
 
 const PBKDF2_ITERATIONS = 100_000;
 const SALT_BYTES = 16;
@@ -119,6 +127,60 @@ export async function verifyPassword(password: string, stored: string): Promise<
 
   const derived = await pbkdf2(password, salt, iterations, expected.length);
   return constantTimeEqual(derived, expected);
+}
+
+// ---- runtime-changeable admin password (D1-backed, env-secret fallback) --
+
+/**
+ * Resolves the hash to verify a login/password-change attempt against:
+ * the D1 `admin` row for the configured admin username if one exists and
+ * carries a non-empty `password_hash`, otherwise the `ADMIN_PASSWORD_HASH`
+ * bootstrap secret (the value `wrangler secret put` set at deploy time). A
+ * fresh deploy has no `admin` row yet, so every login verifies against the
+ * env secret until `setAdminPassword` writes the first D1 row - from then
+ * on the D1 hash wins.
+ *
+ * Any D1 read failure (missing table in an unmigrated environment, network
+ * error, etc.) is caught and treated identically to "no row yet": falls
+ * back to the env secret rather than locking every admin out because of a
+ * transient D1 problem.
+ */
+export async function currentAdminHash(env: Env): Promise<string | undefined> {
+  const username = env.ADMIN_USERNAME ?? "admin";
+  try {
+    const row = await env.DB.prepare("SELECT password_hash FROM admin WHERE username = ?")
+      .bind(username)
+      .first<{ password_hash: string }>();
+    if (row && typeof row.password_hash === "string" && row.password_hash.length > 0) {
+      return row.password_hash;
+    }
+  } catch {
+    // Fall through to the env fallback below.
+  }
+  return env.ADMIN_PASSWORD_HASH;
+}
+
+/**
+ * Persists a new password hash for `username` to the D1 `admin` table, so
+ * the next login (via `currentAdminHash` above) verifies against it instead
+ * of the env secret. Upserts rather than blindly inserting: the row may
+ * already exist (a previous password change) or may not (first-ever change
+ * since deploy, bootstrapping off the env secret) - either way this call
+ * must succeed exactly once. `created_at` is only meaningful on first
+ * insert; `ON CONFLICT` intentionally leaves an existing row's
+ * `created_at` untouched.
+ *
+ * NOTE: the current `admin` table schema (migrations/0001_init.sql) has no
+ * `email` column, so this upsert only ever writes `username`,
+ * `password_hash`, and `created_at`.
+ */
+export async function setAdminPassword(env: Env, username: string, newHash: string): Promise<void> {
+  await env.DB.prepare(
+    "INSERT INTO admin (username, password_hash, created_at) VALUES (?, ?, ?) " +
+      "ON CONFLICT(username) DO UPDATE SET password_hash = excluded.password_hash",
+  )
+    .bind(username, newHash, Date.now())
+    .run();
 }
 
 // ---- signed session tokens ----------------------------------------------

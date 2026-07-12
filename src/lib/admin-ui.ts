@@ -46,5 +46,7 @@ export function adminLayout(active: string, title: string, body: string): string
   <header class="topbar"><h1>${esc(title)}</h1><span class="who">Signed in as admin</span></header>
   <div class="content">${body}</div>
 </div>
-</div></body></html>`;
+</div>
+<script src="/assets/js/admin-upload.js" defer></script>
+</body></html>`;
 }

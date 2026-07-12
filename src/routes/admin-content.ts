@@ -39,10 +39,11 @@ function fieldHtml(row: ContentRow): string {
   const value = row.value ?? "";
   const name = `f_${row.key}`;
   const isUrlLike = row.type === "image" || row.type === "url";
+  const uploadAttr = row.type === "image" ? " data-upload" : "";
   const input = isUrlLike
-    ? `<input type="url" id="${esc(name)}" name="${esc(name)}" value="${esc(value)}">`
+    ? `<input type="url" id="${esc(name)}" name="${esc(name)}" value="${esc(value)}"${uploadAttr}>`
     : `<textarea id="${esc(name)}" name="${esc(name)}">${esc(value)}</textarea>`;
-  const hint = row.type === "image" ? `<div class="hint">paste image URL; upload coming</div>` : "";
+  const hint = row.type === "image" ? `<div class="hint">paste an image URL, or upload one</div>` : "";
   return `<div class="form-group">
       <label for="${esc(name)}">${esc(humanizeKey(row.key, row.page))} <span class="hint">${esc(row.key)} \u{00B7} ${esc(row.type)}</span></label>
       ${input}

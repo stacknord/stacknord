@@ -181,6 +181,6 @@ describe("GET /admin/settings", () => {
     const body = await res.text();
     expect(body).toContain(TEST_USERNAME);
     expect(body).toContain("leads@example.com");
-    expect(body).toContain("gen-admin-hash.mjs");
+    expect(body).toContain("Change password");
   });
 });

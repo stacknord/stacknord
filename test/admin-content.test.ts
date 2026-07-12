@@ -77,9 +77,11 @@ describe("admin content routes", () => {
     expect(body).toContain("Original &lt;Title&gt;");
     expect(body).not.toContain("Original <Title>");
 
-    // image -> <input type="url"> with the upload-coming hint
-    expect(body).toContain('<input type="url" id="f_global.header.logo" name="f_global.header.logo" value="/assets/img/logo-old.png">');
-    expect(body).toContain("paste image URL; upload coming");
+    // image -> <input type="url" data-upload> (upload button wired by admin-upload.js) with a hint
+    expect(body).toContain(
+      '<input type="url" id="f_global.header.logo" name="f_global.header.logo" value="/assets/img/logo-old.png" data-upload>',
+    );
+    expect(body).toContain("paste an image URL, or upload one");
   });
 
   it("POST /admin/content/save updates only the posted fields and redirects to ?saved=1", async () => {

@@ -12,7 +12,7 @@ import type { Context, Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Env } from "../env";
 import { adminLayout, esc } from "../lib/admin-ui";
-import { signSession, verifyPassword, verifySession } from "../lib/auth";
+import { currentAdminHash, signSession, verifyPassword, verifySession } from "../lib/auth";
 
 const COOKIE_NAME = "sn_admin";
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -113,16 +113,25 @@ export function registerAdmin(app: Hono<{ Bindings: Env }>) {
     const username = typeof body.username === "string" ? body.username : "";
     const password = typeof body.password === "string" ? body.password : "";
 
-    const { ADMIN_USERNAME, ADMIN_PASSWORD_HASH, SESSION_SECRET } = c.env;
-    if (!ADMIN_USERNAME || !ADMIN_PASSWORD_HASH || !SESSION_SECRET) {
+    const { ADMIN_USERNAME, SESSION_SECRET } = c.env;
+    if (!ADMIN_USERNAME || !SESSION_SECRET) {
       // Fails closed: an unconfigured admin login must not be treated as an
       // "always fails, so it's safe" no-op - surface it loudly instead of
       // silently rejecting every login attempt with a generic message.
       return c.html(loginPage("Admin login is not configured."), 500);
     }
 
+    // currentAdminHash() prefers a D1-stored hash (set by the in-app
+    // "Change password" flow) and falls back to the ADMIN_PASSWORD_HASH
+    // bootstrap secret - see src/lib/auth.ts. A missing result here means
+    // neither exists, which is the same "not configured" case as above.
+    const hash = await currentAdminHash(c.env);
+    if (!hash) {
+      return c.html(loginPage("Admin login is not configured."), 500);
+    }
+
     const validUsername = username === ADMIN_USERNAME;
-    const validPassword = await verifyPassword(password, ADMIN_PASSWORD_HASH);
+    const validPassword = await verifyPassword(password, hash);
     if (!validUsername || !validPassword) {
       return c.html(loginPage("Invalid credentials"), 401);
     }

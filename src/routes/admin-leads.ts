@@ -18,6 +18,7 @@ import type { Hono } from "hono";
 import type { Env } from "../env";
 import { esc } from "../lib/collections";
 import { adminLayout } from "../lib/admin-ui";
+import { currentAdminHash, hashPassword, setAdminPassword, verifyPassword } from "../lib/auth";
 
 type SubmissionRow = {
   id: number;
@@ -140,9 +141,31 @@ function subscribersCsv(emails: string[]): string {
   return ["email", ...emails.map(csvField)].join("\r\n") + "\r\n";
 }
 
-// ---- settings (read-only) ---------------------------------------------
+// ---- settings ------------------------------------------------------------
 
-function settingsPage(env: Env): string {
+// Maps a `?pwerr=<code>` query value (set by the redirect at the end of
+// POST /admin/settings/password below) to the message shown in the error
+// banner. An unrecognized code (shouldn't happen outside a hand-edited URL)
+// falls back to a generic message rather than rendering the raw code.
+function pwErrorMessage(code: string): string {
+  switch (code) {
+    case "current":
+      return "Current password is incorrect.";
+    case "short":
+      return "New password must be at least 8 characters.";
+    case "mismatch":
+      return "New password and confirmation do not match.";
+    default:
+      return "Could not change password.";
+  }
+}
+
+function settingsPage(env: Env, opts: { changed?: boolean; errCode?: string } = {}): string {
+  const banner = opts.changed
+    ? `<div class="banner">Password changed.</div>`
+    : opts.errCode
+      ? `<div class="banner err">${esc(pwErrorMessage(opts.errCode))}</div>`
+      : "";
   const body = `<div class="card">
     <h2>Admin account</h2>
     <div class="form-group"><label>Username</label><input type="text" value="${esc(env.ADMIN_USERNAME || "-")}" readonly></div>
@@ -150,8 +173,22 @@ function settingsPage(env: Env): string {
   </div>
   <div class="card">
     <h2>Change password</h2>
-    <p class="desc">Re-run <code>scripts/gen-admin-hash.mjs &lt;newpw&gt;</code> and set the
-    <code>ADMIN_PASSWORD_HASH</code> secret (<code>wrangler secret put</code>) - runtime change coming later.</p>
+    ${banner}
+    <form method="post" action="/admin/settings/password" autocomplete="off">
+      <div class="form-group">
+        <label for="current">Current password</label>
+        <input type="password" id="current" name="current" autocomplete="current-password" required>
+      </div>
+      <div class="form-group">
+        <label for="new">New password</label>
+        <input type="password" id="new" name="new" autocomplete="new-password" minlength="8" required>
+      </div>
+      <div class="form-group">
+        <label for="confirm">Confirm new password</label>
+        <input type="password" id="confirm" name="confirm" autocomplete="new-password" minlength="8" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Change password</button>
+    </form>
   </div>`;
   return adminLayout("settings", "Settings", body);
 }
@@ -191,5 +228,40 @@ export function registerAdminLeads(app: Hono<{ Bindings: Env }>) {
     });
   });
 
-  app.get("/admin/settings", (c) => c.html(settingsPage(c.env)));
+  app.get("/admin/settings", (c) => {
+    const changed = c.req.query("pwchanged") === "1";
+    const errCode = c.req.query("pwerr");
+    return c.html(settingsPage(c.env, { changed, errCode }));
+  });
+
+  // Change-password flow: verifies the submitted `current` password against
+  // whichever hash is authoritative right now (currentAdminHash - D1 if the
+  // admin has changed their password before, else the ADMIN_PASSWORD_HASH
+  // bootstrap secret), then writes the new hash to D1 via setAdminPassword
+  // so the *next* login and password change both pick it up. Every failure
+  // path redirects back to the settings page with a `pwerr` code instead of
+  // rendering the password back into the response - the password itself is
+  // never logged, echoed, or included in the redirect URL.
+  app.post("/admin/settings/password", async (c) => {
+    const body = await c.req.parseBody();
+    const current = typeof body.current === "string" ? body.current : "";
+    const newPassword = typeof body.new === "string" ? body.new : "";
+    const confirm = typeof body.confirm === "string" ? body.confirm : "";
+
+    const hash = await currentAdminHash(c.env);
+    const validCurrent = typeof hash === "string" && (await verifyPassword(current, hash));
+    if (!validCurrent) {
+      return c.redirect("/admin/settings?pwerr=current", 302);
+    }
+    if (newPassword.length < 8) {
+      return c.redirect("/admin/settings?pwerr=short", 302);
+    }
+    if (newPassword !== confirm) {
+      return c.redirect("/admin/settings?pwerr=mismatch", 302);
+    }
+
+    const username = c.env.ADMIN_USERNAME ?? "admin";
+    await setAdminPassword(c.env, username, await hashPassword(newPassword));
+    return c.redirect("/admin/settings?pwchanged=1", 302);
+  });
 }

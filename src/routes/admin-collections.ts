@@ -43,6 +43,10 @@ const COLLECTION_FIELDS: Record<CollectionName, string[]> = {
 // Long-form fields get a <textarea> instead of a single-line <input>.
 const TEXTAREA_FIELDS = new Set(["body", "quote", "answer"]);
 
+// data_* keys whose value is an image URL (hand-seeded fields, case-insensitive)
+// get the upload button too, same as the main `image` column.
+const IMAGE_DATA_KEYS = new Set(["image", "photo", "logo", "flag", "flagimage", "cover", "thumbnail"]);
+
 function str(v: unknown): string {
   return typeof v === "string" ? v.trim() : v == null ? "" : String(v).trim();
 }
@@ -97,9 +101,10 @@ function collectionForm(name: CollectionName, item: CollectionRow): string {
   const fieldInputs = [...fields]
     .map((key) => {
       const val = esc(String(item.data?.[key] ?? ""));
+      const isImg = IMAGE_DATA_KEYS.has(key.toLowerCase());
       const tag = TEXTAREA_FIELDS.has(key)
         ? `<textarea name="data_${esc(key)}">${val}</textarea>`
-        : `<input type="text" name="data_${esc(key)}" value="${val}">`;
+        : `<input type="text" name="data_${esc(key)}" value="${val}"${isImg ? " data-upload" : ""}>`;
       return `<div class="form-group"><label>${esc(friendlyLabel(key))}</label>${tag}</div>`;
     })
     .join("\n    ");
@@ -113,7 +118,7 @@ function collectionForm(name: CollectionName, item: CollectionRow): string {
     </div>
     <div class="form-group">
       <label>Image (URL)</label>
-      <input type="text" name="image" value="${esc(item.image ?? "")}">
+      <input type="text" name="image" value="${esc(item.image ?? "")}" data-upload>
     </div>
     <div class="form-group">
       <label>Status</label>
@@ -169,7 +174,7 @@ function blogForm(post: BlogRow): string {
       <textarea name="body" style="min-height:14rem">${esc(post.body ?? "")}</textarea>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Image (URL)</label><input type="text" name="image" value="${esc(post.image ?? "")}"></div>
+      <div class="form-group"><label>Image (URL)</label><input type="text" name="image" value="${esc(post.image ?? "")}" data-upload></div>
       <div class="form-group"><label>Author</label><input type="text" name="author" value="${esc(post.author ?? "")}"></div>
     </div>
     <div class="form-row">
