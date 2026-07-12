@@ -8,6 +8,7 @@ import { registerAdminContent } from "./routes/admin-content";
 import { registerAdminCollections } from "./routes/admin-collections";
 import { registerAdminLeads } from "./routes/admin-leads";
 import { registerAdminInline } from "./routes/admin-inline";
+import { registerAdminPages } from "./routes/admin-pages";
 import { registerMedia } from "./routes/media";
 
 const app = new Hono<{ Bindings: Env }>();
@@ -23,6 +24,7 @@ registerAdminContent(app);
 registerAdminCollections(app);
 registerAdminLeads(app);
 registerAdminInline(app);
+registerAdminPages(app);
 registerMedia(app);
 
 // Non-page, non-API requests → static assets (css/js/img/fonts).

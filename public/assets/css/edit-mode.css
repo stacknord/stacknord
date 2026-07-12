@@ -32,6 +32,30 @@ body[data-cms-edit="1"] {
   padding-top: 44px !important;
 }
 
+/* Mobile: the toolbar's brand + 3 buttons overflow a phone width. Drop the
+   brand text and let the buttons share the row equally so nothing spills out
+   of the bar. */
+@media (max-width: 560px) {
+  #cms-toolbar {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  #cms-toolbar .cms-brand {
+    display: none;
+  }
+  #cms-toolbar button,
+  #cms-toolbar a#cms-exit {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 6px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+}
+
 #cms-toolbar .cms-brand {
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -115,36 +139,45 @@ body.cms-editing [data-cms]:focus {
   background-color: rgba(37, 99, 235, 0.1);
 }
 
+/* Persistent (not :hover-gated) affordance - hover doesn't exist on touch,
+   so on mobile this dashed outline + the badge below are the ONLY signal an
+   image is editable, and they must show up without a mouse ever entering. */
 body.cms-editing [data-cms-img],
-body.cms-editing [data-cms-bg] {
+body.cms-editing [data-cms-bg],
+body.cms-editing [data-ci-img] {
   cursor: pointer;
-}
-
-body.cms-editing [data-cms-img]:hover,
-body.cms-editing [data-cms-bg]:hover {
-  outline: 2px dashed #f59e0b;
+  outline: 2px dashed rgba(245, 158, 11, 0.65);
   outline-offset: 2px;
 }
 
-/* Floating "Change image" badge - positioned in JS (fixed, tracks whichever
-   [data-cms-img]/[data-cms-bg] is hovered) rather than inserted into the
-   theme's own DOM, so it never fights the theme's layout/overflow rules. */
-#cms-image-badge {
+body.cms-editing [data-cms-img]:hover,
+body.cms-editing [data-cms-bg]:hover,
+body.cms-editing [data-ci-img]:hover {
+  outline-color: #f59e0b;
+}
+
+/* Floating "change" badge - one per editable image, positioned in JS
+   (fixed, tracks that image's rect) rather than inserted into the theme's
+   own DOM, so it never fights the theme's layout/overflow rules. Shown for
+   as long as edit mode is ON (see refreshImageBadges in edit-mode.js), not
+   just while hovered - so it's tappable on mobile. */
+.cms-img-badge {
   position: fixed;
   display: none;
   z-index: 2147483000;
-  font: 12px/1 system-ui, -apple-system, sans-serif;
-  padding: 6px 10px;
+  font: 11px/1 system-ui, -apple-system, sans-serif;
+  padding: 5px 9px;
   border: none;
   border-radius: 6px;
   background: #f59e0b;
   color: #1e293b;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
-#cms-image-badge:hover {
+.cms-img-badge:hover {
   background: #d97706;
 }
 

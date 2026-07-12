@@ -134,10 +134,29 @@ form.inline { display: inline; margin: 0; }
 .media-grid .m .cap { padding: 8px; font-size: 11px; word-break: break-all; }
 .media-grid .m input { font-size: 11px; padding: 4px 6px; }
 
-@media (max-width: 720px) {
+/* Mobile: sidebar collapses to a top bar with wrapping nav pills */
+@media (max-width: 860px) {
   .admin { flex-direction: column; }
-  .sidebar { width: 100%; height: auto; position: static; flex-direction: row; overflow-x: auto; }
-  .nav { flex-direction: row; }
-  .sidebar .brand, .sidebar .foot { display: none; }
+  .sidebar { width: 100%; height: auto; position: static; flex-direction: column; }
+  .sidebar .brand { display: flex; padding: 14px 16px 10px; }
+  .nav { flex-direction: row; flex-wrap: wrap; gap: 6px; padding: 10px 12px; flex: none; }
+  .nav a { flex: 1 1 30%; justify-content: center; text-align: center; padding: 9px 8px; font-size: 12.5px; background: rgba(255, 255, 255, 0.05); }
+  .nav a.active { background: var(--brand); }
+  .nav a .ic { display: none; }
+  .nav .sep { display: none; }
+  .sidebar .foot { display: block; padding: 10px 12px; }
+  .topbar { padding: 12px 16px; }
+  .topbar h1 { font-size: 16px; }
+  .topbar .who { display: none; }
+  .content { padding: 16px 14px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { padding: 16px; }
   .form-row { grid-template-columns: 1fr; }
+  .card { padding: 14px; }
+  table.table { font-size: 12.5px; }
+  table.table th, table.table td { padding: 8px; }
+}
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: 1fr; }
+  .nav a { flex: 1 1 45%; }
 }

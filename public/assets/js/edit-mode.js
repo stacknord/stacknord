@@ -18,10 +18,18 @@
   var edits = new Map(); // key -> pending value (text/richtext HTML, or image URL) - static [data-cms] fields
   var itemEdits = new Map(); // ref ("coll:id:field") -> pending value - dynamic collection-card [data-ci] fields
   var editing = false;
-  var hoveredImg = null;
+  var pendingImg = null; // the [data-cms-img]/[data-cms-bg]/[data-ci-img] el the open file picker will update
 
-  var toolbar, toggleBtn, saveBtn, toast, imageBadge, fileInput;
+  var toolbar, toggleBtn, saveBtn, toast, fileInput;
   var toastTimer = null;
+
+  // Touch-friendly image affordance: one floating "change" badge per editable
+  // image, shown for as long as edit mode is ON (not hover-gated - hover
+  // doesn't exist on touch, so a hover-only popup is untappable on mobile).
+  // Badges live in document.body (position:fixed) so they never touch the
+  // theme's own DOM/layout; positions just track each image's rect.
+  var imageBadges = new Map(); // editable-image element -> its badge button
+  var badgeRAF = null; // rAF handle so scroll/resize reposition at most once/frame
 
   build();
   wireGlobalEvents();
@@ -66,24 +74,13 @@
     toast.id = "cms-toast";
     document.body.appendChild(toast);
 
-    imageBadge = document.createElement("button");
-    imageBadge.type = "button";
-    imageBadge.id = "cms-image-badge";
-    imageBadge.textContent = "Change image";
-    imageBadge.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      if (hoveredImg) fileInput.click();
-    });
-    document.body.appendChild(imageBadge);
-
     fileInput = document.createElement("input");
     fileInput.type = "file";
     fileInput.accept = "image/*";
     fileInput.id = "cms-file-input";
     fileInput.addEventListener("change", function () {
       var file = fileInput.files && fileInput.files[0];
-      var targetImg = hoveredImg;
+      var targetImg = pendingImg;
       fileInput.value = "";
       if (file && targetImg) uploadImage(file, targetImg);
     });
@@ -103,9 +100,11 @@
       else fields[i].removeAttribute("contenteditable");
     }
 
-    if (!editing) {
-      hoveredImg = null;
-      imageBadge.style.display = "none";
+    if (editing) {
+      refreshImageBadges();
+    } else {
+      pendingImg = null;
+      removeAllImageBadges();
     }
   }
 
@@ -158,46 +157,104 @@
       }
     });
 
-    // Image/bg hover affordance - delegated at document level (pointerover/out
-    // bubble) rather than one listener per [data-cms-img]/[data-cms-bg]/
-    // [data-ci-img], so images added later (e.g. after a save-triggered
-    // re-render) still work with no re-wiring.
-    document.addEventListener("pointerover", function (ev) {
-      if (!editing) return;
-      var img = ev.target.closest && ev.target.closest("[data-cms-img], [data-cms-bg], [data-ci-img]");
-      if (!img) return;
-      hoveredImg = img;
-      positionBadge(img);
-    });
-
-    document.addEventListener("pointerout", function (ev) {
-      if (!editing) return;
-      var related = ev.relatedTarget;
-      if (related === imageBadge) return; // moving onto the badge - keep it visible
-      var stillOverSameImg =
-        related &&
-        related.closest &&
-        hoveredImg &&
-        related.closest("[data-cms-img], [data-cms-bg], [data-ci-img]") === hoveredImg;
-      if (stillOverSameImg) return;
-      hoveredImg = null;
-      imageBadge.style.display = "none";
-    });
-
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (hoveredImg) imageBadge.style.display = "none";
+    // Image/bg edit trigger - a direct click/tap opens the file picker
+    // immediately, no hover popup in the way. Delegated at document level
+    // (CAPTURE phase, not bubble) rather than one listener per
+    // [data-cms-img]/[data-cms-bg]/[data-ci-img], so images added later
+    // still work with no re-wiring. Capture matters: it runs BEFORE the
+    // click reaches the image/its <a> ancestor, so stopPropagation actually
+    // stops an enclosing <a> (logo, card link) - and any theme click
+    // handler (lightbox/Swiper) on the image itself - from ever seeing the
+    // click; a bubble-phase listener would fire too late for that (those
+    // ancestor listeners already ran by the time bubbling reaches
+    // document). click fires on tap too, so this works identically on
+    // mobile.
+    document.addEventListener(
+      "click",
+      function (ev) {
+        if (!editing) return;
+        var img = ev.target.closest && ev.target.closest("[data-cms-img], [data-cms-bg], [data-ci-img]");
+        if (!img) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        openImagePicker(img);
       },
       true,
     );
+
+    // Badges are position:fixed and track each image's rect, so they need
+    // repositioning on scroll/resize - throttled to one recompute per frame.
+    window.addEventListener("scroll", scheduleBadgeReposition, true);
+    window.addEventListener("resize", scheduleBadgeReposition);
   }
 
-  function positionBadge(imgEl) {
+  function openImagePicker(imgEl) {
+    pendingImg = imgEl;
+    fileInput.click();
+  }
+
+  // Creates (once) + (re)positions the floating "change" badge for every
+  // editable image/bg currently in the DOM. Re-run on scroll/resize so
+  // badges stay pinned to their image, and safe to call repeatedly (skips
+  // elements that already have a badge; drops badges for removed elements).
+  function refreshImageBadges() {
+    var targets = document.querySelectorAll("[data-cms-img], [data-cms-bg], [data-ci-img]");
+    for (var i = 0; i < targets.length; i++) {
+      if (!imageBadges.has(targets[i])) imageBadges.set(targets[i], makeImageBadge(targets[i]));
+    }
+    imageBadges.forEach(function (badge, el) {
+      if (!el.isConnected) {
+        badge.parentNode && badge.parentNode.removeChild(badge);
+        imageBadges.delete(el);
+        return;
+      }
+      positionImageBadge(el, badge);
+    });
+  }
+
+  function makeImageBadge(imgEl) {
+    var badge = document.createElement("button");
+    badge.type = "button";
+    badge.className = "cms-img-badge";
+    badge.textContent = "\u{1F4F7} change";
+    badge.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      openImagePicker(imgEl);
+    });
+    document.body.appendChild(badge);
+    return badge;
+  }
+
+  function positionImageBadge(imgEl, badge) {
     var rect = imgEl.getBoundingClientRect();
-    imageBadge.style.top = Math.max(4, rect.top + 8) + "px";
-    imageBadge.style.left = rect.left + 8 + "px";
-    imageBadge.style.display = "block";
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var onScreen = rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.right > 0 && rect.top < vh && rect.left < vw;
+    if (!onScreen) {
+      badge.style.display = "none";
+      return;
+    }
+    badge.style.display = "block";
+    var top = Math.max(4, rect.top + 6);
+    var left = Math.min(Math.max(4, rect.right - badge.offsetWidth - 6), vw - badge.offsetWidth - 4);
+    badge.style.top = top + "px";
+    badge.style.left = left + "px";
+  }
+
+  function removeAllImageBadges() {
+    imageBadges.forEach(function (badge) {
+      badge.parentNode && badge.parentNode.removeChild(badge);
+    });
+    imageBadges.clear();
+  }
+
+  function scheduleBadgeReposition() {
+    if (!editing || badgeRAF) return;
+    badgeRAF = requestAnimationFrame(function () {
+      badgeRAF = null;
+      refreshImageBadges();
+    });
   }
 
   // ---- image upload -------------------------------------------------------

@@ -6,6 +6,7 @@ import { injectContent } from "../lib/inject";
 import type { CmsValue } from "../lib/inject";
 import { injectLists } from "../lib/listinject";
 import { isAdminRequest, injectEditMode } from "../lib/editmode";
+import { hiddenPages, injectNavHide } from "../lib/pagevis";
 import {
   loadBlogPostBySlug,
   loadAdjacentPosts,
@@ -30,10 +31,11 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
     // D1 hiccup on any of these → empty/blank → injector leaves theme
     // fallback (page-header stub text, static demo comments) so the page
     // still renders instead of 500ing.
-    const [globals, adjacent, comments] = await Promise.all([
+    const [globals, adjacent, comments, hidden] = await Promise.all([
       loadContent(c.env).catch(() => new Map<string, CmsValue>()),
       loadAdjacentPosts(c.env, post.published_at).catch(() => ({ prev: null, next: null })),
       loadApprovedComments(c.env, post.id).catch(() => []),
+      hiddenPages(c.env).catch(() => new Set<string>()),
     ]);
 
     const content = new Map<string, CmsValue>(globals);
@@ -41,7 +43,7 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
     setAdjacent(content, "prev", adjacent.prev, "Previous", "fa-arrow-left");
     setAdjacent(content, "next", adjacent.next, "Next", "fa-arrow-right");
 
-    let response = injectLists(injectContent(html(blogDetails), content), c.env);
+    let response = injectNavHide(injectLists(injectContent(html(blogDetails), content), c.env), hidden);
     // Fill the comment form's hidden post_id so a submitted comment binds to
     // THIS post (otherwise /api/comments rejects with "post_id required").
     response = new HTMLRewriter()
@@ -65,10 +67,11 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
     if (!item) return c.text("Not found", 404);
 
     const globals = await loadContent(c.env).catch(() => new Map<string, CmsValue>());
+    const hidden = await hiddenPages(c.env).catch(() => new Set<string>());
     const content = new Map<string, CmsValue>(globals);
     setServiceFields(content, item);
 
-    let response = injectLists(injectContent(html(serviceDetails), content), c.env);
+    let response = injectNavHide(injectLists(injectContent(html(serviceDetails), content), c.env), hidden);
     if (await isAdminRequest(c)) response = injectEditMode(response);
     return response;
   });
@@ -78,10 +81,11 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
     if (!item) return c.text("Not found", 404);
 
     const globals = await loadContent(c.env).catch(() => new Map<string, CmsValue>());
+    const hidden = await hiddenPages(c.env).catch(() => new Set<string>());
     const content = new Map<string, CmsValue>(globals);
     setProjectFields(content, item);
 
-    let response = injectLists(injectContent(html(projectDetails), content), c.env);
+    let response = injectNavHide(injectLists(injectContent(html(projectDetails), content), c.env), hidden);
     if (await isAdminRequest(c)) response = injectEditMode(response);
     return response;
   });
@@ -91,10 +95,11 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
     if (!item) return c.text("Not found", 404);
 
     const globals = await loadContent(c.env).catch(() => new Map<string, CmsValue>());
+    const hidden = await hiddenPages(c.env).catch(() => new Set<string>());
     const content = new Map<string, CmsValue>(globals);
     setMemberFields(content, item);
 
-    let response = injectLists(injectContent(html(teamDetails), content), c.env);
+    let response = injectNavHide(injectLists(injectContent(html(teamDetails), content), c.env), hidden);
     if (await isAdminRequest(c)) response = injectEditMode(response);
     return response;
   });

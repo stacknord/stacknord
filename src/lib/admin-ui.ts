@@ -14,6 +14,7 @@ const NAV: { key: string; href: string; ic: string; label: string }[] = [
   { key: "content", href: "/admin/content", ic: "\u{1F4DD}", label: "Content" },
   { key: "collections", href: "/admin/collections", ic: "\u{1F4E6}", label: "Collections" },
   { key: "blog", href: "/admin/blog", ic: "\u{270D}\u{FE0F}", label: "Blog" },
+  { key: "pages", href: "/admin/pages", ic: "\u{1F4C4}", label: "Pages" },
   { key: "media", href: "/admin/media", ic: "\u{1F5BC}\u{FE0F}", label: "Media" },
   { key: "leads", href: "/admin/leads", ic: "\u{1F4E5}", label: "Leads" },
   { key: "settings", href: "/admin/settings", ic: "\u{2699}\u{FE0F}", label: "Settings" },
