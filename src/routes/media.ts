@@ -54,6 +54,9 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
     const brochure = await c.env.MEDIA.head(BROCHURE_KEY);
     const list = await c.env.MEDIA.list({ limit: 200 });
     const cards = list.objects
+      // site/* holds managed files (the brochure PDF) - not images, managed by
+      // their own card above, so keep them out of the image grid + its Delete.
+      .filter((o) => !o.key.startsWith("site/"))
       .sort((a, b) => (a.uploaded < b.uploaded ? 1 : -1))
       .map((o) => {
         const url = `/media/${o.key}`;
@@ -67,17 +70,20 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
       .join("");
     const body = `${banner}
 <div class="card">
-  <h3>Site PDF (Download button on website)</h3>
-  <p class="hint">${brochure ? "A brochure is uploaded." : "No brochure uploaded yet."} Visitors download this via the button in the site header.</p>
+  <h2>\u{1F4C4} Website Brochure (PDF)</h2>
+  <p class="desc">This is the PDF visitors get from the <b>Download Brochure</b> button in the site header.
+  ${brochure ? `Current: <a href="/download/brochure" target="_blank">view the uploaded PDF</a>.` : "No PDF uploaded yet — the header button will show an error until one is uploaded."}</p>
   <form method="post" action="/admin/media/brochure" enctype="multipart/form-data">
     <div class="form-group"><input type="file" name="file" accept="application/pdf" required></div>
-    <button class="btn btn-primary" type="submit">Upload</button>
+    <button class="btn btn-primary" type="submit">${brochure ? "Replace PDF" : "Upload PDF"}</button>
+    <p class="hint">Pick a new PDF and click ${brochure ? "Replace" : "Upload"} — the website button updates instantly.</p>
   </form>
 </div>
 <div class="card">
+  <h2>\u{1F5BC}\u{FE0F} Images</h2>
   <form method="post" action="/admin/media" enctype="multipart/form-data">
     <div class="form-group"><input type="file" name="file" accept="image/*" required></div>
-    <button class="btn btn-primary" type="submit">Upload</button>
+    <button class="btn btn-primary" type="submit">Upload image</button>
     <p class="hint">Upload an image, then click its URL to copy it and paste into any image field in Content/Collections.</p>
   </form>
 </div>
