@@ -333,6 +333,9 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.image','/asset
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.gallery1','/assets/img/post-1.jpg','image','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.gallery2','/assets/img/post-2.jpg','image','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.author.photo','/assets/img/team-1.jpg','image','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.comments.avatar1','/assets/img/comment-1.jpg','image','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.comments.avatar2','/assets/img/comment-2.jpg','image','post');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.comments.avatar3','/assets/img/comment-3.jpg','image','post');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-details.header.bg','','image','blog-details');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-details.deco.mapPattern','','image','blog-details');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('post.prevHref','/blog','url','post');
@@ -345,6 +348,10 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.sidebar.c
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.sidebar.recentTitle','Recent Articles','text','blog-grid');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.sidebar.tagsTitle','Tags','text','blog-grid');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.getInTouchTitle','Get In Touch','text','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent1Img','/assets/img/post-1.jpg','image','blog');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent2Img','/assets/img/post-2.jpg','image','blog');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent3Img','/assets/img/post-3.jpg','image','blog');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent4Img','/assets/img/post-4.jpg','image','blog');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.header.bg','','image','blog-grid');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.deco.mapPattern','','image','blog-grid');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.header.eyebrow','About Company!','text','company');
@@ -602,6 +609,10 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.tag
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.image','/assets/img/post-1.jpg','image','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.gallery1','/assets/img/post-1.jpg','image','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.gallery2','/assets/img/post-2.jpg','image','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent1Img','/assets/img/post-1.jpg','image','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent2Img','/assets/img/post-2.jpg','image','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent3Img','/assets/img/post-3.jpg','image','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent4Img','/assets/img/post-4.jpg','image','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service-details.header.bg','','image','service-details');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.deco.mapPattern','','image','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('member.position','Team Details','text','member');
