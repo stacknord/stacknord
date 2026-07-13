@@ -123,7 +123,8 @@ describe("inline edit mode", () => {
       expect(row?.updated_at).toBeGreaterThan(0);
     });
 
-    it("skips a key with no matching content row instead of inserting one", async () => {
+    it("upserts a key with no matching content row (needed for hide.* flags, which are always new)", async () => {
+      await env.DB.prepare("DELETE FROM content WHERE key='no.such.key'").run();
       const cookie = await loginCookie();
       const res = await SELF.fetch("https://x.com/admin/inline-save", {
         method: "POST",
@@ -131,10 +132,12 @@ describe("inline edit mode", () => {
         body: JSON.stringify({ edits: [{ key: "no.such.key", value: "x" }] }),
       });
       const data = await res.json();
-      expect(data).toMatchObject({ ok: true, count: 0, skipped: 1 });
+      expect(data).toMatchObject({ ok: true, count: 1, skipped: 0 });
 
-      const row = await env.DB.prepare("SELECT * FROM content WHERE key='no.such.key'").first();
-      expect(row).toBeNull();
+      const row = await env.DB.prepare("SELECT value FROM content WHERE key='no.such.key'").first<{ value: string }>();
+      expect(row?.value).toBe("x");
+
+      await env.DB.prepare("DELETE FROM content WHERE key='no.such.key'").run();
     });
 
     it("rejects a body whose edits field isn't an array (400)", async () => {

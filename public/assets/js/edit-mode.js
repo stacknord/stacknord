@@ -31,6 +31,35 @@
   var imageBadges = new Map(); // editable-image element -> its badge button
   var badgeRAF = null; // rAF handle so scroll/resize reposition at most once/frame
 
+  // Same floating-badge idea, reused for [data-cms-icon] elements: a "hide"
+  // badge (all editable types) plus, for images/icons which have no
+  // contenteditable focus of their own, their own hide badge next to the
+  // existing change/pick badge.
+  var hideBadges = new Map(); // editable element -> its hide badge button
+
+  // Theme's logis icon set (grepped from logistic-icons.min.css) plus a
+  // handful of common fontawesome ones already used in the theme markup.
+  // Hardcoded per ponytail: no runtime CSS parsing, this list is static.
+  var ICON_CLASSES = [
+    "logis logis-airplane-flying", "logis logis-airport", "logis logis-baggage",
+    "logis logis-bicycle", "logis logis-bus", "logis logis-bus-1",
+    "logis logis-captain", "logis logis-compass", "logis logis-container",
+    "logis logis-crane", "logis logis-cruise", "logis logis-delivery",
+    "logis logis-employee", "logis logis-forklift", "logis logis-fragile",
+    "logis logis-fragile-1", "logis logis-helicopter", "logis logis-loader",
+    "logis logis-locomotive", "logis logis-map", "logis logis-map-1",
+    "logis logis-motorcycle", "logis logis-package", "logis logis-package-1",
+    "logis logis-railway", "logis logis-route", "logis logis-route-1",
+    "logis logis-scooter", "logis logis-train", "logis logis-truck",
+    "logis logis-truck-1", "logis logis-truck-2", "logis logis-truck-3",
+    "logis logis-van", "logis logis-worldwide",
+    "fa fa-solid fa-phone", "fa fa-solid fa-envelope", "fa fa-solid fa-check",
+    "fa fa-solid fa-star", "fa fa-solid fa-location-dot",
+  ];
+
+  var iconPicker = null; // built once, reused
+  var pendingIcon = null; // the [data-cms-icon] el the open picker will update
+
   build();
   wireGlobalEvents();
 
@@ -64,8 +93,16 @@
     exit.href = "/admin";
     exit.textContent = "Exit to admin";
 
+    var hideBtn = document.createElement("button");
+    hideBtn.type = "button";
+    hideBtn.id = "cms-hide-field";
+    hideBtn.textContent = "\u{1F648} Hide element";
+    hideBtn.title = "Hides the text field you last clicked/focused";
+    hideBtn.addEventListener("click", hideFocusedField);
+
     toolbar.appendChild(brand);
     toolbar.appendChild(toggleBtn);
+    toolbar.appendChild(hideBtn);
     toolbar.appendChild(saveBtn);
     toolbar.appendChild(exit);
     document.body.appendChild(toolbar);
@@ -102,9 +139,12 @@
 
     if (editing) {
       refreshImageBadges();
+      refreshHideBadges();
     } else {
       pendingImg = null;
       removeAllImageBadges();
+      removeAllHideBadges();
+      closeIconPicker();
     }
   }
 
@@ -146,6 +186,10 @@
 
     document.addEventListener("keydown", function (ev) {
       if (ev.key !== "Escape" || !editing) return;
+      if (iconPicker && iconPicker.classList.contains("open")) {
+        closeIconPicker();
+        return;
+      }
       var active = document.activeElement;
       if (
         active &&
@@ -156,6 +200,19 @@
         active.blur();
       }
     });
+
+    // Click-outside closes the icon picker (but not a click on the icon
+    // element itself, which is what opened it).
+    document.addEventListener(
+      "click",
+      function (ev) {
+        if (!iconPicker || !iconPicker.classList.contains("open")) return;
+        if (iconPicker.contains(ev.target)) return;
+        if (ev.target.closest && ev.target.closest("[data-cms-icon]")) return;
+        closeIconPicker();
+      },
+      true,
+    );
 
     // Image/bg edit trigger - a direct click/tap opens the file picker
     // immediately, no hover popup in the way. Delegated at document level
@@ -174,10 +231,25 @@
       function (ev) {
         if (!editing) return;
         var img = ev.target.closest && ev.target.closest("[data-cms-img], [data-cms-bg], [data-ci-img]");
-        if (!img) return;
-        ev.preventDefault();
-        ev.stopPropagation();
-        openImagePicker(img);
+        if (img) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openImagePicker(img);
+          return;
+        }
+        var icon = ev.target.closest && ev.target.closest("[data-cms-icon]");
+        if (icon) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openIconPicker(icon);
+          return;
+        }
+        var counter = ev.target.closest && ev.target.closest('[data-cms-attr$=":data-count"]');
+        if (counter) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          editCounter(counter);
+        }
       },
       true,
     );
@@ -191,6 +263,177 @@
   function openImagePicker(imgEl) {
     pendingImg = imgEl;
     fileInput.click();
+  }
+
+  // ---- icon picker ---------------------------------------------------------
+
+  function buildIconPicker() {
+    if (iconPicker) return iconPicker;
+    iconPicker = document.createElement("div");
+    iconPicker.id = "cms-icon-picker";
+    for (var i = 0; i < ICON_CLASSES.length; i++) {
+      (function (cls) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cms-icon-choice";
+        var glyph = document.createElement("i");
+        glyph.className = cls;
+        btn.appendChild(glyph);
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          chooseIcon(cls);
+        });
+        iconPicker.appendChild(btn);
+      })(ICON_CLASSES[i]);
+    }
+    document.body.appendChild(iconPicker);
+    return iconPicker;
+  }
+
+  function openIconPicker(iconEl) {
+    pendingIcon = iconEl;
+    var panel = buildIconPicker();
+    var rect = iconEl.getBoundingClientRect();
+    panel.style.top = Math.max(50, Math.min(rect.bottom + 6, window.innerHeight - 300)) + "px";
+    panel.style.left = Math.max(4, Math.min(rect.left, window.innerWidth - 320)) + "px";
+    panel.classList.add("open");
+  }
+
+  function closeIconPicker() {
+    pendingIcon = null;
+    if (iconPicker) iconPicker.classList.remove("open");
+  }
+
+  function chooseIcon(cls) {
+    var iconEl = pendingIcon;
+    if (!iconEl) return;
+    iconEl.setAttribute("class", cls);
+    var key = iconEl.getAttribute("data-cms-icon");
+    if (key) edits.set(key, cls);
+    updateSaveState();
+    closeIconPicker();
+    toastMsg("Icon updated – click Save changes");
+  }
+
+  // ---- counter numbers -------------------------------------------------------
+
+  function editCounter(el) {
+    var spec = el.getAttribute("data-cms-attr");
+    var parts = spec ? spec.split(":") : [];
+    var key = parts[0];
+    var attr = parts[1];
+    if (!key || attr !== "data-count") return;
+    var current = el.getAttribute("data-count") || el.textContent.trim();
+    var next = window.prompt("New number:", current);
+    if (next === null) return;
+    next = next.trim();
+    if (!/^-?\d+$/.test(next)) {
+      toastMsg("Counter must be a whole number", true);
+      return;
+    }
+    el.setAttribute("data-count", next);
+    el.textContent = next;
+    edits.set(key, next);
+    updateSaveState();
+    toastMsg("Counter updated – click Save changes");
+  }
+
+  // ---- hide / unhide ---------------------------------------------------------
+
+  // Resolves the same key inject.ts's HideHandler would use for an element -
+  // whichever data-cms* attribute it carries.
+  function hideKeyFor(el) {
+    return (
+      el.getAttribute("data-cms") ||
+      el.getAttribute("data-cms-img") ||
+      el.getAttribute("data-cms-bg") ||
+      el.getAttribute("data-cms-icon") ||
+      null
+    );
+  }
+
+  function setHidden(el, hidden) {
+    var key = hideKeyFor(el);
+    if (!key) return;
+    edits.set("hide." + key, hidden ? "1" : "");
+    if (hidden) {
+      el.setAttribute("data-cms-hidden", "1");
+    } else {
+      el.removeAttribute("data-cms-hidden");
+    }
+    updateSaveState();
+    refreshHideBadges();
+    toastMsg((hidden ? "Hidden" : "Unhidden") + " – click Save changes");
+  }
+
+  function toggleHidden(el) {
+    setHidden(el, el.getAttribute("data-cms-hidden") !== "1");
+  }
+
+  function hideFocusedField() {
+    var active = document.activeElement;
+    var target = active && active.closest && active.closest("[data-cms]");
+    if (!target) {
+      toastMsg("Click into a text field first, then Hide element", true);
+      return;
+    }
+    setHidden(target, true);
+  }
+
+  // One small "hide" badge per editable image/icon (text fields use the
+  // toolbar's "Hide element" button instead, since they don't have a
+  // dedicated always-visible badge slot the way images do).
+  function refreshHideBadges() {
+    var targets = document.querySelectorAll("[data-cms-img], [data-cms-bg], [data-cms-icon]");
+    for (var i = 0; i < targets.length; i++) {
+      if (!hideBadges.has(targets[i])) hideBadges.set(targets[i], makeHideBadge(targets[i]));
+    }
+    hideBadges.forEach(function (badge, el) {
+      if (!el.isConnected) {
+        badge.parentNode && badge.parentNode.removeChild(badge);
+        hideBadges.delete(el);
+        return;
+      }
+      badge.textContent = el.getAttribute("data-cms-hidden") === "1" ? "\u{1F648} unhide" : "\u{1F648} hide";
+      positionHideBadge(el, badge);
+    });
+  }
+
+  function makeHideBadge(el) {
+    var badge = document.createElement("button");
+    badge.type = "button";
+    badge.className = "cms-hide-badge";
+    badge.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      toggleHidden(el);
+    });
+    document.body.appendChild(badge);
+    return badge;
+  }
+
+  function positionHideBadge(el, badge) {
+    var rect = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var onScreen = rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.right > 0 && rect.top < vh && rect.left < vw;
+    if (!onScreen) {
+      badge.style.display = "none";
+      return;
+    }
+    badge.style.display = "block";
+    var top = Math.max(4, rect.top + 6);
+    var left = Math.max(4, rect.left + 6);
+    badge.style.top = top + "px";
+    badge.style.left = left + "px";
+  }
+
+  function removeAllHideBadges() {
+    hideBadges.forEach(function (badge) {
+      badge.parentNode && badge.parentNode.removeChild(badge);
+    });
+    hideBadges.clear();
   }
 
   // Creates (once) + (re)positions the floating "change" badge for every
@@ -254,6 +497,7 @@
     badgeRAF = requestAnimationFrame(function () {
       badgeRAF = null;
       refreshImageBadges();
+      refreshHideBadges();
     });
   }
 

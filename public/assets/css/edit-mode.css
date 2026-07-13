@@ -188,6 +188,108 @@ body.cms-editing [data-ci-img]:hover {
   display: none;
 }
 
+/* Icon glyphs - same affordance family as image/bg fields (touch-safe,
+   persistent while edit mode is ON). */
+body.cms-editing [data-cms-icon] {
+  cursor: pointer;
+  outline: 2px dashed rgba(168, 85, 247, 0.65);
+  outline-offset: 2px;
+}
+
+body.cms-editing [data-cms-icon]:hover {
+  outline-color: #a855f7;
+}
+
+/* Counter numbers (data-cms-attr targeting data-count) - odometer text can't
+   be contenteditable, so this affordance signals "click to prompt". */
+body.cms-editing [data-cms-attr$=":data-count"] {
+  cursor: pointer;
+  outline: 2px dashed rgba(20, 184, 166, 0.65);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+body.cms-editing [data-cms-attr$=":data-count"]:hover {
+  outline-color: #14b8a6;
+}
+
+/* Icon picker overlay - built once, reused, hidden via .open toggle rather
+   than add/removeChild so repeated opens don't rebuild the icon grid. */
+#cms-icon-picker {
+  position: fixed;
+  display: none;
+  z-index: 2147483000;
+  width: 300px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 8px;
+  gap: 4px;
+  grid-template-columns: repeat(6, 1fr);
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+#cms-icon-picker.open {
+  display: grid;
+}
+
+.cms-icon-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.cms-icon-choice:hover {
+  background: #334155;
+  border-color: #93c5fd;
+}
+
+/* Floating "hide" badge - sibling of .cms-img-badge, positioned top-left of
+   its element (the change/upload badge already claims the top-right). */
+.cms-hide-badge {
+  position: fixed;
+  display: none;
+  z-index: 2147483000;
+  font: 11px/1 system-ui, -apple-system, sans-serif;
+  padding: 5px 9px;
+  border: none;
+  border-radius: 6px;
+  background: #475569;
+  color: #e2e8f0;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.cms-hide-badge:hover {
+  background: #64748b;
+}
+
+#cms-hide-field {
+  background: #475569;
+}
+
+/* An element flagged hide.<key>=1: inject.ts sets display:none for public
+   visitors, but the editor needs it back to fix/unhide it - dim + red-dash
+   it instead of trusting the inline display:none (edit-mode.css loads only
+   for admins, so this override never reaches a real visitor). */
+body.cms-editing [data-cms-hidden="1"] {
+  display: revert !important;
+  opacity: 0.35;
+  outline: 2px dashed #ef4444 !important;
+  outline-offset: 2px;
+}
+
 /* Toast */
 #cms-toast {
   position: fixed;

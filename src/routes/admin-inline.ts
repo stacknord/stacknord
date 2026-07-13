@@ -61,11 +61,17 @@ export function registerAdminInline(app: Hono<{ Bindings: Env }>) {
         skipped++;
         continue;
       }
-      const result = await c.env.DB.prepare("UPDATE content SET value=?, updated_at=? WHERE key=?")
-        .bind(raw.value, now, raw.key)
+      // UPSERT: existing rows get their value updated; a brand-new key (e.g.
+      // hide.<key> from the hide-instead-of-delete feature) is inserted -
+      // needed because those keys never had a seeded row to UPDATE.
+      const result = await c.env.DB.prepare(
+        "INSERT INTO content (key, value, type, updated_at) VALUES (?, ?, 'text', ?) " +
+          "ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+      )
+        .bind(raw.key, raw.value, now)
         .run();
       if (result.meta.changes > 0) count++;
-      else skipped++; // key has no matching row - ignored, not inserted
+      else skipped++;
     }
 
     return c.json({ ok: true, count, skipped });

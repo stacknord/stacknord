@@ -47,6 +47,11 @@ for (const file of files) {
     const m = /url\(([^)]+)\)/.exec(el.getAttribute("style") || "");
     rows.set(key, { value: m ? m[1].replace(/["']/g, "").trim() : "", type: "image", page: pageOf(key) });
   }
+  for (const el of root.querySelectorAll("[data-cms-icon]")) {
+    const key = el.getAttribute("data-cms-icon");
+    if (!key || rows.has(key)) continue;
+    rows.set(key, { value: (el.getAttribute("class") || "").trim(), type: "icon", page: pageOf(key) });
+  }
   for (const el of root.querySelectorAll("[data-cms-attr]")) {
     const spec = el.getAttribute("data-cms-attr");
     if (!spec) continue;

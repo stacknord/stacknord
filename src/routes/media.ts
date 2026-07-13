@@ -6,6 +6,8 @@ import { adminLayout, esc } from "../lib/admin-ui";
 // URL into any content/collection image field. Tighter drag-drop-into-field
 // integration can come later; this unblocks real image uploads today.
 
+const BROCHURE_KEY = "site/brochure.pdf";
+
 export function registerMedia(app: Hono<{ Bindings: Env }>) {
   // Public: serve an image from R2.
   app.get("/media/:key{.+}", async (c) => {
@@ -22,23 +24,56 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
     });
   });
 
+  // Public: site brochure PDF (admin-replaceable, fixed key).
+  app.get("/download/brochure", async (c) => {
+    if (!c.env.MEDIA) return c.text("R2 not configured", 500);
+    const obj = await c.env.MEDIA.get(BROCHURE_KEY);
+    if (!obj) return c.text("No brochure uploaded yet", 404);
+    return new Response(obj.body, {
+      headers: {
+        "content-type": "application/pdf",
+        "content-disposition": 'attachment; filename="brochure.pdf"',
+        "cache-control": "no-cache, must-revalidate",
+      },
+    });
+  });
+
   // Admin (guarded by /admin/* middleware): library + upload.
   app.get("/admin/media", async (c) => {
     if (!c.env.MEDIA)
       return c.html(
         adminLayout("media", "Media", `<div class="card"><p>R2 is not enabled/bound. Enable R2 + set the MEDIA binding.</p></div>`),
       );
-    const uploaded = c.req.query("uploaded") ? `<div class="banner">Uploaded.</div>` : "";
+    const banner = c.req.query("uploaded")
+      ? `<div class="banner">Uploaded.</div>`
+      : c.req.query("pdf")
+        ? `<div class="banner">PDF updated.</div>`
+        : c.req.query("deleted")
+          ? `<div class="banner">Deleted.</div>`
+          : "";
+    const brochure = await c.env.MEDIA.head(BROCHURE_KEY);
     const list = await c.env.MEDIA.list({ limit: 200 });
     const cards = list.objects
       .sort((a, b) => (a.uploaded < b.uploaded ? 1 : -1))
       .map((o) => {
         const url = `/media/${o.key}`;
         return `<div class="m"><img src="${esc(url)}" alt="" loading="lazy">
-<div class="cap">${esc(o.key)}</div><input readonly value="${esc(url)}" onclick="this.select()"></div>`;
+<div class="cap">${esc(o.key)}</div><input readonly value="${esc(url)}" onclick="this.select()">
+<form class="inline" method="post" action="/admin/media/delete" onsubmit="return confirm('Delete this image? Anywhere it is used will fall back to the original theme image.')">
+<input type="hidden" name="key" value="${esc(o.key)}">
+<button class="btn btn-danger btn-sm" type="submit">Delete</button>
+</form></div>`;
       })
       .join("");
-    const body = `${uploaded}
+    const body = `${banner}
+<div class="card">
+  <h3>Site PDF (Download button on website)</h3>
+  <p class="hint">${brochure ? "A brochure is uploaded." : "No brochure uploaded yet."} Visitors download this via the button in the site header.</p>
+  <form method="post" action="/admin/media/brochure" enctype="multipart/form-data">
+    <div class="form-group"><input type="file" name="file" accept="application/pdf" required></div>
+    <button class="btn btn-primary" type="submit">Upload</button>
+  </form>
+</div>
 <div class="card">
   <form method="post" action="/admin/media" enctype="multipart/form-data">
     <div class="form-group"><input type="file" name="file" accept="image/*" required></div>
@@ -70,5 +105,26 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
     });
     if (wantsJson) return c.json({ ok: true, url: `/media/${key}` }, 200);
     return c.redirect("/admin/media?uploaded=1", 302);
+  });
+
+  app.post("/admin/media/brochure", async (c) => {
+    if (!c.env.MEDIA) return c.text("R2 not configured", 500);
+    const body = await c.req.parseBody();
+    const file = body["file"];
+    if (!(file instanceof File) || file.size === 0) return c.text("No file", 400);
+    if (file.type !== "application/pdf") return c.text("File must be a PDF", 400);
+    await c.env.MEDIA.put(BROCHURE_KEY, await file.arrayBuffer(), {
+      httpMetadata: { contentType: "application/pdf" },
+    });
+    return c.redirect("/admin/media?pdf=1", 302);
+  });
+
+  app.post("/admin/media/delete", async (c) => {
+    if (!c.env.MEDIA) return c.text("R2 not configured", 500);
+    const body = await c.req.parseBody();
+    const key = typeof body["key"] === "string" ? body["key"] : "";
+    if (!key || key === BROCHURE_KEY || key.includes("..")) return c.text("Invalid key", 400);
+    await c.env.MEDIA.delete(key);
+    return c.redirect("/admin/media?deleted=1", 302);
   });
 }

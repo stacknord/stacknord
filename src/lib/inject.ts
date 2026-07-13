@@ -48,11 +48,50 @@ class AttrHandler {
   }
 }
 
+class IconHandler {
+  constructor(private content: Map<string, CmsValue>) {}
+  element(el: Element) {
+    const key = el.getAttribute("data-cms-icon");
+    if (!key) return;
+    const v = this.content.get(key);
+    if (!v || v.value === "") return; // fallback: leave theme's icon class
+    el.setAttribute("class", v.value);
+  }
+}
+
+// Reads whichever data-cms* key an element carries, so HideHandler can look
+// up `hide.<key>` for any editable element type in one place.
+function elementKey(el: Element): string | null {
+  return (
+    el.getAttribute("data-cms") ||
+    el.getAttribute("data-cms-img") ||
+    el.getAttribute("data-cms-bg") ||
+    el.getAttribute("data-cms-icon") ||
+    null
+  );
+}
+
+class HideHandler {
+  constructor(private content: Map<string, CmsValue>) {}
+  element(el: Element) {
+    const key = elementKey(el);
+    if (!key) return;
+    const hidden = this.content.get(`hide.${key}`);
+    if (!hidden || hidden.value !== "1") return;
+    el.setAttribute("data-cms-hidden", "1");
+    const existing = el.getAttribute("style") ?? "";
+    const sep = existing && !existing.trim().endsWith(";") ? "; " : existing ? " " : "";
+    el.setAttribute("style", `${existing}${sep}display: none !important;`);
+  }
+}
+
 export function injectContent(res: Response, content: Map<string, CmsValue>): Response {
   return new HTMLRewriter()
+    .on("[data-cms], [data-cms-img], [data-cms-bg], [data-cms-icon]", new HideHandler(content))
     .on("[data-cms]", new TextHandler(content))
     .on("[data-cms-img]", new ImgHandler(content))
     .on("[data-cms-bg]", new BgHandler(content))
     .on("[data-cms-attr]", new AttrHandler(content))
+    .on("[data-cms-icon]", new IconHandler(content))
     .transform(res);
 }
