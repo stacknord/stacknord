@@ -8,13 +8,13 @@
 :root {
     --primary-font: "DM Sans", sans-serif;
     --body-font: "DM Sans", sans-serif;
-    --primary-color: #df1119;
+    --primary-color: #C72223;
     --heading-color: #000;
     --body-color: #666;
     --white-color: #ffffff;
     --grey-color: #dddddd;
     --bg-white: #ffffff;
-    --bg-dark: #04223e;
+    --bg-dark: #1B2A5F;
     --bg-grey: #f8f5f1;
     --box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.04);
     --transition: all 0.5s cubic-bezier(.165, .85, .45, 1);
@@ -1091,7 +1091,7 @@ button {
 
 .carousel-pagination span.swiper-pagination-bullet-active {
     background-color: var(--primary-color);
-    box-shadow: 0px 0px 0px 3px #DF111950;
+    box-shadow: 0px 0px 0px 3px #C7222350;
 }
 
 /*Nice Select*/
@@ -2145,7 +2145,7 @@ blockquote span {
 .pagination-wrap li a:hover,
 .pagination-wrap li a.active {
     background-color: var(--primary-color);
-    border: 1px solid #df1119;
+    border: 1px solid #C72223;
     color: #fff;
 }
 

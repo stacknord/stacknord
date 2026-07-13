@@ -153,7 +153,7 @@
 }
 
 .top-header-nav li:not(:last-of-type):before {
-    background-color: #b40007;
+    background-color: #9E1B1C;
     width: 2px;
     height: 15px;
     content: "";
@@ -176,11 +176,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-left: 1px solid #b40007;
+    border-left: 1px solid #9E1B1C;
 }
 
 .header-social-share li:last-child a {
-    border-right: 1px solid #b40007;
+    border-right: 1px solid #9E1B1C;
 }
 
 .site-logo {
@@ -960,7 +960,7 @@
 .about-img-info {
     background-color: var(--primary-color);
     color: var(--white-color);
-    box-shadow: 0px 0px 0px 3px #DF111950;
+    box-shadow: 0px 0px 0px 3px #C7222350;
     padding: 15px 30px;
     border-radius: 2px;
     display: inline-flex;
@@ -1024,7 +1024,7 @@
 .call-info i {
     background-color: var(--primary-color);
     color: var(--white-color);
-    box-shadow: 0px 0px 0px 3px #DF111950;
+    box-shadow: 0px 0px 0px 3px #C7222350;
     width: 45px;
     height: 45px;
     border-radius: 50%;
@@ -1381,7 +1381,7 @@
     background-color: var(--primary-color);
     color: var(--white-color);
     border: none;
-    box-shadow: 0px 0px 0px 5px #DF111950;
+    box-shadow: 0px 0px 0px 5px #C7222350;
 }
 
 /*===================================================
@@ -1451,7 +1451,7 @@
 }
 
 .project-content .category:before {
-    background-color: #ad070d;
+    background-color: #9E1B1C;
     clip-path: polygon(100% 0, 0% 100%, 100% 100%);
     content: "";
     width: 10px;
@@ -1716,7 +1716,7 @@
 .process-item .process-icon span {
     background-color: var(--primary-color);
     color: var(--white-color);
-    box-shadow: 0px 0px 0px 3px #DF111950;
+    box-shadow: 0px 0px 0px 3px #C7222350;
     width: 30px;
     height: 30px;
     font-size: 16px;
@@ -1921,7 +1921,7 @@
 }
 
 .team-social li:not(:last-of-type) a {
-    border-bottom: 1px solid #b40007;
+    border-bottom: 1px solid #9E1B1C;
 }
 
 .team-item:hover .team-social {
@@ -2578,7 +2578,7 @@
 
 .pricing-item .pricing-list li:before {
     background-color: var(--primary-color);
-    box-shadow: 0px 0px 0px 3px #DF111950;
+    box-shadow: 0px 0px 0px 3px #C7222350;
     content: "";
     width: 5px;
     height: 5px;
@@ -3190,3 +3190,9 @@
 
 /* CMS mobile fix: clip stray horizontal overflow (marquee ticker + swiper duplicate slides) so mobile has no sideways scroll. overflow-x:clip does not create a scroll container, so lenis smooth-scroll + sticky/fixed are unaffected. */
 html { overflow-x: clip; }
+
+/* StackNord brand (13 Jul 2026): palette from the official logo - blue #2C3E84, red #C72223, dark bg = darkened logo blue #1B2A5F. Header logo sits on a white chip because the logo mark is blue+red and needs contrast on the dark header bar. */
+.site-logo a { display: inline-block; background: #fff; padding: 8px 14px; border-radius: 8px; }
+.site-logo img { max-height: 40px; width: auto; }
+.footer-logo { display: inline-block; background: #fff; padding: 8px 14px; border-radius: 8px; }
+.footer-logo img { max-height: 40px; width: auto; }

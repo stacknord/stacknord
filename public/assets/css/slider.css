@@ -211,7 +211,7 @@
 
 .main-slider .slider-pagination .swiper-pagination-bullet-active {
     background-color: var(--primary-color);
-    box-shadow: 0px 0px 0px 3px #DF111950;
+    box-shadow: 0px 0px 0px 3px #C7222350;
     position: relative;
     transition: all 0.2s ease-in-out;
 }

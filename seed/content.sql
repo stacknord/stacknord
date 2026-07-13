@@ -14,8 +14,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.title2','
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.title3','Global Logistic And <br>Transport <span>Agency!</span>','richtext','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.badge','Since 1995','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="home.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="home.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','home');
@@ -62,8 +61,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.counter1
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.counter2.label','Years Of Exprience','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.counter3.label','Countries and Regions','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.quote.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="home.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="home.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','home');
@@ -113,8 +111,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step3.
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step4.title','Deliver Parcel','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.process.step4.body','logistics company specializes in managing transportation.','text','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.cta.eyebrow','Trusted Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="home.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="home.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','home');
@@ -160,7 +157,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.newsletter.t
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.newsletter.note','Subscribe us and get all the benifits from today.','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.copyright','© <span id="currentYear"></span> Logisko, All Rights Reserved. Design By
         <span style="color: red">Mehul Chovatiya</span>','richtext','global');
-INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.header.logo','/assets/img/logo-light.png','image','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.header.logo','/assets/img/stacknord-logo.png','image','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.bg','/assets/img/slider-bg.jpg','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.image1','/assets/img/content-bg-1.jpg','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.image2','/assets/img/post-2.jpg','image','home');
@@ -168,7 +165,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.image3',
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.deco.underline','/assets/img/truck.svg','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab1.image','/assets/img/post-1.jpg','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.stats.tab2.image','/assets/img/post-2.jpg','image','home');
-INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.logo','/assets/img/logo.png','image','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.logo','/assets/img/stacknord-logo.png','image','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.deco.cornerShape','','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.deco.containerImg','','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.deco.sliderTruck','','image','home');
@@ -219,8 +216,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.header.subtit
             <br>digital marketers who all bring unique experience.','richtext','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.badge','Since 1995','text','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.about.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="about.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="about.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','about');
@@ -256,8 +252,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.marquee.item2
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.marquee.item3','Cost efficient transportation','text','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.marquee.item4','Leading global logistic company','text','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.quote.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="about.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="about.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','about');
@@ -274,8 +269,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.team.title','
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.team.subtitle','logistics company specializes in managing the transportation
             <br>storage and distribution of goods.','richtext','about');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('about.cta.eyebrow','Trusted Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="about.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="about.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','about');
@@ -359,8 +353,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.header.subt
             <br>digital marketers who all bring unique experience.','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.certBadge','100% <span>Trusted Logistics</span>','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.company.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="company.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="company.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','company');
@@ -393,8 +386,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.marquee.ite
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.marquee.item3','Cost efficient transportation','text','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.marquee.item4','Leading global logistic company','text','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.quote.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="company.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="company.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','company');
@@ -411,8 +403,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.team.title'
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.team.subtitle','logistics company specializes in managing the transportation
             <br>storage and distribution of goods.','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.skill.eyebrow','Trusted Path to Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="company.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="company.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','company');
@@ -434,8 +425,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.branches.ti
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.branches.subtitle','logistics company specializes in managing the transportation
             <br>storage and distribution of goods.','richtext','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.cta.eyebrow','Trusted Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="company.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="company.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','company');
@@ -463,8 +453,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.icon.6','fa
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.icon.7','fa-light fa-phone','icon','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('company.cta.href','/contact','url','company');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('contact.form.eyebrow','Send Us Mail<span class="sh-underline"
-                    ><img 
-                      class="sh-truck" data-cms-img="contact.deco.underline"
+                    ><img                       class="sh-truck" data-cms-img="contact.deco.underline"
                       src="/assets/img/truck.svg"
                       alt="truck"
                   ></span>','richtext','contact');
@@ -474,8 +463,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('contact.form.subtit
                   movement of goods services and information.','richtext','contact');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('contact.form.submitLabel','Send Massage','text','contact');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('contact.info.eyebrow','Need Any Help?<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="contact.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="contact.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','contact');
@@ -484,9 +472,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('contact.info.subtit
                 <br>coordination of the movement of goods.','richtext','contact');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('contact.info.phone','Have any question? <span>+1840 8415 2569</span>','richtext','contact');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('contact.info.email','Write us email
-                  <span 
-                    ><a 
-                      href="/cdn-cgi/l/email-protection"
+                  <span                     ><a                       href="/cdn-cgi/l/email-protection"
                       class="__cf_email__"
                       data-cfemail="c2abaca4ad82a7baa3afb2aea7eca1adaf"
                       >[email&#160;protected]</a></span>','richtext','contact');
@@ -553,8 +539,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.header.tit
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.header.subtitle','Our versatile team is built of designers, developers and
             <br>digital marketers who all bring unique experience.','richtext','projects');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('projects.cta.eyebrow','Trusted Global Shipping!<span class="sh-underline"
-                  ><img 
-                    class="sh-truck" data-cms-img="projects.deco.underline"
+                  ><img                     class="sh-truck" data-cms-img="projects.deco.underline"
                     src="/assets/img/truck.svg"
                     alt="truck"
                 ></span>','richtext','projects');
