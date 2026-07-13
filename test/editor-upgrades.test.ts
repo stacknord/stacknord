@@ -49,19 +49,19 @@ describe("AttrHandler applies data-count (counter numbers)", () => {
 });
 
 describe("HideHandler", () => {
-  it("adds display:none and data-cms-hidden when hide.<key> is '1'", async () => {
+  it("adds visibility:hidden and data-cms-hidden when hide.<key> is '1'", async () => {
     const out = await inject(
       res(`<h1 data-cms="home.hero.title">Title</h1>`),
       map({ "hide.home.hero.title": { value: "1" } }),
     ).text();
     expect(out).toContain('data-cms-hidden="1"');
-    expect(out).toMatch(/display:\s*none\s*!important/);
+    expect(out).toMatch(/visibility:\s*hidden\s*!important/);
   });
 
   it("leaves the element alone when the hide flag is absent", async () => {
     const out = await inject(res(`<h1 data-cms="home.hero.title">Title</h1>`), map({})).text();
     expect(out).not.toContain("data-cms-hidden");
-    expect(out).not.toContain("display: none");
+    expect(out).not.toContain("visibility: hidden");
   });
 
   it("leaves the element alone when the hide flag is not exactly '1'", async () => {
@@ -78,7 +78,7 @@ describe("HideHandler", () => {
       map({ "hide.home.hero.img": { value: "1" } }),
     ).text();
     expect(out).toContain('data-cms-hidden="1"');
-    expect(out).toMatch(/display:\s*none\s*!important/);
+    expect(out).toMatch(/visibility:\s*hidden\s*!important/);
   });
 
   it("hides a data-cms-icon element via its own key", async () => {

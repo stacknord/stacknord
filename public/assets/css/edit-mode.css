@@ -284,7 +284,7 @@ body.cms-editing [data-cms-attr$=":data-count"]:hover {
    it instead of trusting the inline display:none (edit-mode.css loads only
    for admins, so this override never reaches a real visitor). */
 body.cms-editing [data-cms-hidden="1"] {
-  display: revert !important;
+  visibility: visible !important;
   opacity: 0.35;
   outline: 2px dashed #ef4444 !important;
   outline-offset: 2px;

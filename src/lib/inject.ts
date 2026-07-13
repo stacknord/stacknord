@@ -81,7 +81,10 @@ class HideHandler {
     el.setAttribute("data-cms-hidden", "1");
     const existing = el.getAttribute("style") ?? "";
     const sep = existing && !existing.trim().endsWith(";") ? "; " : existing ? " " : "";
-    el.setAttribute("style", `${existing}${sep}display: none !important;`);
+    // visibility (not display): the element keeps its layout space, so hiding
+    // one image/text never reflows or collapses the section around it
+    // (display:none made neighbors shift, e.g. imgs overlapping text on mobile).
+    el.setAttribute("style", `${existing}${sep}visibility: hidden !important;`);
   }
 }
 
