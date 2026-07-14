@@ -2242,3 +2242,9 @@ blockquote span {
   display: none !important;
   background-image: none !important;
 }
+
+/* Category tiles (.promo-item) carried faint truck/ship/plane line-art
+   backgrounds - strip the pattern, keep the solid tile colour. */
+.promo-item {
+  background-image: none !important;
+}
