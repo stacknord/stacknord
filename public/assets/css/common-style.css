@@ -2200,3 +2200,14 @@ blockquote span {
   position: relative;
   z-index: 1;
 }
+
+/* Hero product image: show the WHOLE machine (contain), standing at the bottom
+   of the frame, instead of a zoomed-in crop that only shows the mast. */
+.main-slider .slider-img img,
+.slider-img-wrap .slider-img img,
+.slider-img > img {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  width: 100% !important;
+  height: 100% !important;
+}
