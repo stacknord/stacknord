@@ -152,6 +152,7 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.touch
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.address','<span>Address:</span>3770 Hidden Meadow Drive
                       <br>Venturia, ND 58489','richtext','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.phone','<span>Phone:</span>(704) 555-0127','richtext','global');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.mailLabel','Mail Us:','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.email','logisko@example.com','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.newsletter.title','Newslatter Signup','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.newsletter.note','Subscribe us and get all the benifits from today.','text','global');
@@ -346,6 +347,18 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.header.te
             <br>digital marketers who all bring unique experience.','richtext','blog-grid');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.sidebar.categoriesTitle','Categories','text','blog-grid');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.sidebar.recentTitle','Recent Articles','text','blog-grid');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent1Title','<a href="/blog"
+                        >Transforming Multi Global Logistics Operations</a>','richtext','blog');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent1Date','Jan 10 2025','text','blog');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent2Title','<a href="/blog"
+                        >Importance of Logistics in Global National Trade</a>','richtext','blog');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent2Date','Jan 10 2025','text','blog');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent3Title','<a href="/blog"
+                        >Enhancing Supply Chain Visibility Efficiency</a>','richtext','blog');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent3Date','Jan 10 2025','text','blog');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent4Title','<a href="/blog"
+                        >Online Business Impact on Global Logistics</a>','richtext','blog');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent4Date','Jan 10 2025','text','blog');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog-grid.sidebar.tagsTitle','Tags','text','blog-grid');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.getInTouchTitle','Get In Touch','text','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('blog.sidebar.recent1Img','/assets/img/post-1.jpg','image','blog');
@@ -605,6 +618,18 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.body.para3'
                   off-site in controlled environments.','text','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.categoriesTitle','Categories','text','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recentTitle','Recent Articles','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent1Title','<a href="/blog"
+                        >Transforming Multi Global Logistics Operations</a>','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent1Date','Jan 10 2025','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent2Title','<a href="/blog"
+                        >Importance of Logistics in Global National Trade</a>','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent2Date','Jan 10 2025','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent3Title','<a href="/blog"
+                        >Enhancing Supply Chain Visibility Efficiency</a>','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent3Date','Jan 10 2025','text','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent4Title','<a href="/blog"
+                        >Online Business Impact on Global Logistics</a>','richtext','service');
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.recent4Date','Jan 10 2025','text','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.sidebar.tagsTitle','Tags','text','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.image','/assets/img/post-1.jpg','image','service');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('service.gallery1','/assets/img/post-1.jpg','image','service');
