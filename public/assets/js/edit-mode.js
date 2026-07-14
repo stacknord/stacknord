@@ -211,16 +211,52 @@
     return el ? el.querySelectorAll(".swiper-slide") : [];
   }
 
+  function slideTranslateX(el) {
+    var m = getComputedStyle(el).transform;
+    if (!m || m === "none") return 0;
+    var a = m.match(/matrix\(([^)]+)\)/);
+    if (a) return parseFloat(a[1].split(",")[4]) || 0;
+    var b = m.match(/matrix3d\(([^)]+)\)/);
+    if (b) return parseFloat(b[1].split(",")[12]) || 0;
+    return 0;
+  }
+
+  // Pick the ONE hero slide the user actually SEES. This slider keeps EVERY
+  // slide at opacity:1 but translates the off-screen ones far to the side
+  // (measured live: the on-screen slide is at translateX 0, the rest at
+  // -1272/-2544/-5088px), and after autoplay the loop clone carrying
+  // .swiper-slide-active / matching activeIndex can be thousands of px
+  // off-screen. So neither the class nor the index identifies the visible
+  // slide - the reliable signal is: highest opacity, tie-broken by translateX
+  // nearest 0. There is always a winner, so it can never blank the hero.
+  function pickVisibleSlide(slides) {
+    var best = 0;
+    var bestScore = -Infinity;
+    for (var i = 0; i < slides.length; i++) {
+      var op = parseFloat(getComputedStyle(slides[i]).opacity) || 0;
+      var score = op * 100000 - Math.abs(slideTranslateX(slides[i]));
+      if (score > bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    }
+    return best;
+  }
+
   function applyFadeSlideVisibility(sw) {
     var slides = heroDomSlides(sw);
     if (!slides.length) return;
-    var idx = sw.activeIndex;
-    if (!(typeof idx === "number" && idx >= 0 && idx < slides.length)) idx = 0;
+    var keep = pickVisibleSlide(slides);
     for (var i = 0; i < slides.length; i++) {
       // setProperty(..., "important") so this WINS even over a stale cached
-      // edit-mode.css that still has `display:none !important` on non-active
-      // slides - guarantees the current slide shows, never a white hero.
-      slides[i].style.setProperty("display", i === idx ? "block" : "none", "important");
+      // edit-mode.css that still has `display:none !important` on a slide.
+      if (i === keep) {
+        slides[i].style.setProperty("display", "block", "important");
+        slides[i].style.setProperty("opacity", "1", "important");
+      } else {
+        slides[i].style.setProperty("display", "none", "important");
+        slides[i].style.removeProperty("opacity"); // clear any prior forced opacity
+      }
     }
   }
 
@@ -239,7 +275,10 @@
         sw._cmsSlideHandler = null;
       }
       var slides = heroDomSlides(sw);
-      for (var i = 0; i < slides.length; i++) slides[i].style.removeProperty("display");
+      for (var i = 0; i < slides.length; i++) {
+        slides[i].style.removeProperty("display");
+        slides[i].style.removeProperty("opacity");
+      }
       try {
         if (typeof sw.update === "function") sw.update();
       } catch (e) {
