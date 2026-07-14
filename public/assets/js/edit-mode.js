@@ -158,11 +158,21 @@
     }
   }
 
-  // Sliders (Swiper) fight inline editing: the hero autoplays every 5s + uses
-  // loop/fade, so slides rotate away mid-click and stacked clones intercept
-  // the click - text is only editable "sometimes". While edit mode is ON we
-  // stop every Swiper's autoplay and disable its touch-drag, so slides hold
-  // still and clicks land on the text. Restored on exit.
+  // The hero Swiper (autoplay + loop + fade) fights inline editing: while it
+  // autoplays, the slide the admin is trying to click rotates away every 5s.
+  // The ONLY thing we do in edit mode is STOP autoplay + disable touch-drag, so
+  // the currently-shown slide holds still and its text is clickable/editable.
+  // Restored on exit.
+  //
+  // We deliberately do NOT hide/show/reposition slides or change transition
+  // speed. Earlier attempts to "show only the current slide" broke on this
+  // build: it positions off-screen slides with big translateX while keeping the
+  // loop clone that carries .swiper-slide-active (and sw.activeIndex) thousands
+  // of px off-screen, so any class/index/opacity-based pick could force-show an
+  // invisible slide and hide the real one -> WHITE hero. With autoplay simply
+  // stopped, exactly one slide sits on-screen (the rest are translated away),
+  // so there's nothing to hide and the hero can never blank. To edit a
+  // different hero slide, use the pagination dots to bring it on-screen.
   function freezeSliders(on) {
     var els = document.querySelectorAll(".swiper, .main-slider, .swiper-container");
     for (var i = 0; i < els.length; i++) {
@@ -172,117 +182,12 @@
         if (on) {
           if (sw.autoplay && sw.autoplay.stop) sw.autoplay.stop();
           sw.allowTouchMove = false;
-          // Instant slide switch (no 1.5s fade). The hero is effect:fade + loop
-          // -> mid-fade two slides' text overlap and neither is cleanly
-          // clickable. With speed 0, clicking a pagination dot to move to the
-          // slide you want to edit is immediate, so there's no overlap window.
-          if (sw._cmsSpeed == null) sw._cmsSpeed = sw.params.speed;
-          sw.params.speed = 0;
-          if (sw.params.effect === "fade") freezeFadeSlider(sw, true);
         } else {
           sw.allowTouchMove = true;
-          if (sw._cmsSpeed != null) {
-            sw.params.speed = sw._cmsSpeed;
-            sw._cmsSpeed = null;
-          }
-          if (sw.params.effect === "fade") freezeFadeSlider(sw, false);
           if (sw.autoplay && sw.autoplay.start) sw.autoplay.start();
         }
       } catch (e) {
         /* ignore a swiper that doesn't expose autoplay */
-      }
-    }
-  }
-
-  // Fade+loop sliders (the hero) keep the active slide's loop CLONES stacked at
-  // opacity:1 in the same spot, so their text superimposes and a click can land
-  // on a hidden clone - the "hero only sometimes editable" bug. In edit mode,
-  // show EXACTLY the current slide and display:none the rest, picking it by
-  // Swiper's activeIndex (with fallbacks) - NOT by the .swiper-slide-active
-  // class, which mid-loop can be on no slide at all (a CSS rule keyed on it
-  // once hid every slide -> white hero). Re-applied on every slideChange (the
-  // pagination dots still work, instantly, to reach the other slides).
-  // Read slides from the DOM, not sw.slides - the sw.slides getter throws in
-  // this Swiper build (a `[...]` over a non-iterable mid-loop). sw.el is the
-  // slider container; its .swiper-slide children are in the same order Swiper's
-  // activeIndex refers to.
-  function heroDomSlides(sw) {
-    var el = sw && sw.el ? sw.el : null;
-    return el ? el.querySelectorAll(".swiper-slide") : [];
-  }
-
-  function slideTranslateX(el) {
-    var m = getComputedStyle(el).transform;
-    if (!m || m === "none") return 0;
-    var a = m.match(/matrix\(([^)]+)\)/);
-    if (a) return parseFloat(a[1].split(",")[4]) || 0;
-    var b = m.match(/matrix3d\(([^)]+)\)/);
-    if (b) return parseFloat(b[1].split(",")[12]) || 0;
-    return 0;
-  }
-
-  // Pick the ONE hero slide the user actually SEES. This slider keeps EVERY
-  // slide at opacity:1 but translates the off-screen ones far to the side
-  // (measured live: the on-screen slide is at translateX 0, the rest at
-  // -1272/-2544/-5088px), and after autoplay the loop clone carrying
-  // .swiper-slide-active / matching activeIndex can be thousands of px
-  // off-screen. So neither the class nor the index identifies the visible
-  // slide - the reliable signal is: highest opacity, tie-broken by translateX
-  // nearest 0. There is always a winner, so it can never blank the hero.
-  function pickVisibleSlide(slides) {
-    var best = 0;
-    var bestScore = -Infinity;
-    for (var i = 0; i < slides.length; i++) {
-      var op = parseFloat(getComputedStyle(slides[i]).opacity) || 0;
-      var score = op * 100000 - Math.abs(slideTranslateX(slides[i]));
-      if (score > bestScore) {
-        bestScore = score;
-        best = i;
-      }
-    }
-    return best;
-  }
-
-  function applyFadeSlideVisibility(sw) {
-    var slides = heroDomSlides(sw);
-    if (!slides.length) return;
-    var keep = pickVisibleSlide(slides);
-    for (var i = 0; i < slides.length; i++) {
-      // setProperty(..., "important") so this WINS even over a stale cached
-      // edit-mode.css that still has `display:none !important` on a slide.
-      if (i === keep) {
-        slides[i].style.setProperty("display", "block", "important");
-        slides[i].style.setProperty("opacity", "1", "important");
-      } else {
-        slides[i].style.setProperty("display", "none", "important");
-        slides[i].style.removeProperty("opacity"); // clear any prior forced opacity
-      }
-    }
-  }
-
-  function freezeFadeSlider(sw, on) {
-    if (on) {
-      applyFadeSlideVisibility(sw);
-      if (!sw._cmsSlideHandler) {
-        sw._cmsSlideHandler = function () {
-          applyFadeSlideVisibility(sw);
-        };
-        sw.on("slideChange", sw._cmsSlideHandler);
-      }
-    } else {
-      if (sw._cmsSlideHandler) {
-        sw.off("slideChange", sw._cmsSlideHandler);
-        sw._cmsSlideHandler = null;
-      }
-      var slides = heroDomSlides(sw);
-      for (var i = 0; i < slides.length; i++) {
-        slides[i].style.removeProperty("display");
-        slides[i].style.removeProperty("opacity");
-      }
-      try {
-        if (typeof sw.update === "function") sw.update();
-      } catch (e) {
-        /* ignore */
       }
     }
   }

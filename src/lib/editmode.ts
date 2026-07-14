@@ -26,7 +26,7 @@ const COOKIE_NAME = "sn_admin";
 // `display:none !important` rule would override new JS and blank the hero).
 // Bump this whenever public/assets/{css/edit-mode.css,js/edit-mode.js} change,
 // so the URL changes and the browser is forced to fetch the fixed files.
-const EDIT_ASSET_VERSION = "20260714-5";
+const EDIT_ASSET_VERSION = "20260714-6";
 
 export async function isAdminRequest(c: Context<{ Bindings: Env }>): Promise<boolean> {
   try {
