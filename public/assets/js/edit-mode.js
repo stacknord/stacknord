@@ -202,24 +202,30 @@
   // class, which mid-loop can be on no slide at all (a CSS rule keyed on it
   // once hid every slide -> white hero). Re-applied on every slideChange (the
   // pagination dots still work, instantly, to reach the other slides).
+  // Read slides from the DOM, not sw.slides - the sw.slides getter throws in
+  // this Swiper build (a `[...]` over a non-iterable mid-loop). sw.el is the
+  // slider container; its .swiper-slide children are in the same order Swiper's
+  // activeIndex refers to.
+  function heroDomSlides(sw) {
+    var el = sw && sw.el ? sw.el : null;
+    return el ? el.querySelectorAll(".swiper-slide") : [];
+  }
+
   function applyFadeSlideVisibility(sw) {
-    var slides = sw.slides || [];
+    var slides = heroDomSlides(sw);
     if (!slides.length) return;
     var idx = sw.activeIndex;
-    if (idx == null || idx < 0 || idx >= slides.length || !slides[idx]) idx = 0;
+    if (!(typeof idx === "number" && idx >= 0 && idx < slides.length)) idx = 0;
     for (var i = 0; i < slides.length; i++) {
-      slides[i].style.display = i === idx ? "" : "none";
+      // setProperty(..., "important") so this WINS even over a stale cached
+      // edit-mode.css that still has `display:none !important` on non-active
+      // slides - guarantees the current slide shows, never a white hero.
+      slides[i].style.setProperty("display", i === idx ? "block" : "none", "important");
     }
   }
 
   function freezeFadeSlider(sw, on) {
     if (on) {
-      // Normalize the loop position first: after autoplay, activeIndex can sit
-      // on a clone. slideToLoop(realIndex, 0) snaps (instantly, speed already
-      // 0) to the real slide and makes Swiper recompute its slide state.
-      if (typeof sw.slideToLoop === "function" && typeof sw.realIndex === "number") {
-        sw.slideToLoop(sw.realIndex, 0);
-      }
       applyFadeSlideVisibility(sw);
       if (!sw._cmsSlideHandler) {
         sw._cmsSlideHandler = function () {
@@ -232,9 +238,13 @@
         sw.off("slideChange", sw._cmsSlideHandler);
         sw._cmsSlideHandler = null;
       }
-      var slides = sw.slides || [];
-      for (var i = 0; i < slides.length; i++) slides[i].style.display = "";
-      if (typeof sw.update === "function") sw.update();
+      var slides = heroDomSlides(sw);
+      for (var i = 0; i < slides.length; i++) slides[i].style.removeProperty("display");
+      try {
+        if (typeof sw.update === "function") sw.update();
+      } catch (e) {
+        /* ignore */
+      }
     }
   }
 
