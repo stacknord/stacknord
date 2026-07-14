@@ -177,16 +177,35 @@
 
   // ---- text/richtext field tracking --------------------------------------
 
+  // Browsers insert a block-level <div> (sometimes <div><br></div> for a blank
+  // line) into a contentEditable element every time Enter is pressed. Our
+  // fields are inline text living inside <p>/<h2>/<span>/<a>, where a nested
+  // <div> is INVALID HTML - the browser reparses it by splitting the parent,
+  // kicking the tail text out of the tagged element (it then renders untagged
+  // and stops being editable). Normalise those block insertions down to a
+  // plain <br> line break, which is valid inside all of them, BEFORE the value
+  // is ever stored or persisted. Accent spans (<span class="hl">) and other
+  // inline markup are left untouched.
+  function sanitizeInline(html) {
+    return html
+      .replace(/<div[^>]*>\s*<br\s*\/?>\s*<\/div>/gi, "<br>") // blank line
+      .replace(/<\/(?:div|p)>/gi, "")
+      .replace(/<(?:div|p)[^>]*>/gi, "<br>")
+      .replace(/^(?:\s|&nbsp;|<br\s*\/?>)+/i, "") // no leading break
+      .replace(/(?:<br\s*\/?>\s*){3,}/gi, "<br><br>") // cap blank-line runs
+      .trim();
+  }
+
   function trackField(target) {
     var key = target.getAttribute("data-cms");
     if (key) {
-      edits.set(key, target.innerHTML.trim());
+      edits.set(key, sanitizeInline(target.innerHTML));
       updateSaveState();
       return;
     }
     var ref = target.getAttribute("data-ci");
     if (ref) {
-      itemEdits.set(ref, target.innerHTML.trim());
+      itemEdits.set(ref, sanitizeInline(target.innerHTML));
       updateSaveState();
     }
   }
