@@ -2156,3 +2156,47 @@ blockquote span {
         line-height: 26px;
     }
 }
+
+/* ============================================================
+   StackNord equipment-brand overrides (14 Jul 2026)
+   ============================================================ */
+
+/* Hide the theme's LOGISTICS decorations (green cargo container, red delivery
+   truck, "Express Delivery" stopwatch badge, running-truck, hanging container)
+   and the fabricated "Since 1995" image badge - all off-brand for a material-
+   handling equipment company. */
+.slider-truck,
+.container-img,
+.slider-badge,
+.cargo-container,
+.running-truck,
+.about-img-info {
+  display: none !important;
+}
+
+/* Dark overlay so WHITE heading/subtitle text stays readable on the bright
+   warehouse/industrial photo banners. Targets every page-header banner, the
+   home quote/enquiry band, and CTA bands by their data-cms-bg key suffix, so
+   it covers all pages without per-page rules. */
+[data-cms-bg$=".header.bg"],
+[data-cms-bg$=".cta.bg"],
+[data-cms-bg$=".quote.bg"],
+.cta-section .cta-wrapper {
+  position: relative;
+}
+[data-cms-bg$=".header.bg"]::before,
+[data-cms-bg$=".cta.bg"]::before,
+[data-cms-bg$=".quote.bg"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(17, 24, 39, 0.80) 0%, rgba(17, 24, 39, 0.55) 55%, rgba(17, 24, 39, 0.35) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+[data-cms-bg$=".header.bg"] > *,
+[data-cms-bg$=".cta.bg"] > *,
+[data-cms-bg$=".quote.bg"] > * {
+  position: relative;
+  z-index: 1;
+}
