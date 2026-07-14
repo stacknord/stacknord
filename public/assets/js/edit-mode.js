@@ -137,6 +137,8 @@
       else fields[i].removeAttribute("contenteditable");
     }
 
+    freezeSliders(editing);
+
     if (editing) {
       refreshImageBadges();
       refreshHideBadges();
@@ -145,6 +147,31 @@
       removeAllImageBadges();
       removeAllHideBadges();
       closeIconPicker();
+    }
+  }
+
+  // Sliders (Swiper) fight inline editing: the hero autoplays every 5s + uses
+  // loop/fade, so slides rotate away mid-click and stacked clones intercept
+  // the click - text is only editable "sometimes". While edit mode is ON we
+  // stop every Swiper's autoplay and disable its touch-drag, so slides hold
+  // still and clicks land on the text. Restored on exit. The CSS
+  // (body.cms-editing) also restricts clicks to the visible slide.
+  function freezeSliders(on) {
+    var els = document.querySelectorAll(".swiper, .main-slider, .swiper-container");
+    for (var i = 0; i < els.length; i++) {
+      var sw = els[i].swiper;
+      if (!sw) continue;
+      try {
+        if (on) {
+          if (sw.autoplay && sw.autoplay.stop) sw.autoplay.stop();
+          sw.allowTouchMove = false;
+        } else {
+          sw.allowTouchMove = true;
+          if (sw.autoplay && sw.autoplay.start) sw.autoplay.start();
+        }
+      } catch (e) {
+        /* ignore a swiper that doesn't expose autoplay */
+      }
     }
   }
 

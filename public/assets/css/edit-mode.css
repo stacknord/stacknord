@@ -290,6 +290,18 @@ body.cms-editing [data-cms-hidden="1"] {
   outline-offset: 2px;
 }
 
+/* Hero slider uses effect:fade + loop -> all slides are stacked in the same
+   spot, only the active one visible. Off-screen/faded clones would otherwise
+   swallow the click. In edit mode, let ONLY the visible (active) slide's
+   content receive clicks, so you always edit the text you can actually see.
+   (Scoped to the fade hero, not the horizontal card carousels.) */
+body.cms-editing .main-slider .swiper-slide:not(.swiper-slide-active) {
+  pointer-events: none !important;
+}
+body.cms-editing .main-slider .swiper-slide-active {
+  pointer-events: auto !important;
+}
+
 /* Toast */
 #cms-toast {
   position: fixed;
