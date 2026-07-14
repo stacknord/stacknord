@@ -173,8 +173,18 @@
         if (on) {
           if (sw.autoplay && sw.autoplay.stop) sw.autoplay.stop();
           sw.allowTouchMove = false;
+          // Instant slide switch (no 1.5s fade). The hero is effect:fade + loop
+          // -> mid-fade two slides' text overlap and neither is cleanly
+          // clickable. With speed 0, clicking a pagination dot to move to the
+          // slide you want to edit is immediate, so there's no overlap window.
+          if (sw._cmsSpeed == null) sw._cmsSpeed = sw.params.speed;
+          sw.params.speed = 0;
         } else {
           sw.allowTouchMove = true;
+          if (sw._cmsSpeed != null) {
+            sw.params.speed = sw._cmsSpeed;
+            sw._cmsSpeed = null;
+          }
           if (sw.autoplay && sw.autoplay.start) sw.autoplay.start();
         }
       } catch (e) {
