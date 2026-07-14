@@ -2229,3 +2229,16 @@ blockquote span {
 .service-card .service-thumb img {
   padding: 14px;
 }
+
+/* Hide the theme's "global shipping" background patterns - world map with
+   flight routes + planes (map-pattern), plane/ship/truck patterns. Off-brand
+   for a material-handling equipment company; sections keep their plain bg. */
+.map-pattern,
+.plane-pattern,
+.ship-pattern,
+.truck-pattern,
+[class*="plane-pattern"],
+[class*="ship-pattern"] {
+  display: none !important;
+  background-image: none !important;
+}
