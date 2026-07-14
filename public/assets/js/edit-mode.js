@@ -162,8 +162,7 @@
   // loop/fade, so slides rotate away mid-click and stacked clones intercept
   // the click - text is only editable "sometimes". While edit mode is ON we
   // stop every Swiper's autoplay and disable its touch-drag, so slides hold
-  // still and clicks land on the text. Restored on exit. The CSS
-  // (body.cms-editing) also restricts clicks to the visible slide.
+  // still and clicks land on the text. Restored on exit.
   function freezeSliders(on) {
     var els = document.querySelectorAll(".swiper, .main-slider, .swiper-container");
     for (var i = 0; i < els.length; i++) {
@@ -179,17 +178,63 @@
           // slide you want to edit is immediate, so there's no overlap window.
           if (sw._cmsSpeed == null) sw._cmsSpeed = sw.params.speed;
           sw.params.speed = 0;
+          if (sw.params.effect === "fade") freezeFadeSlider(sw, true);
         } else {
           sw.allowTouchMove = true;
           if (sw._cmsSpeed != null) {
             sw.params.speed = sw._cmsSpeed;
             sw._cmsSpeed = null;
           }
+          if (sw.params.effect === "fade") freezeFadeSlider(sw, false);
           if (sw.autoplay && sw.autoplay.start) sw.autoplay.start();
         }
       } catch (e) {
         /* ignore a swiper that doesn't expose autoplay */
       }
+    }
+  }
+
+  // Fade+loop sliders (the hero) keep the active slide's loop CLONES stacked at
+  // opacity:1 in the same spot, so their text superimposes and a click can land
+  // on a hidden clone - the "hero only sometimes editable" bug. In edit mode,
+  // show EXACTLY the current slide and display:none the rest, picking it by
+  // Swiper's activeIndex (with fallbacks) - NOT by the .swiper-slide-active
+  // class, which mid-loop can be on no slide at all (a CSS rule keyed on it
+  // once hid every slide -> white hero). Re-applied on every slideChange (the
+  // pagination dots still work, instantly, to reach the other slides).
+  function applyFadeSlideVisibility(sw) {
+    var slides = sw.slides || [];
+    if (!slides.length) return;
+    var idx = sw.activeIndex;
+    if (idx == null || idx < 0 || idx >= slides.length || !slides[idx]) idx = 0;
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].style.display = i === idx ? "" : "none";
+    }
+  }
+
+  function freezeFadeSlider(sw, on) {
+    if (on) {
+      // Normalize the loop position first: after autoplay, activeIndex can sit
+      // on a clone. slideToLoop(realIndex, 0) snaps (instantly, speed already
+      // 0) to the real slide and makes Swiper recompute its slide state.
+      if (typeof sw.slideToLoop === "function" && typeof sw.realIndex === "number") {
+        sw.slideToLoop(sw.realIndex, 0);
+      }
+      applyFadeSlideVisibility(sw);
+      if (!sw._cmsSlideHandler) {
+        sw._cmsSlideHandler = function () {
+          applyFadeSlideVisibility(sw);
+        };
+        sw.on("slideChange", sw._cmsSlideHandler);
+      }
+    } else {
+      if (sw._cmsSlideHandler) {
+        sw.off("slideChange", sw._cmsSlideHandler);
+        sw._cmsSlideHandler = null;
+      }
+      var slides = sw.slides || [];
+      for (var i = 0; i < slides.length; i++) slides[i].style.display = "";
+      if (typeof sw.update === "function") sw.update();
     }
   }
 

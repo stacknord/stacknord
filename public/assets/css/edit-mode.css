@@ -314,19 +314,12 @@ body.cms-editing [data-cms-hidden="1"] {
   outline-offset: 2px;
 }
 
-/* Hero slider = effect:fade + loop. Swiper leaves SEVERAL slides (the active
-   one PLUS its loop clones) stacked at opacity:1 in the same spot, so their
-   text superimposes and a click can land on a hidden non-active slide - which
-   is why the hero was only "sometimes" editable (pointer-events:none alone
-   wasn't enough; the visible-but-not-active clones still caught clicks). In
-   edit mode, hard-HIDE every non-active slide so EXACTLY ONE hero slide exists
-   in layout - no overlap, always cleanly editable. To edit a different slide,
-   click a pagination dot; freezeSliders() makes that switch instant (speed 0)
-   so there's no fade window where two slides overlap. Scoped to the fade hero,
-   not the horizontal card carousels. */
-body.cms-editing .main-slider .swiper-slide:not(.swiper-slide-active) {
-  display: none !important;
-}
+/* Hero slider (effect:fade + loop): which slide is visible in edit mode is
+   managed by JS (freezeHeroSlides in edit-mode.js) via inline styles - NOT by
+   a CSS rule keyed on Swiper's .swiper-slide-active class. That class is
+   unreliable mid-loop (after autoplay has run, Swiper can leave NO slide
+   carrying it - a CSS :not(.swiper-slide-active) rule then hid EVERY slide ->
+   white hero). JS picks the real current slide by index instead. */
 
 /* Toast */
 #cms-toast {
