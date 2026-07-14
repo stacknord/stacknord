@@ -314,12 +314,29 @@ body.cms-editing [data-cms-hidden="1"] {
   outline-offset: 2px;
 }
 
-/* Hero slider (effect:fade + loop): which slide is visible in edit mode is
-   managed by JS (freezeHeroSlides in edit-mode.js) via inline styles - NOT by
-   a CSS rule keyed on Swiper's .swiper-slide-active class. That class is
-   unreliable mid-loop (after autoplay has run, Swiper can leave NO slide
-   carrying it - a CSS :not(.swiper-slide-active) rule then hid EVERY slide ->
-   white hero). JS picks the real current slide by index instead. */
+/* Hero slider (effect:fade + loop): in edit mode freezeHero() (edit-mode.js)
+   destroys the loop clones, shows one real slide via inline styles, and injects
+   its own dots (below) into .slider-pagination to switch slides. Visibility is
+   driven entirely by JS - NOT by a CSS rule keyed on Swiper's
+   .swiper-slide-active class, which is unreliable mid-loop (once hid EVERY slide
+   -> white hero). */
+body.cms-editing .slider-pagination .cms-hero-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin: 4px;
+  background: #94a3b8;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background 0.15s ease;
+}
+body.cms-editing .slider-pagination .cms-hero-dot.active {
+  background: #2563eb;
+}
+body.cms-editing .slider-pagination .cms-hero-dot:hover {
+  background: #475569;
+}
 
 /* Toast */
 #cms-toast {

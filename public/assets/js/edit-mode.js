@@ -158,21 +158,18 @@
     }
   }
 
-  // The hero Swiper (autoplay + loop + fade) fights inline editing: while it
-  // autoplays, the slide the admin is trying to click rotates away every 5s.
-  // The ONLY thing we do in edit mode is STOP autoplay + disable touch-drag, so
-  // the currently-shown slide holds still and its text is clickable/editable.
-  // Restored on exit.
-  //
-  // We deliberately do NOT hide/show/reposition slides or change transition
-  // speed. Earlier attempts to "show only the current slide" broke on this
-  // build: it positions off-screen slides with big translateX while keeping the
-  // loop clone that carries .swiper-slide-active (and sw.activeIndex) thousands
-  // of px off-screen, so any class/index/opacity-based pick could force-show an
-  // invisible slide and hide the real one -> WHITE hero. With autoplay simply
-  // stopped, exactly one slide sits on-screen (the rest are translated away),
-  // so there's nothing to hide and the hero can never blank. To edit a
-  // different hero slide, use the pagination dots to bring it on-screen.
+  // Sliders (Swiper) fight inline editing. For every slider we stop autoplay +
+  // disable touch-drag so slides hold still. The HERO (effect:fade + loop) needs
+  // more: it keeps LOOP CLONES stacked on top of the real slides, a clone (not
+  // the visible slide) grabs pointer-events, and Swiper REGENERATES those clones
+  // after each transition - so a hero field is only editable for ~1.5s after a
+  // dot click, then the clone the user was editing is replaced and editing dies.
+  // Diagnosed live: elementFromPoint over the visible heading returned a
+  // swiper-slide-duplicate's title. Fix (freezeHero): remove the clones
+  // (loopDestroy), then take manual control - show exactly one REAL slide
+  // (opacity/transform/pointer-events) and drive slide switching with our own
+  // dots. With no clones there is nothing to regenerate, so editing sticks.
+  // Fully restored (loopCreate + autoplay) on exit.
   function freezeSliders(on) {
     var els = document.querySelectorAll(".swiper, .main-slider, .swiper-container");
     for (var i = 0; i < els.length; i++) {
@@ -182,7 +179,9 @@
         if (on) {
           if (sw.autoplay && sw.autoplay.stop) sw.autoplay.stop();
           sw.allowTouchMove = false;
+          if (sw.params && sw.params.effect === "fade") freezeHero(sw, true);
         } else {
+          if (sw.params && sw.params.effect === "fade") freezeHero(sw, false);
           sw.allowTouchMove = true;
           if (sw.autoplay && sw.autoplay.start) sw.autoplay.start();
         }
@@ -190,6 +189,105 @@
         /* ignore a swiper that doesn't expose autoplay */
       }
     }
+  }
+
+  function freezeHero(sw, on) {
+    if (on) {
+      var realIndex = typeof sw.realIndex === "number" ? sw.realIndex : 0;
+      if (sw.params.loop && typeof sw.loopDestroy === "function") {
+        sw.loopDestroy();
+        sw._cmsLoopWasOn = true;
+      }
+      sw._cmsHeroSlides = sw.el.querySelectorAll(".swiper-slide");
+      showHeroSlide(sw, Math.min(Math.max(realIndex, 0), sw._cmsHeroSlides.length - 1));
+      buildHeroDots(sw);
+    } else {
+      removeHeroDots(sw);
+      var slides = sw._cmsHeroSlides || sw.el.querySelectorAll(".swiper-slide");
+      for (var i = 0; i < slides.length; i++) {
+        slides[i].style.removeProperty("opacity");
+        slides[i].style.removeProperty("transform");
+        slides[i].style.removeProperty("pointer-events");
+        slides[i].style.removeProperty("z-index");
+      }
+      if (sw._cmsLoopWasOn && typeof sw.loopCreate === "function") {
+        sw.loopCreate();
+        sw._cmsLoopWasOn = false;
+      }
+      if (typeof sw.update === "function") sw.update();
+      if (sw.pagination && typeof sw.pagination.render === "function") {
+        try {
+          sw.pagination.render();
+          sw.pagination.update();
+        } catch (e) {
+          /* ignore */
+        }
+      }
+      sw._cmsHeroSlides = null;
+    }
+  }
+
+  // Show exactly one real hero slide; hide the rest. Uses !important inline
+  // styles so it beats the theme's fade CSS, and never depends on Swiper's
+  // (unreliable, clone-polluted) active-slide state.
+  function showHeroSlide(sw, idx) {
+    var slides = sw._cmsHeroSlides;
+    if (!slides || !slides.length) return;
+    for (var i = 0; i < slides.length; i++) {
+      if (i === idx) {
+        slides[i].style.setProperty("opacity", "1", "important");
+        slides[i].style.setProperty("transform", "translateX(0px)", "important");
+        slides[i].style.setProperty("pointer-events", "auto", "important");
+        slides[i].style.setProperty("z-index", "2", "important");
+      } else {
+        slides[i].style.setProperty("opacity", "0", "important");
+        slides[i].style.setProperty("pointer-events", "none", "important");
+        slides[i].style.setProperty("z-index", "1", "important");
+      }
+    }
+    sw._cmsHeroIndex = idx;
+    updateHeroDots(sw);
+  }
+
+  // Swiper's own pagination is unreliable once the loop is destroyed, so we
+  // replace it with our own dots (one per real slide) that call showHeroSlide.
+  function buildHeroDots(sw) {
+    var pag = (sw.pagination && sw.pagination.el) || document.querySelector(".slider-pagination");
+    if (!pag) return;
+    sw._cmsPag = pag;
+    pag.innerHTML = "";
+    sw._cmsDots = [];
+    for (var i = 0; i < sw._cmsHeroSlides.length; i++) {
+      (function (idx) {
+        var dot = document.createElement("span");
+        dot.className = "cms-hero-dot";
+        dot.setAttribute("role", "button");
+        dot.title = "Edit hero slide " + (idx + 1);
+        dot.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          showHeroSlide(sw, idx);
+        });
+        pag.appendChild(dot);
+        sw._cmsDots.push(dot);
+      })(i);
+    }
+    updateHeroDots(sw);
+  }
+
+  function updateHeroDots(sw) {
+    if (!sw._cmsDots) return;
+    for (var i = 0; i < sw._cmsDots.length; i++) {
+      sw._cmsDots[i].className = "cms-hero-dot" + (i === sw._cmsHeroIndex ? " active" : "");
+    }
+  }
+
+  function removeHeroDots(sw) {
+    if (sw._cmsPag) {
+      sw._cmsPag.innerHTML = ""; // loopCreate + pagination.render rebuild the real dots
+      sw._cmsPag = null;
+    }
+    sw._cmsDots = null;
   }
 
   // ---- text/richtext field tracking --------------------------------------
