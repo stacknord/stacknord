@@ -184,6 +184,20 @@ body.cms-editing [data-ci-img]:hover {
   background: #d97706;
 }
 
+/* Map edit badge - reuses the image-badge machinery but a blue tint + a dashed
+   outline on the map wrapper, so it reads as "click here to change the map". */
+.cms-img-badge.cms-map-badge {
+  background: #2563eb;
+  color: #fff;
+}
+.cms-img-badge.cms-map-badge:hover {
+  background: #1d4ed8;
+}
+body.cms-editing [data-cms-map] {
+  outline: 2px dashed rgba(37, 99, 235, 0.6);
+  outline-offset: 2px;
+}
+
 #cms-file-input {
   display: none;
 }

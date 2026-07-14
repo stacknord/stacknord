@@ -703,7 +703,7 @@
   // badges stay pinned to their image, and safe to call repeatedly (skips
   // elements that already have a badge; drops badges for removed elements).
   function refreshImageBadges() {
-    var targets = document.querySelectorAll("[data-cms-img], [data-cms-bg], [data-ci-img]");
+    var targets = document.querySelectorAll("[data-cms-img], [data-cms-bg], [data-ci-img], [data-cms-map]");
     for (var i = 0; i < targets.length; i++) {
       if (!imageBadges.has(targets[i])) imageBadges.set(targets[i], makeImageBadge(targets[i]));
     }
@@ -720,15 +720,51 @@
   function makeImageBadge(imgEl) {
     var badge = document.createElement("button");
     badge.type = "button";
-    badge.className = "cms-img-badge";
-    badge.textContent = "\u{1F4F7} change";
+    var isMap = imgEl.hasAttribute("data-cms-map");
+    badge.className = isMap ? "cms-img-badge cms-map-badge" : "cms-img-badge";
+    badge.textContent = isMap ? "\u{1F5FA}\u{FE0F} Edit map" : "\u{1F4F7} change";
     badge.addEventListener("click", function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
-      openImagePicker(imgEl);
+      if (isMap) editMap(imgEl);
+      else openImagePicker(imgEl);
     });
     document.body.appendChild(badge);
     return badge;
+  }
+
+  // Map is a Google-Maps <iframe>; a non-technical admin can't hand-edit an
+  // embed URL. Prompt for the plain business ADDRESS (built into a keyless
+  // maps.google.com/?q=...&output=embed URL) or accept a pasted Google "Embed
+  // a map" <iframe>/link. The resulting src is stored against data-cms-map's
+  // key (inject.ts AttrHandler puts it back on the iframe's src on every load).
+  function editMap(mapEl) {
+    var key = mapEl.getAttribute("data-cms-map");
+    var iframe = mapEl.querySelector("iframe");
+    var input = window.prompt(
+      "Show your location on the map.\n\nType your business address (e.g. \"12 MG Road, Rajkot, Gujarat\")\nOR paste a Google Maps “Embed a map” link:",
+      "",
+    );
+    if (input === null) return;
+    input = input.trim();
+    if (!input) return;
+    var src;
+    if (/<iframe/i.test(input)) {
+      var m = input.match(/src=["']([^"']+)["']/i);
+      src = m ? m[1] : null;
+    } else if (/^https?:\/\//i.test(input)) {
+      src = input;
+    } else {
+      src = "https://maps.google.com/maps?q=" + encodeURIComponent(input) + "&output=embed";
+    }
+    if (!src) {
+      toastMsg("Couldn't read that – paste the map link, or just type your address", true);
+      return;
+    }
+    if (iframe) iframe.src = src;
+    edits.set(key, src);
+    updateSaveState();
+    toastMsg("Map updated – click Save changes");
   }
 
   function positionImageBadge(imgEl, badge) {
