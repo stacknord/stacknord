@@ -2211,3 +2211,21 @@ blockquote span {
   width: 100% !important;
   height: 100% !important;
 }
+
+/* Product-card images: CONTAIN so tall stacker/pallet-truck cutouts AND the
+   wide wire-rope hoist all show the whole product (no crop-to-a-strip), on a
+   clean light tile - keeps every card consistent. */
+.service-item .service-thumb,
+.service-card .service-thumb {
+  background: #f5f6f8;
+}
+.service-item .service-thumb img,
+.service-card .service-thumb img,
+.service-item .service-thumb,
+.service-card .service-thumb img {
+  object-fit: contain !important;
+}
+.service-item .service-thumb img,
+.service-card .service-thumb img {
+  padding: 14px;
+}
