@@ -205,8 +205,10 @@
       removeHeroDots(sw);
       var slides = sw._cmsHeroSlides || sw.el.querySelectorAll(".swiper-slide");
       for (var i = 0; i < slides.length; i++) {
+        slides[i].style.removeProperty("display");
         slides[i].style.removeProperty("opacity");
         slides[i].style.removeProperty("transform");
+        slides[i].style.removeProperty("transition");
         slides[i].style.removeProperty("pointer-events");
         slides[i].style.removeProperty("z-index");
       }
@@ -235,14 +237,20 @@
     if (!slides || !slides.length) return;
     for (var i = 0; i < slides.length; i++) {
       if (i === idx) {
+        slides[i].style.setProperty("display", "block", "important");
         slides[i].style.setProperty("opacity", "1", "important");
         slides[i].style.setProperty("transform", "translateX(0px)", "important");
+        slides[i].style.setProperty("transition", "none", "important"); // no 1.5s fade fight
         slides[i].style.setProperty("pointer-events", "auto", "important");
         slides[i].style.setProperty("z-index", "2", "important");
       } else {
-        slides[i].style.setProperty("opacity", "0", "important");
-        slides[i].style.setProperty("pointer-events", "none", "important");
-        slides[i].style.setProperty("z-index", "1", "important");
+        // display:none (NOT opacity:0) - the theme puts transition-duration:1500ms
+        // on the slides, so opacity:0 FADES over 1.5s and overlaps the shown
+        // slide during the fade (its title still catches the click). display:none
+        // removes the hidden slides outright. Safe because we drive switching
+        // with our own dots, not Swiper's slideTo (which needs the slides laid
+        // out); Swiper is fully rebuilt on exit via loopCreate.
+        slides[i].style.setProperty("display", "none", "important");
       }
     }
     sw._cmsHeroIndex = idx;
