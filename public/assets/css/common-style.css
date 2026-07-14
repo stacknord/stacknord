@@ -2248,3 +2248,24 @@ blockquote span {
 .promo-item {
   background-image: none !important;
 }
+
+/* Off-brand theme photo/illustration backgrounds baked into the theme CSS
+   (not CMS keys, so they can't be swapped in Edit mode). Strip each one:
+   - .content-features .bg-half : a red long-haul SEMI-TRUCK (content-bg-2.jpg)
+     as a decorative half-panel behind the stats/counter block.
+   - .cta-wrapper .cta-men      : a courier holding a parcel (delivery-men-2.png)
+     overlaid on the CTA - clashes with the on-brand warehouse-worker photo.
+   - .counter-wrap / .feature-tab .tab-inner : the "global shipping" world-map +
+     flight-route pattern (map-pattern.png) set directly on these classes, which
+     the .map-pattern rule above never reached.
+   All are pure decoration; blanking them leaves clean, on-brand sections. */
+.content-features .bg-half {
+  background-image: none !important;
+}
+.cta-wrapper .cta-men {
+  display: none !important;
+}
+.counter-wrap,
+.feature-tab .tab-inner {
+  background-image: none !important;
+}
