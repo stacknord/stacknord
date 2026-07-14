@@ -1,6 +1,44 @@
 import type { Item, BlogPost } from "./collections";
 import { esc } from "./collections";
 
+// An icon field holds EITHER a font-icon class ("logis logis-truck-2") OR an
+// uploaded image URL (the client can "add their own icon" from the inline
+// picker). A URL renders as a background-image on an <i class="cms-custom-icon">
+// (sized/reset by a public CSS rule in main.css so it fills the theme's icon
+// slot instead of the tiny 1em glyph box); anything else is a plain glyph <i>.
+// The <i> tag is kept for both (no element swap) so inline edit-mode can re-pick
+// either kind without rebuilding the DOM. data-ci-icon makes it clickable in the
+// inline editor (mirrors data-cms-icon for static icons).
+export function iconIsImage(v: string): boolean {
+  return /^(https?:\/\/|\/|data:)/.test(v.trim());
+}
+// Percent-encode anything that could break OUT of the CSS url('...') token (or
+// the surrounding HTML style="" attribute) - quotes, parens, backslash, angle
+// brackets, whitespace. A normal R2 URL ("/media/x.png") has none of these, so
+// it is unchanged; a hostile value can neither close the url() nor the attr.
+function cssUrl(v: string): string {
+  return v.replace(/['"()\\<>\s]/g, encodeURIComponent);
+}
+function iconMarkup(value: string | undefined, ciRef: string): string {
+  const v = (value ?? "").trim() || "logis logis-truck-2";
+  if (iconIsImage(v)) {
+    return `<i class="cms-custom-icon" style="background-image:url('${cssUrl(v)}')" data-ci-icon="${ciRef}"></i>`;
+  }
+  return `<i class="${esc(v)}" data-ci-icon="${ciRef}"></i>`;
+}
+
+// Collection text fields (title/body/name/...) are PLAIN TEXT: the inline editor
+// stores each card field's textContent (not innerHTML), the admin form stores
+// the typed string, and both are emitted HTML-escaped via esc(). This is the
+// only rendering that is provably safe (a stored "<script>"/"<img onerror>" is
+// shown as inert text, never parsed) AND free of the double-escape bug (a plain
+// "&"/"Forklifts & Co" escapes exactly once -> renders correctly). Card fields
+// carry no markup, so no inline formatting is offered here - a deliberate
+// trade for guaranteed safety over a leaky denylist on raw HTML.
+function txt(v: unknown): string {
+  return esc(String(v ?? ""));
+}
+
 // Card markup copied verbatim from the theme's service-item card
 // (src/templates/index.html, .service-section > .row > .col-lg-4),
 // with DB fields substituted in. Keeps exact classes so theme CSS/JS
@@ -23,12 +61,11 @@ import { esc } from "./collections";
 // declares its real parameter type for internal type-safety.
 export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   services(i: Item): string {
-    const title = esc(i.data.title ?? "");
-    const body = esc(i.data.body ?? "");
+    const title = txt(i.data.title);
+    const body = txt(i.data.body);
     const image = i.image || "/assets/img/post-1.jpg";
-    const icon = i.data.icon || "logis logis-truck-2";
     const href = i.data.readMoreHref || (i.slug ? `/services/${i.slug}` : "/services/sample");
-    const readMoreLabel = esc(i.data.readMoreLabel ?? "Read More");
+    const readMoreLabel = txt(i.data.readMoreLabel ?? "Read More");
 
     return `<div class="col-lg-4 col-md-6">
             <div class="service-item wow fade-in-bottom" data-wow-delay="100ms">
@@ -37,7 +74,7 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
               </div>
               <div class="service-content">
                 <div class="service-icon">
-                  <i class="${icon}"></i>
+                  ${iconMarkup(i.data.icon as string | undefined, `services:${i.id}:icon`)}
                 </div>
                 <h3><a href="${href}" data-ci="services:${i.id}:title">${title}</a></h3>
                 <p data-ci="services:${i.id}:body">
@@ -62,8 +99,8 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   // company.html (.team-section > .row > .col-lg-3 > .team-item) - no
   // carousel variant needed.
   team_members(i: Item): string {
-    const name = esc(i.data.name ?? "");
-    const position = esc(i.data.position ?? "");
+    const name = txt(i.data.name);
+    const position = txt(i.data.position);
     const photo = i.image || "/assets/img/team-1.jpg";
     const href = i.slug ? `/team/${i.slug}` : "/team/sample";
     const facebook = i.data.facebook || "#";
@@ -125,8 +162,8 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   // free - used only to keep the first item expanded by default like the
   // theme markup did, with no engine change needed.
   faq_items(i: Item, idx?: number): string {
-    const question = esc(i.data.question ?? "");
-    const answer = esc(i.data.answer ?? "");
+    const question = txt(i.data.question);
+    const answer = txt(i.data.answer);
     const headingId = `faq-heading-${i.id}`;
     const collapseId = `faq-collapse-${i.id}`;
     const isOpen = idx === 0;
@@ -164,8 +201,8 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   // (only lives on company.html - no other page uses it).
   branches(i: Item): string {
     const raw = String(i.data.country ?? "");
-    const country = esc(raw);
-    const address = esc(i.data.address ?? "");
+    const country = txt(raw);
+    const address = txt(i.data.address);
     // ponytail: theme shipped no flag files -> emoji flag from country name;
     // if an admin uploads a real flag image, that wins.
     const FLAG: Record<string, string> = {
@@ -194,10 +231,9 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   // rendered in company's own card style: no icon-box wrapper, no
   // read-more link (matches company.html verbatim).
   "services:card"(i: Item): string {
-    const title = esc(i.data.title ?? "");
-    const body = esc(i.data.body ?? "");
+    const title = txt(i.data.title);
+    const body = txt(i.data.body);
     const image = i.image || "/assets/img/post-1.jpg";
-    const icon = i.data.icon || "logis logis-truck-2";
     const href = i.data.readMoreHref || (i.slug ? `/services/${i.slug}` : "/services/sample");
 
     return `<div class="col-lg-4 col-md-6">
@@ -206,7 +242,7 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
                 <img src="${image}" alt="thumb" data-ci-img="services:${i.id}:image" />
               </div>
               <div class="service-content">
-                <i class="${icon}"></i>
+                ${iconMarkup(i.data.icon as string | undefined, `services:${i.id}:icon`)}
                 <h3><a href="${href}" data-ci="services:${i.id}:title">${title}</a></h3>
                 <p data-ci="services:${i.id}:body">
                   ${body}
@@ -234,9 +270,9 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
 };
 
 function projectItem(i: Item, wrapOpen: string, wrapClose: string): string {
-  const category = esc(i.data.category ?? "");
+  const category = txt(i.data.category);
   const categoryHref = i.data.categoryHref || "/projects";
-  const title = esc(i.data.title ?? "");
+  const title = txt(i.data.title);
   const image = i.image || "/assets/img/post-1.jpg";
   const href = i.slug ? `/projects/${i.slug}` : "/projects/sample";
 
@@ -256,9 +292,9 @@ function projectItem(i: Item, wrapOpen: string, wrapClose: string): string {
 }
 
 function testimonialItem(i: Item, wrapOpen: string, wrapClose: string): string {
-  const name = esc(i.data.name ?? "");
-  const role = esc(i.data.role ?? "");
-  const quote = esc(i.data.quote ?? "");
+  const name = txt(i.data.name);
+  const role = txt(i.data.role);
+  const quote = txt(i.data.quote);
   const photo = i.image || "/assets/img/team-1.jpg";
   const rating = Math.max(0, Math.min(5, Math.round(Number(i.data.rating) || 0)));
   const stars = `<li><i class="fa-sharp fa-solid fa-star"></i></li>`.repeat(rating);
@@ -285,11 +321,11 @@ function testimonialItem(i: Item, wrapOpen: string, wrapClose: string): string {
 }
 
 function blogItem(i: BlogPost, wrapOpen: string, wrapClose: string, cardClass: string): string {
-  const title = esc(i.title ?? "");
-  const excerpt = esc(i.excerpt ?? "");
-  const author = esc(i.author ?? "");
-  const category = esc(i.category ?? "");
-  const dateLabel = esc(i.date_label ?? "");
+  const title = txt(i.title);
+  const excerpt = txt(i.excerpt);
+  const author = txt(i.author);
+  const category = txt(i.category);
+  const dateLabel = txt(i.date_label);
   const image = i.image || "/assets/img/post-1.jpg";
   const href = i.slug ? `/blog/${i.slug}` : "/blog/sample";
   // Only the index teaser variant carries the `wow` reveal class - only it

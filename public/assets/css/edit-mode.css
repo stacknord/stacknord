@@ -189,14 +189,17 @@ body.cms-editing [data-ci-img]:hover {
 }
 
 /* Icon glyphs - same affordance family as image/bg fields (touch-safe,
-   persistent while edit mode is ON). */
-body.cms-editing [data-cms-icon] {
+   persistent while edit mode is ON). Covers both static [data-cms-icon] and
+   dynamic collection-card [data-ci-icon] (service-card icons etc.). */
+body.cms-editing [data-cms-icon],
+body.cms-editing [data-ci-icon] {
   cursor: pointer;
   outline: 2px dashed rgba(168, 85, 247, 0.65);
   outline-offset: 2px;
 }
 
-body.cms-editing [data-cms-icon]:hover {
+body.cms-editing [data-cms-icon]:hover,
+body.cms-editing [data-ci-icon]:hover {
   outline-color: #a855f7;
 }
 
@@ -233,6 +236,27 @@ body.cms-editing [data-cms-attr$=":data-count"]:hover {
 
 #cms-icon-picker.open {
   display: grid;
+}
+
+/* "Upload your own icon" - spans the whole 6-col grid above the glyph choices. */
+.cms-icon-upload {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  margin-bottom: 4px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: #e2e8f0;
+  cursor: pointer;
+  font: 600 12px/1 system-ui, -apple-system, sans-serif;
+}
+
+.cms-icon-upload:hover {
+  background: #2563eb;
+  border-color: #93c5fd;
 }
 
 .cms-icon-choice {

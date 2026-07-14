@@ -274,4 +274,66 @@ describe("injectLists", () => {
       expect(out).toContain("Sample Post");
     });
   });
+
+  describe("card icons + escaping", () => {
+    it("tags a glyph icon with data-ci-icon so the inline picker can edit it", async () => {
+      await env.DB.prepare(
+        `INSERT INTO collection_items (collection,slug,sort_order,data,status) VALUES
+         ('services','glyph',1,'{"title":"A","body":"b","icon":"logis logis-truck-2"}','published')`,
+      ).run();
+      const out = await injectLists(res(`<div data-cms-list="services">FALLBACK</div>`), env).text();
+      expect(out).toContain('<i class="logis logis-truck-2" data-ci-icon="services:');
+    });
+
+    it("renders an uploaded custom-icon URL as a background-image <i>, still editable", async () => {
+      await env.DB.prepare(
+        `INSERT INTO collection_items (collection,slug,sort_order,data,status) VALUES
+         ('services','custom',1,'{"title":"A","body":"b","icon":"/media/my-icon.png"}','published')`,
+      ).run();
+      const out = await injectLists(res(`<div data-cms-list="services">FALLBACK</div>`), env).text();
+      expect(out).toContain('class="cms-custom-icon"');
+      expect(out).toContain("background-image:url('/media/my-icon.png')");
+      expect(out).toContain('data-ci-icon="services:');
+    });
+
+    it("percent-encodes a hostile icon URL so it cannot break out of the CSS url()", async () => {
+      await env.DB.prepare(
+        `INSERT INTO collection_items (collection,slug,sort_order,data,status) VALUES
+         ('services','evil',1,'{"title":"A","body":"b","icon":"/x'')%3Bbackground:url(evil"}','published')`,
+      ).run();
+      const out = await injectLists(res(`<div data-cms-list="services">FALLBACK</div>`), env).text();
+      // the raw breakout sequence must NOT survive verbatim in the style attr
+      expect(out).not.toContain("');background:url(evil");
+    });
+
+    // Regression: the two payloads that PROVABLY defeated the old rich() denylist
+    // (split-tag reconstruction + `/`-separated onerror) must render fully inert
+    // now that card text is plain-text + esc() (character-level escape, not a
+    // denylist). No live <script>/<img/onerror can survive.
+    it("neutralizes the split-tag and img/onerror payloads that broke the old denylist", async () => {
+      const split = "<scri<script>pt>alert(1)</scri<script>pt>";
+      const img = "<img/onerror=alert(1) src=x>";
+      await env.DB.prepare(
+        `INSERT INTO collection_items (collection,slug,sort_order,data,status) VALUES ('services','xss',1,?,'published')`,
+      )
+        .bind(JSON.stringify({ title: split, body: img }))
+        .run();
+      const out = await injectLists(res(`<div data-cms-list="services">FALLBACK</div>`), env).text();
+      expect(out).not.toContain("<scri"); // no live/partial script tag
+      expect(out).not.toContain("<img/onerror"); // no live onerror img
+      expect(out).toContain("&lt;"); // payload is present but escaped/inert
+    });
+
+    // Regression: a plain "&" in a card field must escape EXACTLY ONCE (was
+    // double-escaping to "&amp;amp;" and showing the literal tag/entity).
+    it("renders a plain ampersand once, not double-escaped", async () => {
+      await env.DB.prepare(
+        `INSERT INTO collection_items (collection,slug,sort_order,data,status) VALUES
+         ('services','amp',1,'{"title":"Air & Sea Freight","body":"b"}','published')`,
+      ).run();
+      const out = await injectLists(res(`<div data-cms-list="services">FALLBACK</div>`), env).text();
+      expect(out).toContain("Air &amp; Sea Freight");
+      expect(out).not.toContain("&amp;amp;");
+    });
+  });
 });

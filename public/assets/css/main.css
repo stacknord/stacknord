@@ -3196,3 +3196,20 @@ html { overflow-x: clip; }
 .site-logo img { max-height: 40px; width: auto; }
 .footer-logo { display: inline-block; background: #fff; padding: 8px 14px; border-radius: 8px; }
 .footer-logo img { max-height: 40px; width: auto; }
+
+/* CMS custom-uploaded icons (client "upload your own icon"). Icon value is an
+   image URL -> rendered as a background-image on <i class="cms-custom-icon">
+   in both the collection cards (cards.ts) and static icons (inject.ts). Fills
+   the theme icon slot instead of the tiny 1em glyph box; min size keeps small
+   source images legible. */
+.cms-custom-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  min-width: 44px;
+  min-height: 44px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  vertical-align: middle;
+}

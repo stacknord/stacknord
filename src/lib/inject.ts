@@ -48,6 +48,21 @@ class AttrHandler {
   }
 }
 
+// An icon value is EITHER a font-icon class or an uploaded image URL (custom
+// icon from the inline picker). A URL renders as a background-image on the same
+// <i class="cms-custom-icon"> (public CSS in main.css sizes/resets it into the
+// theme icon slot - no element swap); a class just replaces the glyph class.
+// The background-image APPENDS to any existing style so it composes with
+// HideHandler's `visibility:hidden` (HideHandler runs first on the shared
+// selector). cssUrl() percent-encodes anything that could break out of the
+// url('...') token or the style attr (mirrors cards.ts cssUrl).
+function iconValueIsImage(v: string): boolean {
+  return /^(https?:\/\/|\/|data:)/.test(v.trim());
+}
+function cssUrl(v: string): string {
+  return v.replace(/['"()\\<>\s]/g, encodeURIComponent);
+}
+
 class IconHandler {
   constructor(private content: Map<string, CmsValue>) {}
   element(el: Element) {
@@ -55,7 +70,15 @@ class IconHandler {
     if (!key) return;
     const v = this.content.get(key);
     if (!v || v.value === "") return; // fallback: leave theme's icon class
-    el.setAttribute("class", v.value);
+    const val = v.value.trim();
+    if (iconValueIsImage(val)) {
+      el.setAttribute("class", "cms-custom-icon");
+      const existing = el.getAttribute("style") ?? "";
+      const sep = existing && !existing.trim().endsWith(";") ? "; " : existing ? " " : "";
+      el.setAttribute("style", `${existing}${sep}background-image:url('${cssUrl(val)}')`);
+    } else {
+      el.setAttribute("class", val);
+    }
   }
 }
 

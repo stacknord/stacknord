@@ -76,4 +76,31 @@ describe("injectContent", () => {
     const out = await inject(res(`<div data-cms="post.body">old</div>`), map({ "post.body": { value: "<p>hi</p>", type: "richtext" } })).text();
     expect(out).toContain("<p>hi</p>");
   });
+
+  it("icon: replaces the glyph class via data-cms-icon", async () => {
+    const out = await inject(res(`<i class="logis logis-truck-2" data-cms-icon="s.icon"></i>`), map({ "s.icon": { value: "logis logis-airplane-flying" } })).text();
+    expect(out).toContain('class="logis logis-airplane-flying"');
+    expect(out).not.toContain("logis-truck-2");
+  });
+
+  it("icon: renders an uploaded image URL as a background-image on the same <i>", async () => {
+    const out = await inject(res(`<i class="logis logis-truck-2" data-cms-icon="s.icon"></i>`), map({ "s.icon": { value: "/media/custom.png" } })).text();
+    expect(out).toContain('class="cms-custom-icon"');
+    expect(out).toMatch(/background-image:url\('\/media\/custom\.png'\)/);
+    expect(out).not.toContain("logis-truck-2");
+  });
+
+  it("icon: leaves the theme's class when value is empty", async () => {
+    const out = await inject(res(`<i class="logis logis-truck-2" data-cms-icon="s.icon"></i>`), map({ "s.icon": { value: "" } })).text();
+    expect(out).toContain('class="logis logis-truck-2"');
+  });
+
+  it("icon: a hidden custom-image icon keeps visibility:hidden (hide composes with bg)", async () => {
+    const out = await inject(
+      res(`<i class="logis logis-truck-2" data-cms-icon="s.icon"></i>`),
+      map({ "s.icon": { value: "/media/custom.png" }, "hide.s.icon": { value: "1" } }),
+    ).text();
+    expect(out).toContain("visibility: hidden");
+    expect(out).toMatch(/background-image:url\('\/media\/custom\.png'\)/);
+  });
 });

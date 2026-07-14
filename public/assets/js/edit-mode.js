@@ -58,7 +58,8 @@
   ];
 
   var iconPicker = null; // built once, reused
-  var pendingIcon = null; // the [data-cms-icon] el the open picker will update
+  var pendingIcon = null; // the [data-cms-icon]/[data-ci-icon] el the open picker will update
+  var iconUploadTarget = null; // set when the picker's "upload own icon" is used (survives closeIconPicker)
 
   build();
   wireGlobalEvents();
@@ -118,7 +119,14 @@
     fileInput.addEventListener("change", function () {
       var file = fileInput.files && fileInput.files[0];
       var targetImg = pendingImg;
+      var targetIcon = iconUploadTarget;
       fileInput.value = "";
+      pendingImg = null;
+      iconUploadTarget = null;
+      if (file && targetIcon) {
+        uploadIconImage(file, targetIcon);
+        return;
+      }
       if (file && targetImg) uploadImage(file, targetImg);
     });
     document.body.appendChild(fileInput);
@@ -188,12 +196,28 @@
   // inline markup are left untouched.
   function sanitizeInline(html) {
     return html
+      // Card text (data-ci) is now rendered RAW server-side, so strip anything
+      // executable before it's stored - <script>/<style> blocks and inline
+      // on*= handlers / javascript: URLs. (Single trusted admin, so this is
+      // defence-in-depth, not the primary trust boundary.)
+      .replace(/<\s*(script|style)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
+      .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+      .replace(/(href|src)\s*=\s*("javascript:[^"]*"|'javascript:[^']*')/gi, "$1=\"#\"")
       .replace(/<div[^>]*>\s*<br\s*\/?>\s*<\/div>/gi, "<br>") // blank line
       .replace(/<\/(?:div|p)>/gi, "")
       .replace(/<(?:div|p)[^>]*>/gi, "<br>")
       .replace(/^(?:\s|&nbsp;|<br\s*\/?>)+/i, "") // no leading break
       .replace(/(?:<br\s*\/?>\s*){3,}/gi, "<br><br>") // cap blank-line runs
       .trim();
+  }
+
+  // Collection-card fields are PLAIN TEXT: cards.ts esc()s them on render, so we
+  // must store textContent (never innerHTML). This guarantees no markup ever
+  // reaches the DB from an edit - so no double-escape ("&amp;"), no stored-HTML
+  // XSS, and the user never sees a stray <tag>. (Static [data-cms] fields stay
+  // innerHTML+sanitizeInline: they are richtext slots rendered raw by inject.ts.)
+  function plainText(el) {
+    return (el.textContent || "").replace(/\s+/g, " ").trim();
   }
 
   function trackField(target) {
@@ -205,7 +229,7 @@
     }
     var ref = target.getAttribute("data-ci");
     if (ref) {
-      itemEdits.set(ref, sanitizeInline(target.innerHTML));
+      itemEdits.set(ref, plainText(target));
       updateSaveState();
     }
   }
@@ -254,7 +278,7 @@
       function (ev) {
         if (!iconPicker || !iconPicker.classList.contains("open")) return;
         if (iconPicker.contains(ev.target)) return;
-        if (ev.target.closest && ev.target.closest("[data-cms-icon]")) return;
+        if (ev.target.closest && ev.target.closest("[data-cms-icon], [data-ci-icon]")) return;
         closeIconPicker();
       },
       true,
@@ -283,7 +307,7 @@
           openImagePicker(img);
           return;
         }
-        var icon = ev.target.closest && ev.target.closest("[data-cms-icon]");
+        var icon = ev.target.closest && ev.target.closest("[data-cms-icon], [data-ci-icon]");
         if (icon) {
           ev.preventDefault();
           ev.stopPropagation();
@@ -308,6 +332,7 @@
 
   function openImagePicker(imgEl) {
     pendingImg = imgEl;
+    iconUploadTarget = null; // never let a cancelled icon-upload hijack this
     fileInput.click();
   }
 
@@ -317,6 +342,21 @@
     if (iconPicker) return iconPicker;
     iconPicker = document.createElement("div");
     iconPicker.id = "cms-icon-picker";
+
+    // "Upload your own" - spans the whole grid row so it reads as a distinct
+    // action above the default glyph grid. Uploads an SVG/PNG and uses it as
+    // the icon (see triggerIconUpload -> uploadIconImage).
+    var upload = document.createElement("button");
+    upload.type = "button";
+    upload.className = "cms-icon-upload";
+    upload.textContent = "⬆️ Upload your own icon";
+    upload.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      triggerIconUpload();
+    });
+    iconPicker.appendChild(upload);
+
     for (var i = 0; i < ICON_CLASSES.length; i++) {
       (function (cls) {
         var btn = document.createElement("button");
@@ -351,15 +391,76 @@
     if (iconPicker) iconPicker.classList.remove("open");
   }
 
+  // An icon field stores EITHER a font-icon class or an image URL. applyIconValue
+  // renders whichever onto the same <i> (no element swap), storeIconEdit records
+  // it against the element's data-cms-icon (static) or data-ci-icon (card) key.
+  // Sizing/reset for the image case lives in the public .cms-custom-icon CSS
+  // rule (main.css), so the only inline style we ever touch is background-image.
+  function applyIconValue(el, value, isImage) {
+    if (isImage) {
+      el.setAttribute("class", "cms-custom-icon");
+      el.style.backgroundImage = "url('" + value.replace(/['"()\\<>\s]/g, encodeURIComponent) + "')";
+    } else {
+      // back to a glyph: clear only the background-image we set (leave any other
+      // inline style, e.g. a hide's visibility, untouched) and set the font class
+      // - .cms-custom-icon is dropped with the class change, so its sizing/reset
+      // stops applying and the theme's glyph styling takes over.
+      el.style.backgroundImage = "";
+      el.setAttribute("class", value);
+    }
+  }
+  function storeIconEdit(el, value) {
+    var key = el.getAttribute("data-cms-icon");
+    if (key) {
+      edits.set(key, value);
+      return;
+    }
+    var ref = el.getAttribute("data-ci-icon");
+    if (ref) itemEdits.set(ref, value);
+  }
+
   function chooseIcon(cls) {
     var iconEl = pendingIcon;
     if (!iconEl) return;
-    iconEl.setAttribute("class", cls);
-    var key = iconEl.getAttribute("data-cms-icon");
-    if (key) edits.set(key, cls);
+    applyIconValue(iconEl, cls, false);
+    storeIconEdit(iconEl, cls);
     updateSaveState();
     closeIconPicker();
     toastMsg("Icon updated – click Save changes");
+  }
+
+  // Picker's "Upload your own icon" -> OS file dialog -> uploadIconImage. The
+  // target is stashed in iconUploadTarget because closeIconPicker() (and the
+  // async file dialog) clears pendingIcon before the upload resolves.
+  function triggerIconUpload() {
+    iconUploadTarget = pendingIcon;
+    pendingImg = null; // never let a cancelled image-upload hijack this
+    closeIconPicker();
+    if (iconUploadTarget) fileInput.click();
+  }
+
+  function uploadIconImage(file, iconEl) {
+    var fd = new FormData();
+    fd.append("file", file);
+    toastMsg("Uploading icon...");
+    fetch("/admin/media?json=1", { method: "POST", body: fd })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      })
+      .then(function (r) {
+        if (!r.ok || !r.data || !r.data.ok || !r.data.url) {
+          throw new Error((r.data && r.data.error) || "Upload failed");
+        }
+        applyIconValue(iconEl, r.data.url, true);
+        storeIconEdit(iconEl, r.data.url);
+        updateSaveState();
+        toastMsg("Custom icon set – click Save changes");
+      })
+      .catch(function (err) {
+        toastMsg("Upload failed: " + (err && err.message ? err.message : "error"), true);
+      });
   }
 
   // ---- counter numbers -------------------------------------------------------
