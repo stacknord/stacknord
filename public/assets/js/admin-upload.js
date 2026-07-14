@@ -7,6 +7,13 @@
 (function () {
   "use strict";
 
+  // Inline upload icon (matches the admin SVG icon set — no emoji, no CDN).
+  var UPLOAD_ICON =
+    '<svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>' +
+    '<polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
+
   document.addEventListener("DOMContentLoaded", function () {
     var inputs = document.querySelectorAll("input[data-upload]");
     for (var i = 0; i < inputs.length; i++) wire(inputs[i]);
@@ -26,7 +33,7 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn btn-sm";
-    btn.textContent = "📁 Upload";
+    btn.innerHTML = UPLOAD_ICON + "<span>Upload</span>";
 
     var fileInput = document.createElement("input");
     fileInput.type = "file";
@@ -52,7 +59,7 @@
   function upload(file, input, preview, btn) {
     var fd = new FormData();
     fd.append("file", file);
-    var origText = btn.textContent;
+    var origHtml = btn.innerHTML;
     btn.disabled = true;
     btn.textContent = "Uploading…";
 
@@ -76,7 +83,7 @@
       })
       .then(function () {
         btn.disabled = false;
-        btn.textContent = origText;
+        btn.innerHTML = origHtml;
       });
   }
 })();

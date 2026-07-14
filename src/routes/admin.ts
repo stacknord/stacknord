@@ -11,7 +11,7 @@
 import type { Context, Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Env } from "../env";
-import { adminLayout, esc } from "../lib/admin-ui";
+import { adminLayout, esc, icon } from "../lib/admin-ui";
 import { currentAdminHash, signSession, verifyPassword, verifySession } from "../lib/auth";
 
 const COOKIE_NAME = "sn_admin";
@@ -27,16 +27,20 @@ function loginPage(error?: string): string {
 <title>Admin Login \u{00B7} StackNord</title>
 <link rel="stylesheet" href="/assets/css/admin.css">
 <style>
-  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-  .login-card { width: 100%; max-width: 360px; }
-  .login-card h1 { margin: 0 0 4px; font-size: 20px; }
-  .login-card .sub { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+  .login-card { width: 100%; max-width: 380px; padding: 28px 30px 30px; }
+  .login-logo { display: flex; justify-content: center; margin-bottom: 14px; }
+  .login-logo span { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 13px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; box-shadow: 0 4px 16px rgba(79, 70, 229, 0.4); }
+  .login-logo .ic { width: 27px; height: 27px; }
+  .login-card h1 { margin: 0 0 4px; font-size: 21px; text-align: center; }
+  .login-card .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 22px; text-align: center; }
 </style>
 </head>
 <body>
 <div class="card login-card">
-  <h1>\u{2699}\u{FE0F} StackNord</h1>
-  <p class="sub">Admin panel login</p>
+  <div class="login-logo"><span>${icon("brand")}</span></div>
+  <h1>StackNord</h1>
+  <p class="sub">Sign in to your admin panel</p>
   ${error ? `<div class="banner err">${esc(error)}</div>` : ""}
   <form method="post" action="/admin/login" autocomplete="off">
     <div class="form-group">
@@ -54,27 +58,66 @@ function loginPage(error?: string): string {
 </html>`;
 }
 
-// Dashboard tiles: every href is a real route (the old dashboard linked all
-// six sections to "#" - dead buttons). "Edit Website" is the primary tile,
-// it's the main entry point into inline on-page editing.
-function dashboardBody(): string {
-  const tiles: Array<{ href: string; blank?: boolean; primary?: boolean; ic: string; t: string; d: string }> = [
-    { href: "/", blank: true, primary: true, ic: "\u{270F}\u{FE0F}", t: "Edit Website", d: "Click any text or image on the live site to edit it" },
-    { href: "/admin/content", ic: "\u{1F4DD}", t: "Content", d: "Edit page text & images" },
-    { href: "/admin/collections", ic: "\u{1F4E6}", t: "Collections", d: "Services, projects, team, etc." },
-    { href: "/admin/blog", ic: "\u{270D}\u{FE0F}", t: "Blog", d: "Write & manage posts" },
-    { href: "/admin/media", ic: "\u{1F5BC}\u{FE0F}", t: "Media", d: "Upload images" },
-    { href: "/admin/leads", ic: "\u{1F4E5}", t: "Leads", d: "Form submissions" },
-    { href: "/admin/settings", ic: "\u{2699}\u{FE0F}", t: "Settings", d: "Site & account settings" },
+// A recent enquiry shown in the dashboard preview (read-only, never edited here).
+type RecentLead = { form_type: string; name: string | null; email: string | null; message: string | null; created_at: number | null };
+
+function shortDate(ts: number | null): string {
+  if (typeof ts !== "number" || !Number.isFinite(ts)) return "";
+  return new Date(ts).toISOString().slice(0, 10);
+}
+
+// Dashboard: a big "Edit your website" call-to-action (the client's main entry
+// point into on-page editing), a grid of quick-access tiles (every href is a
+// real route), and a preview of the latest enquiries so new leads are visible
+// the moment the owner signs in.
+function dashboardBody(recent: RecentLead[]): string {
+  const cta = `<section class="hero-cta">
+    <span class="hero-ic">${icon("editsite")}</span>
+    <div class="hero-body">
+      <h2>Edit your website</h2>
+      <p>Open your live site in a new tab, then click any text or image to change it. This is how you'll update most of your content — no technical steps.</p>
+    </div>
+    <a class="btn" href="/" target="_blank" rel="noopener">${icon("viewsite")}<span>Open my website</span></a>
+  </section>`;
+
+  const tiles: Array<{ href: string; ic: string; t: string; d: string }> = [
+    { href: "/admin/leads", ic: "enquiries", t: "Enquiries", d: "Messages from your forms" },
+    { href: "/admin/blog", ic: "blog", t: "Blog", d: "Write & manage posts" },
+    { href: "/admin/media", ic: "media", t: "Media", d: "Upload images & brochure" },
+    { href: "/admin/content", ic: "content", t: "Content", d: "Edit page text & images" },
+    { href: "/admin/collections", ic: "collections", t: "Collections", d: "Services, projects, team" },
+    { href: "/admin/settings", ic: "password", t: "Change Password", d: "Update your login" },
   ];
-  const cards = tiles
+  const tileHtml = tiles
     .map(
       (x) =>
-        `<a class="tile${x.primary ? " primary" : ""}" href="${x.href}"${x.blank ? ' target="_blank"' : ""}>` +
-        `<span class="ic">${x.ic}</span><div class="t">${esc(x.t)}</div><div class="d">${esc(x.d)}</div></a>`,
+        `<a class="tile" href="${x.href}"><span class="tile-ic">${icon(x.ic)}</span>` +
+        `<div class="t">${esc(x.t)}</div><div class="d">${esc(x.d)}</div></a>`,
     )
     .join("");
-  return `<div class="tiles">${cards}</div>`;
+
+  const rows = recent
+    .map((r) => {
+      const who = esc(r.name || r.email || "Someone");
+      const snippet = esc((r.message || "").slice(0, 80)) || `New ${esc(r.form_type)} enquiry`;
+      return `<div class="mini-row">
+      <span class="pill">${esc(r.form_type)}</span>
+      <div class="mr-main"><div class="mr-name">${who}</div><div class="mr-sub">${snippet}</div></div>
+      <div class="mr-date">${esc(shortDate(r.created_at))}</div>
+    </div>`;
+    })
+    .join("");
+  const recentCard = `<div class="card">
+    <h2>${icon("enquiries")}<span>Recent enquiries</span></h2>
+    ${rows ? `<div class="mini-list">${rows}</div>` : `<p class="empty">No enquiries yet. When someone fills in a form on your website, it will appear here.</p>`}
+    <div class="btn-bar" style="margin-top:14px"><a class="btn btn-sm" href="/admin/leads">View all enquiries</a></div>
+  </div>`;
+
+  return `${cta}
+  <p class="section-title">Manage</p>
+  <div class="tiles">${tileHtml}</div>
+  <p class="section-title">Latest activity</p>
+  ${recentCard}`;
 }
 
 // Reads the `sn_admin` cookie and verifies it. Returns the decoded session
@@ -148,11 +191,20 @@ export function registerAdmin(app: Hono<{ Bindings: Env }>) {
   });
 
   app.get("/admin", async (c) => {
-    // Guaranteed non-null: the /admin/* middleware above already redirected
-    // away any request without a valid session before this handler runs.
-    const session = await requireAuth(c);
-    const username = typeof session?.u === "string" ? session.u : "admin";
-    return c.html(adminLayout("dashboard", "Dashboard", dashboardBody()));
+    // Guaranteed reachable only with a valid session: the /admin/* middleware
+    // above already redirected away any request without one before this runs.
+    // The recent-enquiries preview is a best-effort read - if it ever fails it
+    // must not take the whole dashboard down, so it falls back to an empty list.
+    let recent: RecentLead[] = [];
+    try {
+      const { results } = await c.env.DB.prepare(
+        "SELECT form_type,name,email,message,created_at FROM submissions ORDER BY id DESC LIMIT 5",
+      ).all<RecentLead>();
+      recent = results;
+    } catch {
+      recent = [];
+    }
+    return c.html(adminLayout("dashboard", "Dashboard", dashboardBody(recent)));
   });
 
   app.post("/admin/logout", (c) => {

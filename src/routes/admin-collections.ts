@@ -18,10 +18,22 @@
 // semantics change from the plain-shell version.
 import type { Hono } from "hono";
 import type { Env } from "../env";
-import { adminLayout, esc } from "../lib/admin-ui";
+import { adminLayout, esc, icon } from "../lib/admin-ui";
 
 const COLLECTIONS = ["services", "projects", "team_members", "testimonials", "sponsors", "faq_items", "branches"] as const;
 type CollectionName = (typeof COLLECTIONS)[number];
+
+// A fitting icon per collection for the overview tiles (all come from the
+// shared inline icon set - no emoji, no external assets).
+const COLLECTION_ICON: Record<CollectionName, string> = {
+  services: "settings",
+  projects: "media",
+  team_members: "subscribers",
+  testimonials: "comments",
+  sponsors: "collections",
+  faq_items: "comments",
+  branches: "viewsite",
+};
 
 function isCollection(name: string): name is CollectionName {
   return (COLLECTIONS as readonly string[]).includes(name);
@@ -208,8 +220,8 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
     const tiles = COLLECTIONS.map((name) => {
       const n = counts.get(name) ?? 0;
       return `<a class="tile" href="/admin/collections/${name}">
-      <div class="ic">\u{1F4E6}</div>
-      <div class="t">${esc(name)}</div>
+      <span class="tile-ic">${icon(COLLECTION_ICON[name])}</span>
+      <div class="t">${esc(friendlyLabel(name))}</div>
       <div class="d">${n} item${n === 1 ? "" : "s"}</div>
     </a>`;
     }).join("\n    ");
@@ -243,7 +255,7 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
       <td>
         <div class="btn-bar">
           <a class="btn btn-sm" href="/admin/collections/${name}/${r.id}/edit">Edit</a>
-          <form class="inline" method="post" action="/admin/collections/${name}/${r.id}/delete" onsubmit="return confirm('Delete this item?')">
+          <form class="inline" method="post" action="/admin/collections/${name}/${r.id}/delete" onsubmit="return confirm('Delete this item? It will be removed from your website. You can ask us to restore it later if needed.')">
             <button type="submit" class="btn btn-danger btn-sm">Delete</button>
           </form>
         </div>
@@ -264,7 +276,7 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
       <a class="btn btn-primary" href="/admin/collections/${name}/new">Add new</a>
     </div>
     ${list}`;
-    return c.html(adminLayout("collections", name, body));
+    return c.html(adminLayout("collections", friendlyLabel(name), body));
   });
 
   // ---- collections: new / edit forms ------------------------------------
@@ -272,9 +284,9 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
   app.get("/admin/collections/:name/new", (c) => {
     const name = c.req.param("name");
     if (!isCollection(name)) return c.notFound();
-    const body = `<p><a href="/admin/collections/${name}">&larr; ${esc(name)}</a></p>
+    const body = `<p><a href="/admin/collections/${name}">&larr; ${esc(friendlyLabel(name))}</a></p>
     ${collectionForm(name, {})}`;
-    return c.html(adminLayout("collections", `New ${name}`, body));
+    return c.html(adminLayout("collections", `New ${friendlyLabel(name)}`, body));
   });
 
   app.get("/admin/collections/:name/:id/edit", async (c) => {
@@ -298,9 +310,9 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
       status: row.status,
       data: parseData(row.data),
     };
-    const body = `<p><a href="/admin/collections/${name}">&larr; ${esc(name)}</a></p>
+    const body = `<p><a href="/admin/collections/${name}">&larr; ${esc(friendlyLabel(name))}</a></p>
     ${collectionForm(name, item)}`;
-    return c.html(adminLayout("collections", `Edit ${name}`, body));
+    return c.html(adminLayout("collections", `Edit ${friendlyLabel(name)}`, body));
   });
 
   // ---- collections: save / delete ---------------------------------------
@@ -370,7 +382,7 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
       <td>
         <div class="btn-bar">
           <a class="btn btn-sm" href="/admin/blog/${r.id}/edit">Edit</a>
-          <form class="inline" method="post" action="/admin/blog/${r.id}/delete" onsubmit="return confirm('Delete this post?')">
+          <form class="inline" method="post" action="/admin/blog/${r.id}/delete" onsubmit="return confirm('Delete this post? It will be removed from your website. You can restore it later if needed.')">
             <button type="submit" class="btn btn-danger btn-sm">Delete</button>
           </form>
         </div>
@@ -503,7 +515,7 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
 
     const body = `<p><a href="/admin/blog">&larr; Blog</a></p>
     ${list}`;
-    return c.html(adminLayout("blog", "Comments", body));
+    return c.html(adminLayout("comments", "Comments", body));
   });
 
   app.post("/admin/comments/:id/:action", async (c) => {

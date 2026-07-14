@@ -1,6 +1,6 @@
 import type { Hono } from "hono";
 import type { Env } from "../env";
-import { adminLayout, esc } from "../lib/admin-ui";
+import { adminLayout, esc, icon } from "../lib/admin-ui";
 
 // ponytail: standalone media library. Upload -> R2, copy the /media/<key>
 // URL into any content/collection image field. Tighter drag-drop-into-field
@@ -62,7 +62,7 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
         const url = `/media/${o.key}`;
         return `<div class="m"><img src="${esc(url)}" alt="" loading="lazy">
 <div class="cap">${esc(o.key)}</div><input readonly value="${esc(url)}" onclick="this.select()">
-<form class="inline" method="post" action="/admin/media/delete" onsubmit="return confirm('Delete this image? Anywhere it is used will fall back to the original theme image.')">
+<form class="inline" method="post" action="/admin/media/delete" onsubmit="return confirm('Remove this photo? Any place it is used will show the original theme photo instead. You can re-upload anytime.')">
 <input type="hidden" name="key" value="${esc(o.key)}">
 <button class="btn btn-danger btn-sm" type="submit">Delete</button>
 </form></div>`;
@@ -70,7 +70,7 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
       .join("");
     const body = `${banner}
 <div class="card">
-  <h2>\u{1F4C4} Website Brochure (PDF)</h2>
+  <h2>${icon("content")}<span>Website Brochure (PDF)</span></h2>
   <p class="desc">This is the PDF visitors get from the <b>Download Brochure</b> button in the site header.
   ${brochure ? `Current: <a href="/download/brochure" target="_blank">view the uploaded PDF</a>.` : "No PDF uploaded yet — the header button will show an error until one is uploaded."}</p>
   <form method="post" action="/admin/media/brochure" enctype="multipart/form-data">
@@ -80,7 +80,7 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
   </form>
 </div>
 <div class="card">
-  <h2>\u{1F5BC}\u{FE0F} Images</h2>
+  <h2>${icon("media")}<span>Images</span></h2>
   <form method="post" action="/admin/media" enctype="multipart/form-data">
     <div class="form-group"><input type="file" name="file" accept="image/*" required></div>
     <button class="btn btn-primary" type="submit">Upload image</button>

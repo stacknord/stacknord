@@ -85,14 +85,14 @@ function leadsPage(rows: SubmissionRow[]): string {
   const subsLink = `<div class="btn-bar" style="margin-bottom:14px"><a class="btn" href="/admin/subscribers">View subscribers</a></div>`;
   const body =
     rows.length === 0
-      ? `${subsLink}<div class="card"><p class="empty">No submissions yet.</p></div>`
+      ? `${subsLink}<div class="card"><p class="empty">No enquiries yet. When someone fills in a form on your website, their message will appear here.</p></div>`
       : `${subsLink}<div class="card table-wrap">
     <table class="table">
       <thead><tr><th>Date</th><th>Type</th><th>Name</th><th>Email</th><th>Phone</th><th>Message</th><th>Status</th><th></th></tr></thead>
       <tbody>${rows.map(leadRow).join("")}</tbody>
     </table>
   </div>`;
-  return adminLayout("leads", "Leads", body);
+  return adminLayout("leads", "Enquiries", body);
 }
 
 // ---- subscribers -----------------------------------------------------------
@@ -123,7 +123,7 @@ function subscribersPage(rows: SubscriberRow[]): string {
     <div class="btn-bar" style="margin-bottom:14px"><a class="btn" href="/admin/subscribers.csv">Download CSV</a></div>
     ${table}
   </div>`;
-  return adminLayout("leads", "Subscribers", body);
+  return adminLayout("subscribers", "Subscribers", body);
 }
 
 // CSV-injection guard (separate from HTML esc() above): a value starting
@@ -169,7 +169,7 @@ function settingsPage(env: Env, opts: { changed?: boolean; errCode?: string } = 
   const body = `<div class="card">
     <h2>Admin account</h2>
     <div class="form-group"><label>Username</label><input type="text" value="${esc(env.ADMIN_USERNAME || "-")}" readonly></div>
-    <div class="form-group"><label>Lead-notify email</label><input type="text" value="${esc(env.LEAD_EMAIL || "-")}" readonly></div>
+    <div class="form-group"><label>Enquiry notifications sent to</label><input type="text" value="${esc(env.LEAD_EMAIL || "-")}" readonly></div>
   </div>
   <div class="card">
     <h2>Change password</h2>
