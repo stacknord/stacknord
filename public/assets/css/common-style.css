@@ -2190,12 +2190,31 @@ blockquote span {
   height: 84px !important;
 }
 
-/* Hero feature machine: the theme's forklift-lifting-a-red-container cutout
-   (client-requested), sized close to the original 700px truck so the hero
-   right side feels FULL again. Faces right, matching truck-animation-right. */
-.slider-truck {
-  background-size: 520px auto !important;
-  background-position: bottom 30px right 80px !important;
+/* Hero machine now lives INSIDE the background photo itself (client-supplied
+   hero-main.webp: warehouse + blue stacker in one image), so nothing can get
+   cut at the edge. The overlay layers are off again: the container-forklift
+   cutout clipped at the right edge and the client asked the badge removed. */
+.slider-truck,
+.slider-badge {
+  display: none !important;
+}
+
+/* Header: client wants no search and no shop/cart icon. */
+.menu-action-btn.dl-search-icon,
+.menu-action-btn.cart {
+  display: none !important;
+}
+
+/* Page banners: the theme's .page-header ships with NO background-size, so a
+   banner image narrower than the viewport tiles/centres with side gaps on
+   wide screens (client saw grey bars on a 1700px MacBook). Cover always. */
+.page-header,
+[data-cms-bg$=".header.bg"],
+[data-cms-bg$=".cta.bg"],
+[data-cms-bg$=".quote.bg"] {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
 }
 
 /* Dark overlay so WHITE heading/subtitle text stays readable on the bright
@@ -2302,11 +2321,22 @@ blockquote span {
   background-size: contain !important;
   background-position: bottom right !important;
   background-repeat: no-repeat !important;
-  /* Larger than the theme's 350x450 courier box (client asked for a bigger
-     presence) but capped so the head only peeks slightly over the band edge -
-     at 530px he overlapped the process-step text above the CTA. */
-  width: 380px !important;
-  height: 480px !important;
+  /* Fully contained INSIDE the band (client: the head poking onto the white
+     section above "looked mismatched") - anchored bottom-right, person is
+     exactly the band's height. */
+  width: 340px !important;
+  height: calc(100% - 6px) !important;
+  bottom: 0 !important;
+}
+
+/* Feature tab card (Rugged Build Quality / Safety In Every Lift): after the
+   world-map pattern was removed the all-white card melted into the white
+   section below it and read as broken. Give it a real card edge. */
+.feature-tab {
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16) !important;
+}
+.feature-tab .tab-inner {
+  border: 1px solid #e8eaef;
 }
 .counter-wrap,
 .feature-tab .tab-inner {

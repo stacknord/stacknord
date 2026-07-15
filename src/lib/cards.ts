@@ -212,6 +212,13 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
       "united kingdom": "\u{1F1EC}\u{1F1E7}", china: "\u{1F1E8}\u{1F1F3}", japan: "\u{1F1EF}\u{1F1F5}",
       canada: "\u{1F1E8}\u{1F1E6}", brazil: "\u{1F1E7}\u{1F1F7}", uae: "\u{1F1E6}\u{1F1EA}",
       singapore: "\u{1F1F8}\u{1F1EC}",
+      // StackNord serves India only - branch cards are Indian cities, and each
+      // should still get a flag without the admin having to upload one.
+      ahmedabad: "\u{1F1EE}\u{1F1F3}", mumbai: "\u{1F1EE}\u{1F1F3}", delhi: "\u{1F1EE}\u{1F1F3}",
+      "delhi ncr": "\u{1F1EE}\u{1F1F3}", bengaluru: "\u{1F1EE}\u{1F1F3}", bangalore: "\u{1F1EE}\u{1F1F3}",
+      kolkata: "\u{1F1EE}\u{1F1F3}", chennai: "\u{1F1EE}\u{1F1F3}", hyderabad: "\u{1F1EE}\u{1F1F3}",
+      pune: "\u{1F1EE}\u{1F1F3}", surat: "\u{1F1EE}\u{1F1F3}", jaipur: "\u{1F1EE}\u{1F1F3}",
+      rajkot: "\u{1F1EE}\u{1F1F3}", vadodara: "\u{1F1EE}\u{1F1F3}", jamnagar: "\u{1F1EE}\u{1F1F3}",
     };
     const flagHtml = i.image
       ? `<img src="${i.image}" alt="flag" data-ci-img="branches:${i.id}:image" />`
