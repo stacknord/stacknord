@@ -415,6 +415,17 @@
       "click",
       function (ev) {
         if (!editing) return;
+        // A tap on (or inside) an editable TEXT field must place the caret and
+        // open the keyboard - it must NOT open the image picker of an enclosing
+        // [data-cms-bg] banner / [data-ci-img] card the text happens to sit
+        // inside (page-header titles, CTA/quote copy, card titles, etc). The
+        // text is the inner, more-specific target the user meant, so let the
+        // click through to focus it and bail before the image/icon checks.
+        // Without this, closest() walks UP to the background image and the
+        // picker hijacks every text tap (keyboard never opens) - the mobile bug.
+        if (ev.target.closest && ev.target.closest('[contenteditable="true"]')) {
+          return;
+        }
         var img = ev.target.closest && ev.target.closest("[data-cms-img], [data-cms-bg], [data-ci-img]");
         if (img) {
           ev.preventDefault();
