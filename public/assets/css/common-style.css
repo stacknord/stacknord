@@ -2180,12 +2180,12 @@ blockquote span {
    - .truck-2 : walkie stacker, MIRRORED to face right (running-anim-left, L->R)
    - .truck-3 : client's forklift, faces left          (running-anim, R->L)   */
 .running-truck .truck {
-  background-image: url(/media/flat-pallet-truck.webp) !important;
+  background-image: url(/media/flat-pallet-truck.webp?v=2) !important;
   width: 120px !important;
   height: 76px !important;
 }
 .running-truck .truck-2 {
-  background-image: url(/media/flat-stacker-r.webp) !important;
+  background-image: url(/media/flat-stacker-r.webp?v=2) !important;
   width: 96px !important;
   height: 84px !important;
 }
