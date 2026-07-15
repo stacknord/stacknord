@@ -2302,10 +2302,11 @@ blockquote span {
   background-size: contain !important;
   background-position: bottom right !important;
   background-repeat: no-repeat !important;
-  /* Larger than the theme's 350x450 courier box - client asked for a bigger
-     presence; contain keeps the aspect ratio. */
-  width: 410px !important;
-  height: 530px !important;
+  /* Larger than the theme's 350x450 courier box (client asked for a bigger
+     presence) but capped so the head only peeks slightly over the band edge -
+     at 530px he overlapped the process-step text above the CTA. */
+  width: 380px !important;
+  height: 480px !important;
 }
 .counter-wrap,
 .feature-tab .tab-inner {
