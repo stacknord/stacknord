@@ -2296,6 +2296,16 @@ blockquote span {
   background-image: none !important;
 }
 
+/* Footer driving element: the theme's little red delivery truck (.truck-3,
+   drives right-to-left on running-anim) swapped for the client's flat-art
+   forklift (faces left, matching the travel direction). Client-supplied
+   illustration, white bg keyed out (assets/genimg/web/footer-forklift.webp). */
+.footer-wrapper .truck-3 {
+  background-image: url(/media/footer-forklift.webp) !important;
+  width: 122px !important;
+  height: 80px !important;
+}
+
 /* Sponsor marquee: theme ships FAKE logistics-brand logos ("ExPress",
    "Haulmax - LOGISTICS SERVICES", ...) - off-brand placeholders. Hidden until
    the client uploads real partner/client logos via admin -> Collections ->
