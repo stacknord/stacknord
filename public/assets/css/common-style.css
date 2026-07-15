@@ -2174,20 +2174,28 @@ blockquote span {
   display: none !important;
 }
 
-/* Footer .running-truck wrapper stays VISIBLE (it hosts the client's driving
-   forklift on .truck-3, below) - but the theme's two red delivery trucks
-   inside it stay off. */
-.running-truck .truck,
+/* Footer driving vehicles: all THREE run again (client request, like the
+   original theme), re-skinned as flat-art handling machines:
+   - .truck   : loaded hand pallet truck, faces left   (running-anim, R->L)
+   - .truck-2 : walkie stacker, MIRRORED to face right (running-anim-left, L->R)
+   - .truck-3 : client's forklift, faces left          (running-anim, R->L)   */
+.running-truck .truck {
+  background-image: url(/media/flat-pallet-truck.webp) !important;
+  width: 120px !important;
+  height: 76px !important;
+}
 .running-truck .truck-2 {
-  display: none !important;
+  background-image: url(/media/flat-stacker-r.webp) !important;
+  width: 96px !important;
+  height: 84px !important;
 }
 
-/* Hero moving element: theme sized this box for a 700px-wide truck PNG.
-   Ours is a side-view loaded pallet truck (deco-mover.webp) - smaller, so it
-   reads as a machine rolling along the road strip, not a wall of pixels. */
+/* Hero feature machine: the theme's forklift-lifting-a-red-container cutout
+   (client-requested), sized close to the original 700px truck so the hero
+   right side feels FULL again. Faces right, matching truck-animation-right. */
 .slider-truck {
-  background-size: 380px auto !important;
-  background-position: bottom 24px right 120px !important;
+  background-size: 520px auto !important;
+  background-position: bottom 30px right 80px !important;
 }
 
 /* Dark overlay so WHITE heading/subtitle text stays readable on the bright
@@ -2281,8 +2289,8 @@ blockquote span {
      exactly like the theme's person - so he never sits BEHIND the text.
    - .counter-wrap / .feature-tab .tab-inner : world-map flight-route pattern
      stays removed (clean panels read better than a wrong map).
-   - .footer-wrapper : cartoon city-street illustration (houses, trees) ->
-     removed; the navy footer stands on its own. */
+   - .footer-wrapper : theme's illustrated strip (footer-shape.png) kept, by
+     client request - no override, the theme's own rule applies. */
 .content-features .bg-half,
 .project-section .bg-half {
   background-image: url(/media/stats-bg.webp) !important;
@@ -2294,23 +2302,29 @@ blockquote span {
   background-size: contain !important;
   background-position: bottom right !important;
   background-repeat: no-repeat !important;
+  /* Larger than the theme's 350x450 courier box - client asked for a bigger
+     presence; contain keeps the aspect ratio. */
+  width: 410px !important;
+  height: 530px !important;
 }
 .counter-wrap,
 .feature-tab .tab-inner {
   background-image: none !important;
 }
-.footer-wrapper {
-  background-image: none !important;
-}
 
-/* Footer driving element: the theme's little red delivery truck (.truck-3,
-   drives right-to-left on running-anim) swapped for the client's flat-art
-   forklift (faces left, matching the travel direction). Client-supplied
-   illustration, white bg keyed out (assets/genimg/web/footer-forklift.webp). */
+/* Third footer vehicle: the client's flat-art forklift (white bg keyed out,
+   assets/genimg/web/footer-forklift.webp), faces left on running-anim. */
 .footer-wrapper .truck-3 {
   background-image: url(/media/footer-forklift.webp) !important;
   width: 122px !important;
   height: 80px !important;
+}
+
+/* Company "Who We Are" collage: image1 is a fixed 300x400 portrait frame in
+   the theme - cover keeps our photo undistorted; image2 is the transparent
+   forklift cutout overlay (restored), never an opaque rectangle. */
+.company-img-wrap img:nth-child(1) {
+  object-fit: cover;
 }
 
 /* Sponsor marquee: theme ships FAKE logistics-brand logos ("ExPress",
