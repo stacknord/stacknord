@@ -2295,3 +2295,11 @@ blockquote span {
 .footer-wrapper {
   background-image: none !important;
 }
+
+/* Sponsor marquee: theme ships FAKE logistics-brand logos ("ExPress",
+   "Haulmax - LOGISTICS SERVICES", ...) - off-brand placeholders. Hidden until
+   the client uploads real partner/client logos via admin -> Collections ->
+   sponsors; then delete this rule. */
+.sponsor-section {
+  display: none !important;
+}
