@@ -2205,6 +2205,17 @@ blockquote span {
   display: none !important;
 }
 
+/* Hero text was uneditable (client: only the eyebrow was clickable in Edit
+   mode). Cause: .slider-img-wrap is position:absolute so it painted ABOVE the
+   position:static .slider-content-wrap, and its layer sat over the lower text
+   (title + subtitle) - taps hit the image, not the words. Lift the text layer
+   above the image so every hero field is clickable (also correct for normal
+   viewing - text belongs on top of its backdrop). */
+.main-slider .slider-content-wrap {
+  position: relative;
+  z-index: 20;
+}
+
 /* Page banners: the theme's .page-header ships with NO background-size, so a
    banner image narrower than the viewport tiles/centres with side gaps on
    wide screens (client saw grey bars on a 1700px MacBook). Cover always. */
