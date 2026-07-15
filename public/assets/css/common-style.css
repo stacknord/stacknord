@@ -2161,17 +2161,26 @@ blockquote span {
    StackNord equipment-brand overrides (14 Jul 2026)
    ============================================================ */
 
-/* Hide the theme's LOGISTICS decorations (green cargo container, red delivery
-   truck, "Express Delivery" stopwatch badge, running-truck, hanging container)
-   and the fabricated "Since 1995" image badge - all off-brand for a material-
-   handling equipment company. */
-.slider-truck,
+/* Hide the theme's LOGISTICS-ONLY decorations (hanging cargo container,
+   running-truck strip) and the fabricated "Since 1995" image badge.
+   NOTE: .slider-truck and .slider-badge are NOT hidden - they carry on-brand
+   replacements (a loaded pallet truck that "drives" across the hero road, and
+   a "We Lift The World!" badge) via their CMS keys home.deco.sliderTruck /
+   home.deco.sliderBadge. Hiding them earlier left the hero looking empty -
+   the client noticed. */
 .container-img,
-.slider-badge,
 .cargo-container,
 .running-truck,
 .about-img-info {
   display: none !important;
+}
+
+/* Hero moving element: theme sized this box for a 700px-wide truck PNG.
+   Ours is a side-view loaded pallet truck (deco-mover.webp) - smaller, so it
+   reads as a machine rolling along the road strip, not a wall of pixels. */
+.slider-truck {
+  background-size: 380px auto !important;
+  background-position: bottom 24px right 120px !important;
 }
 
 /* Dark overlay so WHITE heading/subtitle text stays readable on the bright
@@ -2201,33 +2210,37 @@ blockquote span {
   z-index: 1;
 }
 
-/* Hero product image: show the WHOLE machine (contain), standing at the bottom
-   of the frame, instead of a zoomed-in crop that only shows the mast. */
-.main-slider .slider-img img,
-.slider-img-wrap .slider-img img,
-.slider-img > img {
-  object-fit: contain !important;
-  object-position: center bottom !important;
-  width: 100% !important;
-  height: 100% !important;
+/* Hero ambient background: home.hero.bg is the theme's full-bleed cover photo
+   (a bright warehouse interior), exactly like the original slider-bg.jpg.
+   A white left-to-right wash keeps the dark headline text readable over it,
+   matching the theme's light hero. */
+.main-slider .slider-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.72) 42%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+  pointer-events: none;
 }
 
-/* Product-card images: CONTAIN so tall stacker/pallet-truck cutouts AND the
-   wide wire-rope hoist all show the whole product (no crop-to-a-strip), on a
-   clean light tile - keeps every card consistent. */
+/* Product-card images: real in-context photos (4:3) on equal-height tiles.
+   Fixed thumb height + cover = every card (including the wide wire-rope
+   hoist shot) lines up on the same baseline - no more odd-one-out card. */
 .service-item .service-thumb,
 .service-card .service-thumb {
-  background: #f5f6f8;
-}
-.service-item .service-thumb img,
-.service-card .service-thumb img,
-.service-item .service-thumb,
-.service-card .service-thumb img {
-  object-fit: contain !important;
+  height: 250px;
+  overflow: hidden;
 }
 .service-item .service-thumb img,
 .service-card .service-thumb img {
-  padding: 14px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: center;
 }
 
 /* Hide the theme's "global shipping" background patterns - world map with
@@ -2249,23 +2262,36 @@ blockquote span {
   background-image: none !important;
 }
 
-/* Off-brand theme photo/illustration backgrounds baked into the theme CSS
-   (not CMS keys, so they can't be swapped in Edit mode). Strip each one:
-   - .content-features .bg-half : a red long-haul SEMI-TRUCK (content-bg-2.jpg)
-     as a decorative half-panel behind the stats/counter block.
-   - .cta-wrapper .cta-men      : a courier holding a parcel (delivery-men-2.png)
-     overlaid on the CTA - clashes with the on-brand warehouse-worker photo.
-   - .counter-wrap / .feature-tab .tab-inner : the "global shipping" world-map +
-     flight-route pattern (map-pattern.png) set directly on these classes, which
-     the .map-pattern rule above never reached.
-   All are pure decoration; blanking them leaves clean, on-brand sections. */
-.content-features .bg-half {
-  background-image: none !important;
+/* Theme photo/illustration backgrounds baked into the theme CSS (not CMS
+   keys). Each off-brand one gets an ON-BRAND REPLACEMENT, not a blank -
+   blanking them earlier left flat empty panels the client flagged as
+   unfinished:
+   - .content-features .bg-half : was a red semi-truck -> dark navy warehouse
+     racking (stats-bg.webp), same moody-dark role as the theme photo.
+   - .project-section .bg-half  : was a dark dockyard -> same navy warehouse.
+   - .cta-wrapper .cta-men      : was a courier PNG -> our warehouse worker
+     with a pallet truck (cta-person.webp), standing right of the CTA text
+     exactly like the theme's person - so he never sits BEHIND the text.
+   - .counter-wrap / .feature-tab .tab-inner : world-map flight-route pattern
+     stays removed (clean panels read better than a wrong map).
+   - .footer-wrapper : cartoon city-street illustration (houses, trees) ->
+     removed; the navy footer stands on its own. */
+.content-features .bg-half,
+.project-section .bg-half {
+  background-image: url(/media/stats-bg.webp) !important;
+  background-size: cover !important;
+  background-position: center !important;
 }
 .cta-wrapper .cta-men {
-  display: none !important;
+  background-image: url(/media/cta-person.webp) !important;
+  background-size: contain !important;
+  background-position: bottom right !important;
+  background-repeat: no-repeat !important;
 }
 .counter-wrap,
 .feature-tab .tab-inner {
+  background-image: none !important;
+}
+.footer-wrapper {
   background-image: none !important;
 }

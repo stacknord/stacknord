@@ -5,3 +5,4 @@ dist/
 .serena/
 .env
 .env*
+assets/genimg/*.png
