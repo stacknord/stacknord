@@ -426,13 +426,11 @@
         if (ev.target.closest && ev.target.closest('[contenteditable="true"]')) {
           return;
         }
-        var img = ev.target.closest && ev.target.closest("[data-cms-img], [data-cms-bg], [data-ci-img]");
-        if (img) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          openImagePicker(img);
-          return;
-        }
+        // Check the more-specific INNER targets (icon, counter) BEFORE the
+        // background image. An icon or counter can sit inside a [data-cms-bg]
+        // section (home/about accent icons) - it must open its own picker, not
+        // the enclosing image's. A bare image has no icon/counter inside it, so
+        // it still falls through to the image picker below.
         var icon = ev.target.closest && ev.target.closest("[data-cms-icon], [data-ci-icon]");
         if (icon) {
           ev.preventDefault();
@@ -445,6 +443,14 @@
           ev.preventDefault();
           ev.stopPropagation();
           editCounter(counter);
+          return;
+        }
+        var img = ev.target.closest && ev.target.closest("[data-cms-img], [data-cms-bg], [data-ci-img]");
+        if (img) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openImagePicker(img);
+          return;
         }
       },
       true,
