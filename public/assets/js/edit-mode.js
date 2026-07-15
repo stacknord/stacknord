@@ -755,7 +755,7 @@
     } else if (/^https?:\/\//i.test(input)) {
       src = input;
     } else {
-      src = "https://maps.google.com/maps?q=" + encodeURIComponent(input) + "&output=embed";
+      src = "https://maps.google.com/maps?q=" + encodeURIComponent(input) + "&z=15&output=embed";
     }
     if (!src) {
       toastMsg("Couldn't read that – paste the map link, or just type your address", true);

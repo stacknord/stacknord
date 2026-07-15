@@ -23,6 +23,11 @@
       href="/assets/img/favicon.png"
     />
 
+    <!-- Warm up the Google Maps connection early so the contact map loads faster -->
+    <link rel="preconnect" href="https://maps.google.com" />
+    <link rel="preconnect" href="https://maps.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://maps.google.com" />
+
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/assets/css/animate.min.css" />
     <link rel="stylesheet" href="/assets/css/keyframe-animation.css" />
@@ -190,12 +195,15 @@
     <div class="map-wrapper" data-cms-map="contact.map">
       <iframe
         data-cms-attr="contact.map:src"
-        src="https://maps.google.com/maps?q=India&output=embed"
+        src="https://maps.google.com/maps?q=India&z=15&output=embed"
+        title="StackNord location map"
         width="100%"
         height="400"
         frameborder="0"
         style="border: 0"
         allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
       ></iframe>
     </div>
     <!-- /#google-map -->
