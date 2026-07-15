@@ -2170,8 +2170,15 @@ blockquote span {
    the client noticed. */
 .container-img,
 .cargo-container,
-.running-truck,
 .about-img-info {
+  display: none !important;
+}
+
+/* Footer .running-truck wrapper stays VISIBLE (it hosts the client's driving
+   forklift on .truck-3, below) - but the theme's two red delivery trucks
+   inside it stay off. */
+.running-truck .truck,
+.running-truck .truck-2 {
   display: none !important;
 }
 
