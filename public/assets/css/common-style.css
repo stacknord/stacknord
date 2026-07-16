@@ -2327,8 +2327,14 @@ blockquote span {
   background-size: cover !important;
   background-position: center !important;
 }
-.cta-wrapper .cta-men {
-  background-image: url(/media/cta-person.webp) !important;
+/* CTA person image is CMS-EDITABLE: the div carries
+   data-cms-bg="global.cta.person", so the admin's uploaded image lands as an
+   inline background-image style. This rule is only the FALLBACK image + the
+   geometry - background-image deliberately NOT !important (an !important here
+   would override the admin's inline edit), but 3 class levels deep so it still
+   beats main.css's 2-level .cta-wrapper .cta-men (delivery-men-2.png). */
+.cta-section .cta-wrapper .cta-men {
+  background-image: url(/media/cta-person.webp);
   background-size: contain !important;
   background-position: bottom right !important;
   background-repeat: no-repeat !important;
@@ -2339,6 +2345,29 @@ blockquote span {
   height: calc(100% - 6px) !important;
   bottom: 0 !important;
 }
+
+/* Sidebar search bar removed site-wide (client request - service details,
+   FAQ, blog sidebars). The widget stays in the templates; unhide by deleting
+   this rule if search is ever wanted back. */
+.sidebar-widget.search-widget {
+  display: none !important;
+}
+
+/* "Discover Our Projects" dark section: .bg-half is 500px tall by default, so
+   the section's flat navy showed past the photo as a visible BLUE RECTANGLE
+   seam. Let the photo cover the whole section. */
+.project-section .bg-half {
+  height: 100% !important;
+}
+
+/* Blog comments now render WITHOUT avatars (client: broken avatar images
+   removed). The theme's .comment-inner is a 2-col grid [60px avatar | text];
+   with no avatar the text fell into the tiny 60px column (one word per line).
+   Single full-width column instead. */
+.comments-box .comment-inner {
+  grid-template-columns: 1fr !important;
+}
+
 
 /* Feature tab card (Rugged Build Quality / Safety In Every Lift): after the
    world-map pattern was removed the all-white card melted into the white

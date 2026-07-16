@@ -3191,10 +3191,12 @@
 /* CMS mobile fix: clip stray horizontal overflow (marquee ticker + swiper duplicate slides) so mobile has no sideways scroll. overflow-x:clip does not create a scroll container, so lenis smooth-scroll + sticky/fixed are unaffected. */
 html { overflow-x: clip; }
 
-/* StackNord brand (13 Jul 2026): palette from the official logo - blue #2C3E84, red #C72223, dark bg = darkened logo blue #1B2A5F. Header logo sits on a white chip because the logo mark is blue+red and needs contrast on the dark header bar. */
-.site-logo a { display: inline-block; background: #fff; padding: 8px 14px; border-radius: 8px; }
-.site-logo img { max-height: 40px; width: auto; }
-.footer-logo { display: inline-block; background: #fff; padding: 8px 14px; border-radius: 8px; }
+/* StackNord brand (13 Jul 2026): palette from the official logo - blue #2C3E84, red #C72223, dark bg = darkened logo blue #1B2A5F.
+   15 Jul: white square chip behind the logos REMOVED (client request - "no
+   square background", like the theme reference). Logo artwork UNCHANGED; its
+   blue #2C3E84 is a step lighter than the header navy so it stays readable
+   sitting straight on the bar. */
+.site-logo img { max-height: 44px; width: auto; }
 .footer-logo img { max-height: 40px; width: auto; }
 
 /* CMS custom-uploaded icons (client "upload your own icon"). Icon value is an

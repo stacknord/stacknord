@@ -14,6 +14,7 @@ import {
   loadCollectionItemBySlug,
   esc,
   type BlogPost,
+  type BlogComment,
   type Item,
 } from "../lib/collections";
 
@@ -45,11 +46,19 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
 
     let response = injectNavHide(injectLists(injectContent(html(blogDetails), content), c.env), hidden);
     // Fill the comment form's hidden post_id so a submitted comment binds to
-    // THIS post (otherwise /api/comments rejects with "post_id required").
+    // THIS post (otherwise /api/comments rejects with "post_id required") and
+    // render the APPROVED comments (admin panel -> Comments) into the list -
+    // the template ships an empty <ul class="comments-box">; the old static
+    // theme-demo comments ("awesome theme!") are gone.
     response = new HTMLRewriter()
       .on('input[name="post_id"]', {
         element(e) {
           e.setAttribute("value", String(post.id));
+        },
+      })
+      .on("ul.comments-box", {
+        element(e) {
+          e.setInnerContent(renderComments(comments), { html: true });
         },
       })
       .transform(response);
@@ -168,6 +177,31 @@ function setMemberFields(content: Map<string, CmsValue>, item: Item) {
       .join("");
     content.set("member.skills", { value: bars, type: "richtext" });
   }
+}
+
+/**
+ * APPROVED comments -> theme comment markup. No avatar (the theme's demo
+ * avatars 404'd as broken "img" placeholders - client asked them removed) and
+ * no fake Reply link. All user-supplied fields are esc()'d - comments are
+ * anonymous public input, so this must stay XSS-safe.
+ */
+function renderComments(comments: BlogComment[]): string {
+  if (!comments.length) {
+    return `<li class="comment"><div class="comment-inner"><div class="comment-wrap">
+              <div class="comment-area"><p>No comments yet — be the first to share your thoughts below.</p></div>
+            </div></div></li>`;
+  }
+  return comments
+    .map((cm) => {
+      const ts = Number(cm.created_at) || 0;
+      const d = new Date(ts > 1e12 ? ts : ts * 1000);
+      const when = d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      return `<li class="comment"><div class="comment-inner"><div class="comment-wrap">
+                <div class="comments-meta"><h4>${esc(cm.name ?? "Visitor")} <span>${esc(when)}</span></h4></div>
+                <div class="comment-area"><p>${esc(cm.comment ?? "")}</p></div>
+              </div></div></li>`;
+    })
+    .join("");
 }
 
 function setPostFields(content: Map<string, CmsValue>, post: BlogPost, commentCount: number) {

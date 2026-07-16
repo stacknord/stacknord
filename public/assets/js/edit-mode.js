@@ -23,6 +23,13 @@
   var toolbar, toggleBtn, saveBtn, toast, fileInput;
   var toastTimer = null;
 
+  // Small inline SVG eye icons (client: emoji in the admin toolbar looked
+  // unprofessional). currentColor so they inherit the button/badge text color.
+  var EYE_OFF_SVG =
+    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+  var EYE_SVG =
+    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+
   // Touch-friendly image affordance: one floating "change" badge per editable
   // image, shown for as long as edit mode is ON (not hover-gated - hover
   // doesn't exist on touch, so a hover-only popup is untappable on mobile).
@@ -97,7 +104,8 @@
     var hideBtn = document.createElement("button");
     hideBtn.type = "button";
     hideBtn.id = "cms-hide-field";
-    hideBtn.textContent = "\u{1F648} Hide element";
+    // Inline SVG eye-off icon (client: the monkey emoji looked unprofessional).
+    hideBtn.innerHTML = EYE_OFF_SVG + " Hide element";
     hideBtn.title = "Hides the text field you last clicked/focused";
     hideBtn.addEventListener("click", hideFocusedField);
 
@@ -143,6 +151,14 @@
     for (var i = 0; i < fields.length; i++) {
       if (editing) fields[i].setAttribute("contenteditable", "true");
       else fields[i].removeAttribute("contenteditable");
+    }
+
+    // Turning edit mode OFF: drop focus from whatever field was last edited so
+    // no blue :focus outline lingers (client saw a "blue rectangle" around a
+    // heading after toggling off - it's the editing guide, admin-only, but it
+    // shouldn't stick around once you're done editing).
+    if (!editing && document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
     }
 
     freezeSliders(editing);
@@ -674,7 +690,7 @@
         hideBadges.delete(el);
         return;
       }
-      badge.textContent = el.getAttribute("data-cms-hidden") === "1" ? "\u{1F648} unhide" : "\u{1F648} hide";
+      badge.innerHTML = el.getAttribute("data-cms-hidden") === "1" ? EYE_SVG + " unhide" : EYE_OFF_SVG + " hide";
       positionHideBadge(el, badge);
     });
   }
