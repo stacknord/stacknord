@@ -1,0 +1,316 @@
+{
+  "_meta": {
+    "source": "https://rotoriko.com/products/",
+    "scraped": "2026-07-17",
+    "purpose": "Competitor reference for StackNord's own product catalog (services collection). Rotoriko is StackNord's positioning benchmark — see docs/superpowers/specs/2026-07-14-rotoriko-content-reshape-design.md.",
+    "warning": "FACTUAL SPEC DATA ONLY. Do NOT copy Rotoriko's marketing descriptions/sentences verbatim into StackNord content (competitor + copyright — see rotoriko-tone-notes.md DON'T-list). Numbers/dimensions are facts and safe to reference; description fields below are copied as-is for internal reference only, not for publishing. Some spec values contain apparent typos from the source site itself (e.g. 'bC' for 'DC', 'P68' for 'IP68') — preserved verbatim, flagged inline.",
+    "video_excluded": true
+  },
+  "products": [
+    {
+      "category": "Manual Pallet Truck",
+      "url": "https://rotoriko.com/manual-pallet-truck/",
+      "name": "Manual Pallet Truck",
+      "variants_on_listing_page": [
+        "Manual Pallet Truck – Standard Capacity",
+        "Manual Pallet Truck – High Capacity"
+      ],
+      "description_reference_only": "Our range of Pallet Trucks is designed for efficient material handling. Available with nylon wheels and capacities ranging from 2.5 tons to 5 tons, these trucks are built to withstand heavy loads and provide smooth maneuverability. We offer various sizes, including 560x1150mm (2.5 ton), 680x1200mm (3 ton and 5 ton), and 550x1200mm (3 ton), ensuring a suitable option for your specific pallet handling needs.",
+      "technical_specification": {
+        "columns": ["Models", "unit", "ROTOPT2525", "ROTOPT0303", "ROTOPTB0303", "ROTOPT0505"],
+        "rows": [
+          ["Weight", "kg", "2500", "3000", "3000", "5000"],
+          ["Minimum Height", "mm", "80", "80", "80", "80"],
+          ["Maximum Height", "mm", "200", "200", "200", "200"],
+          ["Elevation", "mm", "115", "115", "115", "115"],
+          ["Fork Length", "mm", "1200", "1200", "1200", "1200"],
+          ["Inside Width", "mm", "230", "230", "365", "365"],
+          ["Outer Width", "mm", "550", "550", "685", "685"],
+          ["Weight of Single Fork", "mm", "160", "160", "160", "160"],
+          ["Load-bearing Wheel (Single wheel)", "mm", "80*70", "80*70", "80*70", "80*70"],
+          ["Steering Wheel", "mm", "200*50", "200*50", "200*50", "200*50"],
+          ["Wheel Type", "", "Nylon", "Nylon", "Nylon", "Nylon"]
+        ]
+      }
+    },
+    {
+      "category": "Manual Stacker",
+      "url": "https://rotoriko.com/manual-stacker/",
+      "name": "Manual Stacker",
+      "variants_on_listing_page": [
+        "Manual Stacker – Standard Capacity",
+        "Manual Stacker – High Capacity"
+      ],
+      "description_reference_only": "Our range of Pallet Trucks is designed for efficient material handling. Available with nylon wheels and capacities ranging from 2.5 tons to 5 tons, these trucks are built to withstand heavy loads and provide smooth maneuverability. We offer various sizes, including 560x1150mm (2.5 ton), 680x1200mm (3 ton and 5 ton), and 550x1200mm (3 ton), ensuring a suitable option for your specific pallet handling needs.",
+      "note": "Listing-page description appears to be copy-pasted from the Pallet Truck category on the source site (doesn't match Stacker specs) — likely a content error on rotoriko.com itself.",
+      "technical_specification": {
+        "columns": ["Main Parameter", "Sub-parameter", "Unit", "ROTOMSTCK1601", "ROTOMSTCK1602"],
+        "rows": [
+          ["Rated Hoisting Mass", "", "kg", "1000", "2000"],
+          ["Center of Load", "", "mm", "600", "600"],
+          ["Maximum Lift Height", "", "mm", "1600", "1600"],
+          ["Minimum Fork Height", "", "mm", "90", "90"],
+          ["Length of Fork", "", "mm", "1150", "1150"],
+          ["Maximum Width of Fork", "", "mm", "560", "560"],
+          ["Lifting Speed with Loading", "", "mm/time", ">16", ">12"],
+          ["Lowering speed", "", "kg", "Controllable", "Controllable"],
+          ["Dimension", "Overall Length", "mm", "1650", "1650"],
+          ["Dimension", "Overall Width", "mm", "680", "690"],
+          ["Dimension", "Overall Height", "mm", "2012", "2110"],
+          ["Wheel", "Outer Diameter of Front Wheel", "mm", "78", "78"],
+          ["Wheel", "Outer Diameter of Rear Wheel", "mm", "180", "180"],
+          ["Minimum clearance from ground", "", "mm", "25-30", "25-30"],
+          ["Extreme radius of turn", "", "mm", "1540", "1590"],
+          ["Dead weight", "", "kg", "154", "285"]
+        ]
+      }
+    },
+    {
+      "category": "Self-Loading Stacker",
+      "url": "https://rotoriko.com/self-loading-stacker/",
+      "name": "Self-Loading Stacker",
+      "description_reference_only": "The Self-Loading Stacker is an all-around material handling solution designed to accelerate your operations. This innovative stacker is equipped with a self-loading mechanism, allowing it to effortlessly lift and transport pallets without the need for manual loading. It's perfect for warehouses, distribution centers, & manufacturing facilities where efficiency and speed are paramount. With its compact design and user-friendly controls, the Self-Loading Stacker is easy to maneuver in tight spaces, making it ideal for a variety of applications.",
+      "technical_specification": {
+        "columns": ["Model", "Unit", "Value"],
+        "rows": [
+          ["Maximum Load Capacity", "kg", "1000"],
+          ["Maximum Lifting Height", "mm", "1600"],
+          ["Overall Length of Frame", "mm", "1180"],
+          ["Overall Width of Frame", "mm", "900"],
+          ["Mast Lowered Height", "mm", "1800"],
+          ["Fork Length", "mm", "1180"],
+          ["Fork Thickness", "mm", "70"],
+          ["Minimum Ground Height", "mm", "30"],
+          ["Fork Lowered Height", "mm", "80"],
+          ["Battery", "V/AH", "48/15"],
+          ["Weight (with battery)", "kg", "235"]
+        ]
+      }
+    },
+    {
+      "category": "Semi Automatic Electric Stacker",
+      "url": "https://rotoriko.com/semi-automatic-electric-stacker/",
+      "name": "Semi Automatic Electric Stacker",
+      "description_reference_only": "Engineered for efficiency, this semi-automatic stacker offers a 2-ton capacity with a 3.5-meter lifting height, making it ideal for heavy material stacking in warehouses and logistic operations.",
+      "technical_specification": {
+        "columns": ["Parameter", "Value (ROTOSESTCK0302)", "Unit"],
+        "rows": [
+          ["Rated Load", "1000/1500/2000", "KG"],
+          ["Center Distance of Load", "475/575", "MM"],
+          ["Wheels", "Polyurethane", ""],
+          ["Steering Wheel Dimensions", "180x50", "MM"],
+          ["Fork Front Wheel Dimensions", "80x50", "MM"],
+          ["Number of Wheels Front & Rear", "2x2", ""],
+          ["Elevation", "1600/2000/2500/3000/3500", "MM"],
+          ["Height of Door Frame when retracted", "2085/1585/1835/2085/2335", "MM"],
+          ["Maximum Height of Gantry During Operation", "2085/2410/2910/3410/3910", "MM"],
+          ["Minimum Height of Forks", "90", "MM"],
+          ["Total Length", "1550/1750", "MM"],
+          ["Body width", "800", "MM"],
+          ["Maximum Adjustable Outer Width", "700", "MM"],
+          ["Effective fork length", "1150", "MM"],
+          ["Fork size", "170x55", "MM"],
+          ["Floor clearance at lower end of door frame", "25", "MM"],
+          ["Turn radius", "1415", "MM"],
+          ["Increase speed, full load, no load", "135/150", "MM/S"],
+          ["Rate of descent, full load, no load", "100/120", "MM/S"],
+          ["Increase motor power", "1.6", "KW"],
+          ["Battery voltage / rated capacity", "12v/105A", "V/Ah"]
+        ]
+      }
+    },
+    {
+      "category": "Walkie Type Full Electric Stacker",
+      "url": "https://rotoriko.com/walkie-type-full-electric-stacker/",
+      "name": "Walkie Type Full Electric Stacker",
+      "description_reference_only": "This walking-type electric stacker combines ergonomic design with power, boasting a 1.5-ton lifting capacity and a reach of 3.5 meters. Ideal for maneuvering in confined spaces.",
+      "technical_specification": {
+        "columns": ["Model", "Unit", "ROTOFESTCKW3515"],
+        "rows": [
+          ["Load Weight", "kg", "1500"],
+          ["Lifting Height", "m", "3.5"],
+          ["Gantry Minimum Height", "mm", "2305"],
+          ["Vehicle Width", "mm", "800"],
+          ["Fork Size", "mm", "1150*150*60"],
+          ["Fork Minimum Height", "mm", "90"],
+          ["Bearing Wheel", "mm", "74*70"],
+          ["Steering Wheel", "mm", "150*50"],
+          ["Ground Clearance", "mm", "25"],
+          ["Batteries", "", "DC24/140AH"],
+          ["Estimated Vehicle Weight", "kg", "610"]
+        ]
+      }
+    },
+    {
+      "category": "Stand On Type Full Electric Stacker",
+      "url": "https://rotoriko.com/stand-on-type-full-electric-stacker/",
+      "name": "Stand On Type Full Electric Stacker",
+      "description_reference_only": "Experience the future of material handling with this fully electric stacker. With a 2-ton capacity and a lifting height of 3.5 meters, it offers smooth and eco-friendly operation for heavy industrial use.",
+      "technical_specification": {
+        "columns": ["Group", "Parameter", "Unit", "ROTOFESTCKS3502"],
+        "rows": [
+          ["Basic Parameters", "Driving Mode", "", "Electric"],
+          ["Basic Parameters", "Operation Method", "", "Stand-on Model"],
+          ["Basic Parameters", "Rated Load", "kg", "1000/1500/2000"],
+          ["Basic Parameters", "Load Center", "mm", "500"],
+          ["Basic Parameters", "Axle Base", "mm", "1480"],
+          ["Basic Parameters", "Dead Weight (Excluding Battery)", "kg", "680"],
+          ["Wheel", "Tire", "", "PU wheel"],
+          ["Wheel", "Dimensions of Driving Wheel", "mm", "250x80"],
+          ["Wheel", "Size of Front Wheel", "mm", "80x70"],
+          ["Wheel", "Dimension of balance wheel", "mm", "125*50"],
+          ["Wheel", "Front Wheel Track", "mm", "510"],
+          ["Wheel", "Rear Wheel Track", "mm", "620"],
+          ["Basic Dimension", "Overall Height (fork lowest)", "mm", "2080"],
+          ["Basic Dimension", "Overall Height (fork highest)", "mm", "3380"],
+          ["Basic Dimension", "Lifting Height", "mm", "3000"],
+          ["Basic Dimension", "Free Lifting Height", "mm", "0"],
+          ["Basic Dimension", "Ground Height of Fork (lowest)", "mm", "85"],
+          ["Basic Dimension", "Ground Height of Operating Handle (Max/Min)", "mm", "1450/1020"],
+          ["Basic Dimension", "Total Length", "mm", "2030"],
+          ["Basic Dimension", "Distance from front end of fork to front part", "mm", "1000"],
+          ["Basic Dimension", "Total width", "mm", "860"],
+          ["Basic Dimension", "Dimension of Fork (Metal plate)", "mm", "160*50*1000"],
+          ["Basic Dimension", "Outer Width of Fork", "mm", "680/550"],
+          ["Basic Dimension", "Minimum Ground Clearance", "mm", "35"],
+          ["Property", "Turning Radius", "mm", "1800"],
+          ["Property", "Driving Speed Full load/no load", "mm/s", "4.5/5.5"],
+          ["Property", "Lifting Speed Full load/no load", "mm/s", "50/100"],
+          ["Property", "Load lowering speed full load/no load", "mm/s", "140/135"],
+          ["Property", "Brake Mode", "", "Electromagnetic Brake"],
+          ["Motor", "Driving Motor Power", "kw", "1.5"],
+          ["Motor", "Lifting Motor Power", "kw", "2.2"],
+          ["Motor", "Battery Voltage / Capacity", "V/Ah", "24/120/210"],
+          ["Motor", "Power Cell Weight", "kg", "70/195"]
+        ]
+      }
+    },
+    {
+      "category": "Hydraulic Drum Lifter",
+      "url": "https://rotoriko.com/hydraulic-drum-lifter/",
+      "name": "Hydraulic Drum Lifter",
+      "description_reference_only": "Built for strength and precision, this 1.6 meter drum lifter lifts 500kgs, tilts for controlled pouring, and moves easily, ensuring safe, efficient drum handling.",
+      "note": "Description says 500kg but the spec table's Rated Capacity is listed as 300kg (model ROTODL300) — discrepancy on the source site itself.",
+      "technical_specification": {
+        "columns": ["Model", "Unit", "ROTODL300"],
+        "rows": [
+          ["Rated Capacity", "kg", "300"],
+          ["Lifting Height", "mm", "1600"],
+          ["Top Bottom", "mm", "2520"],
+          ["Width", "mm", "1000"],
+          ["Height", "mm", "2100"],
+          ["Self-Weight", "kg", "150"],
+          ["Length", "mm", "1300"],
+          ["Wheel (Brake Wheel)", "inch", "6 x 2 (source shows \"6 ' 2\" — likely 6\"x2\")"],
+          ["Leg Wheel", "inch", "6 x 2 (source shows \"6 ' 2\" — likely 6\"x2\")"]
+        ]
+      }
+    },
+    {
+      "category": "Scissor Lifter",
+      "url": "https://rotoriko.com/scissor-lifter/",
+      "name": "Scissor Lifter",
+      "description_reference_only": "This heavy-duty scissor lifter offers a 500 KG capacity and a lifting height of up to 13 meters. Powered by 440V 3-phase electricity, it ensures safe and efficient vertical movement for industrial tasks.",
+      "note": "Description says 440V but spec table Power/voltage row says 3kW/380V50hz — discrepancy on the source site itself.",
+      "technical_specification": {
+        "columns": ["Parameter", "Unit", "ROTOSL500"],
+        "rows": [
+          ["Platform height", "m", "12"],
+          ["Working height", "m", "14"],
+          ["Platform size", "mm", "2305*1530*1100"],
+          ["Overall size", "mm", "2796*1670*1750"],
+          ["Total weight", "kg", "2400"],
+          ["Platform", "", "3mm non-slip tread plate"],
+          ["Chassis", "mm", "160*80*3.75"],
+          ["Power and voltage", "kw", "3kW/380V50hz"],
+          ["Tyre", "", "215/75R14C pneumatic tyres x4"],
+          ["Outrigger", "mm", "120*60*3.75"],
+          ["Limit switch", "", "Renmin brand"],
+          ["Shaft pin", "", "45# round steel"],
+          ["Hydraulic oil", "", "32 great wall anti-wear"],
+          ["Lifting speed (Adjustable Speed)", "m/min", "4-6"]
+        ]
+      }
+    },
+    {
+      "category": "Full Electric Hand Pallet Truck",
+      "url": "https://rotoriko.com/full-electric-hand-pallet-truck/",
+      "name": "Full Electric Hand Pallet Truck",
+      "description_reference_only": "Designed for 3000 kg loads, this DC-powered pallet truck suits tight spaces and double-sided pallets, offering a maintenance-free, easily replaceable battery, inner charger, safety features, low-voltage protection, and efficient loading/unloading performance in daily material handling.",
+      "technical_specification": {
+        "columns": ["Parameter", "Value"],
+        "rows": [
+          ["Power Type", "Lithium Battery"],
+          ["Operation Type", "Walking"],
+          ["Rated Capacity", "3000 kg"],
+          ["Load Center", "500 mm"],
+          ["Lifting Height", "200 mm"],
+          ["Overall Dimension (L/W/H)", "1730 x 700 x 1325 mm"],
+          ["Fork Sizes", "1150 x 155 x 55 mm"],
+          ["Fork Width Min./Max.", "550/685 mm"],
+          ["Min. Ground Clearance", "85 mm"],
+          ["Turning Radius", "1200 mm"],
+          ["Min. Right Angle Channel Width", "1560 mm"],
+          ["Self-weight (with battery)", "195 kg"],
+          ["Battery Weight", "20 kg"],
+          ["Wheel Type (driving/turning)", "Solid PU"],
+          ["Loading Wheel Sizes", "80 x 70 mm"],
+          ["Driving Wheel Sizes", "170 x 53 mm"],
+          ["Lifting Motor", "0.8 kw"],
+          ["Battery Dimension", "159 x 188 x 104 mm"],
+          ["Battery Voltage/Capacity", "2x24/20 V/Ah"],
+          ["Controller", "DC"],
+          ["Travel speed (laden/unladen)", "35/4 km/h (as shown on source — possibly means 3-5/4)"],
+          ["Lifting speed (laden/unladen)", "4 mm/s"],
+          ["Max Climbing Ability", "15%"],
+          ["Braking", "Electromagnetic induction"],
+          ["Driving Type", "Electric"],
+          ["Steering System", "Manual"],
+          ["Noise Level", "40 (unit not given on source, likely dB)"],
+          ["Waterproof Grade", "IP68"],
+          ["Driving Motor", "1.5 kw"]
+        ]
+      }
+    },
+    {
+      "category": "Semi Electric Hand Pallet Truck",
+      "url": "https://rotoriko.com/semi-electric-hand-pallet-truck/",
+      "name": "Semi Electric Hand Pallet Truck",
+      "description_reference_only": "This semi electric pallet truck features a multifunctional handle, a high-power brushless motor with a compact single-wheel drive, a tight turning radius, and a large-capacity removable battery box designed for fast, reliable operation and smooth workflow.",
+      "note": "Source page has several apparent typos in the spec table (preserved verbatim below, flagged): 'Overall Dimension' shows '1730%700x1325mm' (% likely meant to be x); 'Fork Width Min./Max.' shows '5650/685mm' (likely 550/685mm, matches the Full-Electric variant); 'Controller' shows 'bC' (likely DC); 'Waterproof Grade' shows 'P68' (likely IP68).",
+      "technical_specification": {
+        "columns": ["Parameter", "Value (as shown on source, typos preserved)"],
+        "rows": [
+          ["Power Type", "Lithium Battery"],
+          ["Operation Type", "Walking"],
+          ["Rated Capacity", "3000kg"],
+          ["Load Center", "500mm"],
+          ["Lifting Height", "200mm"],
+          ["Overall Dimension (L/W/H)", "1730%700x1325mm"],
+          ["Fork Sizes", "1150x155x55mm"],
+          ["Fork Width Min./Max.", "5650/685mm"],
+          ["Min. Ground Clearance", "85mm"],
+          ["Turning Radius", "1200mm"],
+          ["Min. Right Angle Channel Width", "1560mm"],
+          ["Self-weight (with battery)", "195kg"],
+          ["Battery Weight", "20kg"],
+          ["Wheel Type (driving/turning)", "Solid PU"],
+          ["Driving Wheel Sizes", "170x53mm"],
+          ["Driving Motor", "1.5 kw"],
+          ["Lifting Motor", "0.8 kw"],
+          ["Battery Dimension", "159x188x104mm"],
+          ["Battery Voltage/Capacity", "2x24/20 V/Ah"],
+          ["Controller", "bC (likely DC)"],
+          ["Travel speed (laden/unladen)", "35/4 km/h (as shown on source — possibly means 3-5/4)"],
+          ["Lifting speed (laden/unladen)", "4 mm/s"],
+          ["Max Climbing Ability", "15%"],
+          ["Braking", "Electromagnetic induction"],
+          ["Driving Type", "Electric"],
+          ["Steering System", "Manual"],
+          ["Noise Level", "40 (unit not given on source, likely dB)"],
+          ["Waterproof Grade", "P68 (likely IP68)"]
+        ]
+      }
+    }
+  ]
+}

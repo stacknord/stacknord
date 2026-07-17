@@ -2255,21 +2255,44 @@ blockquote span {
   z-index: 1;
 }
 
-/* Hero ambient background: home.hero.bg is the theme's full-bleed cover photo
-   (a bright warehouse interior), exactly like the original slider-bg.jpg.
-   A white left-to-right wash keeps the dark headline text readable over it,
-   matching the theme's light hero. */
+/* Hero: the theme's light composition. home.hero.bg is the full-bleed cover
+   photo. The white wash keeps the dark headline readable on the LEFT, then
+   clears completely by ~60% so the machine on the right is FULLY visible
+   (it used to keep 25% white all the way across, greying out the product). */
 .main-slider .slider-img::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(255, 255, 255, 0.72) 42%,
-    rgba(255, 255, 255, 0.25) 100%
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(255, 255, 255, 0.93) 32%,
+    rgba(255, 255, 255, 0.5) 48%,
+    rgba(255, 255, 255, 0) 60%
   );
   pointer-events: none;
+}
+
+/* The theme's dark "road" wedge was the ground the original red truck stood
+   on. No truck -> it was just a black triangle cutting across the photo. */
+.main-slider .slider-road {
+  display: none !important;
+}
+
+/* The photo (1920x1000) is cover-fitted into a wider 1272x600 box, so 63px of
+   height gets cropped - centred, that took ~31px off the BOTTOM and sliced the
+   machine's base off. Anchor to the bottom: the whole 63px now comes off the
+   empty ceiling instead and the machine sits complete on the floor. */
+.main-slider .slider-img img {
+  object-position: center bottom !important;
+}
+
+/* Mobile: the copy sits over the photo, so keep the wash solid enough for the
+   dark headline. Product visibility on phones is an accepted trade-off. */
+@media (max-width: 992px) {
+  .main-slider .slider-img::after {
+    background: rgba(255, 255, 255, 0.93);
+  }
 }
 
 /* Product-card images: real in-context photos (4:3) on equal-height tiles.
@@ -2404,4 +2427,73 @@ blockquote span {
    sponsors; then delete this rule. */
 .sponsor-section {
   display: none !important;
+}
+
+/* ---- Header: white logo panel + navy nav bar (client reference) -----------
+   The theme ships the INVERSE: a navy base (.main-header) the logo sits on,
+   plus a white strip painted behind the nav by .header-menu-wrap::before.
+
+   ⚠ The DIAGONAL between the two halves is NOT a border - it's the wedge
+   .main-header-info:before, a triangle that extended the navy logo area into
+   the white nav strip. Swapping only the two flat paints left that wedge navy
+   ON a now-navy strip = invisible, so the divider collapsed to the flat
+   vertical edge of .header-menu-wrap::before with the red slash
+   (.main-header-info:after) stranded across it. The wedge must flip to WHITE
+   too - then the white half cuts into the navy and the red slash lands on the
+   boundary by itself (its skewX(23deg) over the 116px header travels ~49px,
+   which is exactly the wedge's 50px width - they were authored as a pair). */
+
+/* Background is safe at every width - the logo needs white under it on mobile
+   too (mobile has no nav strip / diagonal; the menu is an off-canvas drawer). */
+.main-header {
+  background-color: #fff !important;
+}
+
+@media (min-width: 993px) {
+  /* nav strip -> navy */
+  .header-menu-wrap::before {
+    background-color: var(--bg-dark) !important;
+  }
+  /* the transition wedge -> white (this is what restores the diagonal) */
+  .main-header-info::before {
+    background-color: #fff !important;
+  }
+  /* main.css sets `.header-menu-wrap ul li > a { color: var(--heading-color) }`
+     in this same breakpoint - (0,1,3). Two classes + `>` beats it at (0,2,2),
+     and `> li > a` hits ONLY top-level links, so dropdown panels keep their
+     white bg + dark text. Scoped to desktop: below 993px the off-canvas drawer
+     is a white panel, and white links there would be invisible. */
+  .header-menu-wrap .nav-menu > li > a {
+    color: #fff;
+  }
+  /* The red slash sits ~10px LEFT of the wedge's diagonal edge: the wedge edge
+     runs (0,0)->(50,116) while the slash (left:7, w:8, skewX 23deg about the
+     centre) lands at ~-9.6px..39.6px. In the theme that 10px sliver was navy
+     on a navy base = invisible; swapped, it shows as a white band between the
+     slash and the navy. Nudge the slash right so its edge meets the boundary. */
+  .main-header-info::after {
+    left: 17px !important; /* common-style.css loads BEFORE main.css -> equal specificity loses; needs !important */
+  }
+}
+
+/* MOBILE (<993px): the wedge + red slash exist ONLY to blend navy -> white,
+   and that split doesn't exist here (no nav strip, red top bar is display:none
+   - it's just a white bar with a logo + hamburger). The theme hid them by
+   COLOUR-MATCHING them to the navy header, so the moment the header went white
+   they lost their camouflage and showed as an orphan navy blob with a red
+   slash dividing nothing. Remove them; desktop keeps the real diagonal. */
+@media (max-width: 992px) {
+  .main-header-info::before,
+  .main-header-info::after {
+    display: none !important;
+  }
+}
+
+/* Logo overflowed its 200px grid column (max-height:44px on a 700x122 mark =
+   ~252px wide), pushing the wordmark into the diagonal. Cap the width so the
+   logo sits fully inside its column with the reference's breathing room. */
+.site-logo img {
+  max-width: 100%;
+  max-height: 38px;
+  width: auto;
 }
