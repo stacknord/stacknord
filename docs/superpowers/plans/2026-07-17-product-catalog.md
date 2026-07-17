@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Turn `/projects` into a paginated product catalog and give each product detail page a photo gallery + TECHNICAL SPECIFICATION table, editable by the client.
+**Goal:** Turn `/projects` into `/products`, a paginated product catalog and give each product detail page a photo gallery + TECHNICAL SPECIFICATION table, editable by the client.
 
 **Architecture:** Two new focused libs (`specs.ts`, `gallery.ts`) hold all parsing/rendering. `cards.ts` gains a `services:catalog` variant; `listinject.ts` gains pagination; `detail.ts` richtext-injects the spec table + gallery into `service-details.html`. Data rides on the existing `collection_items.data` JSON — no migration. Admin CRUD already exists; it only needs two new fields.
 
@@ -36,7 +36,8 @@ Every task's requirements implicitly include this section.
 | `src/lib/gallery.ts` (new) | Gallery URL safety, list parsing, gallery HTML |
 | `src/lib/cards.ts` (modify) | `services:catalog` card variant |
 | `src/lib/listinject.ts` (modify) | Page slicing + pagination controls |
-| `src/routes/pages.ts` (modify) | Thread `?page` into `injectLists` |
+| `src/routes/pages.ts` (modify) | `/products` route, 301 from `/projects`, thread `?page` into `injectLists` |
+| `src/lib/pagevis.ts` (modify) | `HIDEABLE`: `projects` → `products` |
 | `src/routes/detail.ts` (modify) | Inject specs + gallery into product detail |
 | `src/routes/admin-collections.ts` (modify) | `specs` + `gallery` fields, TSV round-trip |
 | `src/routes/admin-inline.ts` (modify) | Bounded `gallery.<n>` indexed writes |
@@ -383,7 +384,7 @@ Expected: FAIL — output still contains `FALLBACK` (no `services:catalog` in `r
 Add to `src/lib/cards.ts`, immediately after the `services(i: Item)` entry:
 
 ```ts
-  // Catalog card for /projects: the product grid. Same underlying `services`
+  // Catalog card for /products: the product grid. Same underlying `services`
   // collection as the `services` entry above (injectLists strips the suffix),
   // but this variant carries the category eyebrow + a "Check details" CTA and
   // omits the icon - it is a product listing, not a service teaser.
@@ -425,9 +426,9 @@ Expected: PASS (all existing tests + the new one)
 
 ```bash
 git add src/lib/cards.ts src/templates/projects.html test/listinject.test.ts
-git commit -m "feat(catalog): services:catalog card variant, /projects renders products
+git commit -m "feat(catalog): services:catalog card variant, /products renders products
 
-/projects list slot projects -> services:catalog. Cards link real /services/:slug.
+/products list slot projects -> services:catalog. Cards link real /services/:slug.
 Category eyebrow + Check details CTA; no icon (product listing, not teaser).
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
@@ -496,7 +497,7 @@ describe("catalog pagination", () => {
     expect(out).toContain("Product 1");
     expect(out).toContain("Product 9");
     expect(out).not.toContain("Product 10");
-    expect(out).toContain('href="/projects?page=2"');
+    expect(out).toContain('href="/products?page=2"');
   });
 
   it("renders the remainder on the last page", async () => {
@@ -511,6 +512,16 @@ describe("catalog pagination", () => {
     const out = await page(1);
     expect(out).toContain("Product 9");
     expect(out).not.toContain("?page=2");
+  });
+
+  it("redirects the old /projects URL to /products, keeping ?page", async () => {
+    // Registered in pages.ts, so this asserts via the real app - see the
+    // pages.test.ts pattern for building it.
+    const r1 = await app.request("/projects", {}, env);
+    expect(r1.status).toBe(301);
+    expect(r1.headers.get("location")).toBe("/products");
+    const r2 = await app.request("/projects?page=2", {}, env);
+    expect(r2.headers.get("location")).toBe("/products?page=2");
   });
 
   it("does not paginate non-catalog lists", async () => {
@@ -541,7 +552,7 @@ export const PAGE_SIZE = 9;
 // services teaser grid, blog) renders in full - slicing those would silently
 // hide cards the theme expects to show.
 const PAGINATED_LISTS = new Set(["services:catalog"]);
-const LIST_BASE_PATH: Record<string, string> = { "services:catalog": "/projects" };
+const LIST_BASE_PATH: Record<string, string> = { "services:catalog": "/products" };
 
 export function paginate<T>(
   items: T[],
@@ -620,6 +631,32 @@ Update `src/routes/pages.ts:43`:
       let response = injectLists(injectContent(html(template), content), c.env, page);
 ```
 
+**Rename the route to `/products` and 301 the old one** (Mehul, 17 Jul: the word "project" must not appear in any user-visible place). In `src/routes/pages.ts`, change the `STATIC_PAGES` key — the template filename stays `projects.html`, only the URL changes:
+
+```ts
+  "/products": projects,
+```
+
+Then register the redirect. Put it INSIDE `registerPages`, after the `STATIC_PAGES` loop:
+
+```ts
+  // /projects is the pre-17-Jul URL for this page. Old links, bookmarks and
+  // any external inbound links must keep working -> permanent redirect,
+  // preserving ?page so a deep-linked catalog page survives the move.
+  app.get("/projects", (c) => {
+    const page = c.req.query("page");
+    return c.redirect(page ? `/products?page=${encodeURIComponent(page)}` : "/products", 301);
+  });
+```
+
+Page visibility keys off the route slug, so it moves too. In `src/lib/pagevis.ts`, change the `HIDEABLE` constant entry `"projects"` → `"products"`:
+
+```ts
+export const HIDEABLE = ["about", "company", "contact", "faq", "products", "testimonials", "blog"] as const;
+```
+
+⚠ There is **no `pages` table** — visibility rides the `content` table as `page.<slug>.hidden`. Leaving `HIDEABLE` on `"projects"` means `/products` can never be hidden AND the client's existing toggle points at a dead slug. Task 10's seed migrates the matching `content` row. Also update the file's header comment, which lists "Projects" as a hideable page.
+
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `npx vitest run test/listinject.test.ts`
@@ -634,7 +671,7 @@ Expected: all tests PASS, tsc silent. `detail.ts` also calls `injectLists(...)` 
 
 ```bash
 git add src/lib/listinject.ts src/routes/pages.ts src/templates/projects.html test/listinject.test.ts
-git commit -m "feat(catalog): server-side pagination on /projects
+git commit -m "feat(catalog): server-side pagination on /products
 
 PAGE_SIZE=9, ?page=N. Only services:catalog paginates (other lists render full).
 Garbage/over-range page CLAMPS - never 404, never an empty grid.
@@ -1418,6 +1455,13 @@ Continue for: `manual-pallet-truck-high-capacity` (SN-PT-3000B/SN-PT-5000), `man
 Finally, the nav/header copy:
 
 ```sql
+-- Page show/hide rides the `content` table (key page.<slug>.hidden), NOT a
+-- `pages` table. The route slug just moved projects->products, so migrate the
+-- flag row or the client's Pages toggle silently stops controlling this page.
+-- (The matching HIDEABLE constant in src/lib/pagevis.ts is updated in Task 4.)
+UPDATE content SET key='page.products.hidden', updated_at=unixepoch()*1000
+  WHERE key='page.projects.hidden';
+
 UPDATE content SET value='Products', updated_at=unixepoch()*1000
   WHERE key IN ('global.nav.projects','projects.header.title');
 UPDATE content SET value='Our Products', updated_at=unixepoch()*1000
@@ -1452,7 +1496,7 @@ Expected: exactly **12** rows, every one with a category, `imgs >= 1`, `specrows
 
 - [ ] **Step 4: Verify in the browser**
 
-Run: `npm run dev`, open `http://localhost:8787/projects`
+Run: `npm run dev`, open `http://localhost:8787/products`
 Expected: 9 product cards + pagination; page 2 shows the remaining 3. Open a product: gallery frames open the lightbox, spec table renders and scrolls sideways on narrow screens without moving the page.
 
 - [ ] **Step 5: Apply to remote**
@@ -1497,40 +1541,51 @@ Expected: all PASS; tsc silent. **Do not** substitute `tsc -b` — it passes bro
 
 - [ ] **Step 2: Deploy preview and walk every page in a real browser**
 
-Visit `/projects` (both pages) and all 12 `/services/:slug` pages. Confirm on each: gallery lightbox opens, spec table renders, no console errors, no `ROTO*` code anywhere, no broken images. A clean typecheck is not proof it runs.
+Visit `/products` (both pages) and all 12 `/services/:slug` pages. Confirm on each: gallery lightbox opens, spec table renders, no console errors, no `ROTO*` code anywhere, no broken images. A clean typecheck is not proof it runs.
 
 - [ ] **Step 3: Confirm the hoist is gone**
 
 ```bash
-curl -s http://localhost:8787/projects | grep -c "wire-rope-hoist\|Wire-rope"   # expect 0
+curl -s http://localhost:8787/products | grep -c "wire-rope-hoist\|Wire-rope"   # expect 0
 curl -s -o /dev/null -w "%{http_code}" http://localhost:8787/services/wire-rope-hoist  # expect 404
 ```
 
-- [ ] **Step 4: Mobile at 390 px**
-
-Run the Playwright capture (`slate-capture/stacknord-mob.mjs`) against `/projects` and one product page.
-Expected: horizontal overflow **0**. The spec table must scroll inside its own wrapper. Headless-Edge at 390 px shows a false right-clip — trust Playwright only.
-
-- [ ] **Step 5: Content-integrity scans**
+- [ ] **Step 4: Prove no user-visible "project" survives**
 
 ```bash
-node scripts/scan-tag-leaks.mjs http://localhost:8787/projects http://localhost:8787/services/manual-pallet-truck
-node scripts/audit-editability.mjs http://localhost:8787/projects http://localhost:8787/services/manual-pallet-truck
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}
+" http://localhost:8787/projects   # expect 301 .../products
+curl -s http://localhost:8787/products | grep -oiE "project[s]?" | sort -u                 # expect NO output
+curl -s http://localhost:8787/ | grep -oiE ">[^<]*project[s]?[^<]*<" | sort -u             # expect NO output (nav)
+```
+
+Any hit is a miss — the nav, header, breadcrumb, page title and link labels must all read "Products". Internal identifiers (`projects.html`, the `projects` DB collection, `project.*` content keys) are NOT user-visible and are expected to remain.
+
+- [ ] **Step 5: Mobile at 390 px**
+
+Run the Playwright capture (`slate-capture/stacknord-mob.mjs`) against `/products` and one product page.
+Expected: horizontal overflow **0**. The spec table must scroll inside its own wrapper. Headless-Edge at 390 px shows a false right-clip — trust Playwright only.
+
+- [ ] **Step 6: Content-integrity scans**
+
+```bash
+node scripts/scan-tag-leaks.mjs http://localhost:8787/products http://localhost:8787/services/manual-pallet-truck
+node scripts/audit-editability.mjs http://localhost:8787/products http://localhost:8787/services/manual-pallet-truck
 ```
 
 Expected: 0 tag leaks; no new uneditable text/img.
 
-- [ ] **Step 6: Exercise the real admin path end-to-end**
+- [ ] **Step 7: Exercise the real admin path end-to-end**
 
 Logged in at `/admin/collections/services`: add a product → edit its specs (TSV) → upload a gallery image → view it live → delete it → confirm `status='archived'`, not deleted. Then on the live page in edit-mode, click a gallery frame and swap the image.
 
-- [ ] **Step 7: Push and open the PR — then STOP**
+- [ ] **Step 8: Push and open the PR — then STOP**
 
 ```bash
 git push -u origin feat/product-catalog
 "C:\Program Files\GitHub CLI\gh.exe" pr create --repo Mehul773/stacknord \
   --base main --head feat/product-catalog \
-  --title "Product catalog: /projects grid, spec tables, galleries, admin editing" \
+  --title "Product catalog: /products grid, spec tables, galleries, admin editing" \
   --body-file docs/superpowers/plans/pr-body.md
 ```
 
@@ -1542,7 +1597,7 @@ Write `docs/superpowers/plans/pr-body.md` first, covering: what shipped; that al
 
 ## Self-Review
 
-**Spec coverage:** `/projects` catalog → Task 3. Pagination → Task 4. Gallery → Tasks 2, 5. Spec tables → Tasks 1, 5. Data model → Tasks 1, 2 (no migration, as specified). Escaping → Tasks 1, 2 + tests. Images/static-assets → Task 8. Imagen → Task 9. Admin add/update/remove + specs/gallery → Task 6. Inline gallery editing → Task 7. Seed + hoist archival + nav copy → Task 10. Verification (tsc, Playwright 390px, scans, browser walk) → Task 11. Risks/open items → carried into the PR body (Task 11 Step 7).
+**Spec coverage:** `/products` catalog → Task 3. Pagination → Task 4. Gallery → Tasks 2, 5. Spec tables → Tasks 1, 5. Data model → Tasks 1, 2 (no migration, as specified). Escaping → Tasks 1, 2 + tests. Images/static-assets → Task 8. Imagen → Task 9. Admin add/update/remove + specs/gallery → Task 6. Inline gallery editing → Task 7. Seed + hoist archival + nav copy → Task 10. Verification (tsc, Playwright 390px, scans, browser walk) → Task 11. Risks/open items → carried into the PR body (Task 11 Step 7).
 
 **Type consistency:** `SpecTable` defined in Task 1, consumed with the same shape in Tasks 5, 6. `coerceSpecTable`/`renderSpecTable`/`parseSpecsTsv`/`specsToTsv` names match across Tasks 1, 5, 6. `isSafeMediaUrl`/`parseGalleryList`/`coerceGallery`/`renderGallery` match across Tasks 2, 5, 6, 7. `injectLists(res, env, page = 1)` — the default keeps `detail.ts`'s existing 2-arg calls compiling (checked in Task 4 Step 5). `renderCard["services:catalog"]` produced in Task 3, consumed in Task 4. Gallery ref format `services:<id>:gallery.<n>` is identical in Task 2 (emit) and Task 7 (parse).
 

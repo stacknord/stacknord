@@ -8,7 +8,7 @@ Client (Mitul) wants the site to sell the machines: a real product catalog with 
 
 ## Locked decisions (Mehul, 17 Jul 2026)
 
-1. **`/projects` = catalog grid.** Product detail stays at the existing `/services/:slug`. No URL changes, no redirects — every "Check Details" link on the site already points at `/services/:slug`.
+1. **`/products` = catalog grid** (Mehul, 17 Jul, mid-execution: *"do not use a project but use products in all places like header, links and all other places"*). **Supersedes** the earlier "keep `/projects`" decision. `/projects` → **301** to `/products` (old links keep working). The word "project" must not appear in any user-visible place: URL, nav, header, breadcrumb, page title, link label. Product detail stays at `/services/:slug` (contains no "project"; every "Check Details" link already points there). Internal identifiers — the `projects`/`services` DB collection names, `project.*` content keys, template filenames — are NOT user-visible and stay as they are (renaming them is migration risk for zero client benefit).
 2. **Catalog = Rotoriko's full 10-category range** ("we want them all which rotoriko have"). Treated as the client confirming he stocks them — see Risks.
 3. **Specs = scraped Rotoriko values as seeded defaults**, re-coded to StackNord model numbers, shipping **UNVERIFIED** pending Mitul.
 4. **Pagination** built; controls render only when `total > 9` → with 12 cards it renders (2 pages).
