@@ -598,3 +598,15 @@ ON CONFLICT(collection,slug) DO UPDATE SET
   sort_order=excluded.sort_order, image=excluded.image, data=excluded.data,
   status='published', updated_at=excluded.updated_at
   WHERE collection_items.collection='services' AND collection_items.slug='semi-electric-hand-pallet-truck';
+
+-- Copy/spec contradiction fix (17 Jul 2026). manual-stacker's body predated the
+-- catalog split: it promised "up to 2000 kg" while its spec table carries only
+-- the SN-MS-1610 (1000 kg) column -- the 2000 kg column moved to
+-- manual-stacker-high-capacity. Prose must not contradict the table under it on
+-- a sales page. Idempotent: rewrites only the one figure.
+UPDATE collection_items
+SET data = json_set(data, '$.body',
+      replace(json_extract(data,'$.body'), 'up to 2000 kg', 'up to 1000 kg')),
+    updated_at = unixepoch()*1000
+WHERE collection='services' AND slug='manual-stacker'
+  AND json_extract(data,'$.body') LIKE '%up to 2000 kg%';
