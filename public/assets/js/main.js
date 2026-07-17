@@ -615,8 +615,10 @@
         $('select').niceSelect();
 
         // Current Year
+        // text(), not append(): an edit-mode save can bake the filled-in year
+        // back into the stored copyright, and appending to that prints it twice.
         var currentYear = new Date().getFullYear();
-        $('#currentYear').append(currentYear);
+        $('#currentYear').text(currentYear);
 
         // Scrool To Top
         var scrollTop = $("#scroll-top");
