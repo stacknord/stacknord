@@ -16,6 +16,23 @@ describe("coerceSpecTable", () => {
     expect(coerceSpecTable({ columns: ["A", "B"], rows: [[1, null]] }))
       .toEqual({ columns: ["A", "B"], rows: [["1", ""]] });
   });
+  it("pads a genuinely short row", () => {
+    expect(coerceSpecTable({ columns: ["A", "B", "C"], rows: [["only-one"]] }))
+      .toEqual({ columns: ["A", "B", "C"], rows: [["only-one", "", ""]] });
+  });
+  it("normalizes tabs in cells to spaces", () => {
+    expect(coerceSpecTable({ columns: ["A", "B"], rows: [["has\ta\ttab", "normal"]] }))
+      .toEqual({ columns: ["A", "B"], rows: [["has a tab", "normal"]] });
+  });
+  it("normalizes newlines in cells to spaces", () => {
+    expect(coerceSpecTable({ columns: ["Line1\nLine2", "B"], rows: [["value", "test"]] }))
+      .toEqual({ columns: ["Line1 Line2", "B"], rows: [["value", "test"]] });
+  });
+  it("survives tab and newline round-trip through TSV", () => {
+    const t = { columns: ["Param\tWith\tTabs", "Unit"], rows: [["Value\nWith\nLines", "kg"]] };
+    expect(parseSpecsTsv(specsToTsv(t)))
+      .toEqual({ columns: ["Param With Tabs", "Unit"], rows: [["Value With Lines", "kg"]] });
+  });
 });
 
 describe("TSV round-trip", () => {

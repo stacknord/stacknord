@@ -3,7 +3,19 @@ import { esc } from "./collections";
 /** A product's TECHNICAL SPECIFICATION: one header row + N body rows. */
 export type SpecTable = { columns: string[]; rows: string[][] };
 
-const str = (v: unknown): string => (v == null ? "" : String(v));
+/**
+ * Coerce a value to a string and normalize TSV delimiters.
+ * Tab and newline are TSV delimiters, so if a cell contains them, they corrupt
+ * the round-trip (tabs create extra columns, newlines create extra rows).
+ * Normalize by collapsing any run of tab/CR/LF to a single space, then trim.
+ * This ensures every value survives parseSpecsTsv → specsToTsv → parseSpecsTsv.
+ */
+const str = (v: unknown): string => {
+  if (v == null) return "";
+  return String(v)
+    .replace(/[\t\r\n]+/g, " ")
+    .trim();
+};
 
 /** Validate/normalise `data.specs` read from D1 (untrusted JSON blob). */
 export function coerceSpecTable(v: unknown): SpecTable | null {
@@ -39,7 +51,10 @@ export function parseSpecsTsv(tsv: string): SpecTable | null {
 
 /** Render a SpecTable back to TSV for the admin textarea. */
 export function specsToTsv(s: SpecTable): string {
-  return [s.columns.join("\t"), ...s.rows.map((r) => r.join("\t"))].join("\n");
+  return [
+    s.columns.map(str).join("\t"),
+    ...s.rows.map((r) => r.map(str).join("\t")),
+  ].join("\n");
 }
 
 /**
