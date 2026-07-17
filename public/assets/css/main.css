@@ -3366,3 +3366,27 @@ html { overflow-x: clip; }
   max-height: 460px;
   object-fit: contain !important;
 }
+
+/* ---- Equal-height service/product cards, everywhere (17 Jul 2026) -------- */
+/* Applies to EVERY .service-item, not just .product-card - the homepage
+   "Our Services!" grid uses the plain card and was left ragged twice by
+   rules scoped to .product-card only. A Bootstrap .row already stretches its
+   columns to the tallest; the card just has to fill that column. */
+.row > [class*="col-"] > .service-item,
+.swiper-slide > .service-item {
+  height: 100%;
+}
+.service-item {
+  display: flex;
+  flex-direction: column;
+}
+.service-item .service-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+/* Pin the CTA to the card's foot so every one sits on a single baseline,
+   regardless of how many lines the title or copy above it takes. */
+.service-item .service-content .read-more {
+  margin-top: auto;
+}
