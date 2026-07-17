@@ -146,6 +146,36 @@ describe("service detail /services/:slug", () => {
     const body = await res.text();
     expect(body).toContain("+1 555 999");
   });
+
+  it("renders the spec table and gallery on a product page", async () => {
+    await insertItem("services", "manual-pallet-truck", "/assets/img/products/mpt-1.webp", {
+      title: "Manual Pallet Truck",
+      body: "Move loaded pallets without the strain.",
+      specs: { columns: ["Parameter", "Unit", "SN-PT-2500"], rows: [["Capacity", "kg", "2500"]] },
+      gallery: ["/assets/img/products/mpt-1.webp", "/assets/img/products/mpt-2.webp"],
+    });
+
+    const res = await SELF.fetch("https://x.com/services/manual-pallet-truck");
+    expect(res.status).toBe(200);
+    const html = await res.text();
+
+    expect(html).toContain("SN-PT-2500");
+    expect(html).toContain("<td>Capacity</td>");
+    expect(html).toContain("spec-table-wrap");
+    expect(html).toContain('data-gall="product-');
+    expect(html).toContain("/assets/img/products/mpt-2.webp");
+    expect(html).not.toContain("ROTOPT"); // competitor codes must never ship
+  });
+
+  it("falls back gracefully when a product has no specs or gallery", async () => {
+    await insertItem("services", "bare", "/assets/img/products/x.webp", { title: "Bare", body: "b" });
+
+    const res = await SELF.fetch("https://x.com/services/bare");
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain("Specification sheet available on request");
+    expect(html).not.toContain("spec-table-wrap");
+  });
 });
 
 describe("project detail /projects/:slug", () => {
