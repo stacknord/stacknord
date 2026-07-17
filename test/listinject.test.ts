@@ -483,9 +483,36 @@ describe("catalog pagination", () => {
     expect(r2.headers.get("location")).toBe("/products?page=2");
   });
 
+  it("caps the home services teaser at 6 cards", async () => {
+    await seed(12);
+    const out = await injectLists(res(`<div data-cms-list="services">FALLBACK</div>`), env).text();
+    const cards = (out.match(/data-ci="services:\d+:title"/g) || []).length;
+    expect(cards).toBe(6);
+    expect(out).toContain("Product 6");
+    expect(out).not.toContain("Product 7");
+  });
+
+  it("shows every product when the collection is under the teaser cap", async () => {
+    await seed(4);
+    const out = await injectLists(res(`<div data-cms-list="services">FALLBACK</div>`), env).text();
+    expect((out.match(/data-ci="services:\d+:title"/g) || []).length).toBe(4);
+  });
+
+  it("does not cap the catalog or the home carousel", async () => {
+    await seed(12);
+    const cat = await injectLists(res(`<div data-cms-list="services:catalog">F</div>`), env, 1).text();
+    expect((cat.match(/data-ci="services:\d+:title"/g) || []).length).toBe(9); // PAGE_SIZE, not 6
+    const car = await injectLists(res(`<div data-cms-list="services:carousel">F</div>`), env).text();
+    expect((car.match(/data-ci="services:\d+:title"/g) || []).length).toBe(12); // carousel scrolls, no cap
+  });
+
+  // Guards that a ?page value never slices a list that isn't the catalog. This
+  // used `services` as its example, but that list is now deliberately capped at
+  // 6 (home teaser), so it can no longer demonstrate "renders in full" - the
+  // uncapped carousel does. The guarantee under test is unchanged.
   it("does not paginate non-catalog lists", async () => {
     await seed(12);
-    const out = await injectLists(res(`<div data-cms-list="services">FALLBACK</div>`), env, 1).text();
+    const out = await injectLists(res(`<div data-cms-list="services:carousel">FALLBACK</div>`), env, 1).text();
     expect(out).toContain("Product 12");
   });
 

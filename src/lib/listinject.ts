@@ -11,6 +11,14 @@ export const PAGE_SIZE = 9;
 const PAGINATED_LISTS = new Set(["services:catalog"]);
 const LIST_BASE_PATH: Record<string, string> = { "services:catalog": "/products" };
 
+// Teaser lists show only the first N items; the full set lives on its own page.
+// The homepage "Our Services!" grid renders the same `services` collection as
+// the catalog, so once the catalog grew to 12 products the teaser grew with it
+// (4 rows of 3) instead of staying a taster. Capped at 6 (2 rows of 3) - the
+// "View All Products" CTA next to it goes to /products for the rest.
+// Sliced, never paginated: a teaser has no page controls.
+const LIST_LIMITS: Record<string, number> = { services: 6 };
+
 export function paginate<T>(
   items: T[],
   page: number,
@@ -70,6 +78,8 @@ export function injectLists(res: Response, env: Env, page = 1): Response {
         let shown: (Item | BlogPost)[] = items;
         if (PAGINATED_LISTS.has(name)) {
           shown = paginate(shown, page, PAGE_SIZE).slice;
+        } else if (LIST_LIMITS[name]) {
+          shown = shown.slice(0, LIST_LIMITS[name]);
         }
         el.setInnerContent(shown.map(renderCard[name]).join(""), { html: true });
       },
