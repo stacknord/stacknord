@@ -2279,12 +2279,37 @@ blockquote span {
   display: none !important;
 }
 
-/* The photo (1920x1000) is cover-fitted into a wider 1272x600 box, so 63px of
-   height gets cropped - centred, that took ~31px off the BOTTOM and sliced the
-   machine's base off. Anchor to the bottom: the whole 63px now comes off the
-   empty ceiling instead and the machine sits complete on the floor. */
+/* Hero photo: the machine was getting its mast sliced off on wide screens.
+   The photo box is the full viewport wide but a FIXED height (500px, 600px
+   from 1200px up - slider.css:107/252), so the box gets relatively wider the
+   wider the screen. Once it out-widens the photo's 1.92:1, `cover` has to crop
+   the height, and that crop scales with the screen: 111px at 1366, 150px at
+   1440, 300px at 1728, 400px at 1920. This rule used to pin the photo to
+   `center bottom`, which aimed 100% of that crop at the TOP and took the mast
+   off - unnoticeable on a 1366 laptop, brutal on the client's wider MacBook.
+   No object-position can fix it: the source leaves only 102px of ceiling above
+   the mast and 53px of floor below, so 155px is the whole crop budget and a
+   1728 screen wants 300px. The photo is not wide enough for the box, full stop.
+   So stop stretching it to the box. At natural aspect and full height the photo
+   is never cropped and never letterboxed, whatever its shape - which matters
+   because the client can swap this image from edit-mode, and any rule tuned to
+   1.92:1 (a breakpoint, an object-position) silently breaks when they do.
+   Anchored right: the machine lives at the right edge of the frame, so the
+   overflow/gap always falls on the left, under the white wash where the
+   headline sits. Measured there: a 2/255 luminance step - the photo's left
+   edge is blown-out white wall, so the join is invisible.
+   .slider-img is overflow:hidden, so on a narrow screen this crops the empty
+   left of the photo instead of shrinking the machine.
+   max-width:none is load-bearing: the global `img{max-width:100%}` reset caps
+   the photo at the frame's width as soon as the frame is narrower than the
+   photo's natural width (below ~960px), and with the height pinned to 100%
+   that cap silently SQUASHES the photo instead of cropping it. */
 .main-slider .slider-img img {
-  object-position: center bottom !important;
+  width: auto !important;
+  max-width: none !important;
+  height: 100% !important;
+  left: auto !important;
+  right: 0 !important;
 }
 
 /* Mobile: the copy sits over the photo, so keep the wash solid enough for the
@@ -2446,6 +2471,23 @@ blockquote span {
 @media (max-width: 1200px) {
   .footer-wrapper {
     background-size: auto 100px !important;
+  }
+}
+
+/* Phones get a bigger strip than the 100px above, by client request - the art
+   is the point of the footer on a narrow screen. padding-bottom is raised to
+   match it: 100px was not an arbitrary size, it is the band the theme reserves
+   (main.css, max-width 767px), so growing the art without growing the band
+   would just push it into the last widget's text. Raising both keeps that
+   clearance identical. Stops at 130px because the machines driving over the
+   strip are fixed at 76-84px tall - past ~130 the buildings start to dwarf
+   them, which is the same mismatch this whole rule exists to fix, just
+   inverted. This block must stay AFTER the 1200px one: same specificity, both
+   !important, so source order is what makes it win on phones. */
+@media (max-width: 767px) {
+  .footer-wrapper {
+    background-size: auto 130px !important;
+    padding-bottom: 130px !important;
   }
 }
 
