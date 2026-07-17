@@ -23,7 +23,7 @@ const STATIC_PAGES: Record<string, string> = {
   "/company": company,
   "/contact": contact,
   "/faq": faq,
-  "/projects": projects,
+  "/products": projects,
   "/testimonials": testimonials,
   "/blog": blogGrid,
 };
@@ -40,7 +40,8 @@ export function registerPages(app: Hono<{ Bindings: Env }>) {
       const content = await loadContent(c.env).catch(
         () => new Map<string, CmsValue>(),
       );
-      let response = injectLists(injectContent(html(template), content), c.env);
+      const page = Number(c.req.query("page")) || 1;
+      let response = injectLists(injectContent(html(template), content), c.env, page);
       response = injectNavHide(response, hidden);
       // Anonymous visitors never reach injectEditMode: no extra script, no
       // extra CSS, no perf cost. Only a valid sn_admin session gets it.
@@ -48,4 +49,12 @@ export function registerPages(app: Hono<{ Bindings: Env }>) {
       return response;
     });
   }
+
+  // /projects is the pre-17-Jul URL for this page. Old links, bookmarks and
+  // any external inbound links must keep working -> permanent redirect,
+  // preserving ?page so a deep-linked catalog page survives the move.
+  app.get("/projects", (c) => {
+    const page = c.req.query("page");
+    return c.redirect(page ? `/products?page=${encodeURIComponent(page)}` : "/products", 301);
+  });
 }

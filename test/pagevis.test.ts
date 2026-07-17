@@ -212,7 +212,7 @@ describe("GET /admin/pages", () => {
     const res = await app.request("/admin/pages", { headers: { Cookie: cookie } }, env);
     expect(res.status).toBe(200);
     const body = await res.text();
-    for (const label of ["About", "Company", "Contact", "FAQ", "Projects", "Testimonials", "Blog"]) {
+    for (const label of ["About", "Company", "Contact", "FAQ", "Products", "Testimonials", "Blog"]) {
       expect(body).toContain(label);
     }
     expect(body).toContain("Visible");

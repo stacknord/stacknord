@@ -1,5 +1,5 @@
 // Page Show/Hide: admin can hide a whole top-level page (About, Company,
-// Contact, FAQ, Projects, Testimonials, Blog). Hidden = 404 on that route +
+// Contact, FAQ, Products, Testimonials, Blog). Hidden = 404 on that route +
 // dropped from every page's nav. Home ("/") is never hideable - it's simply
 // not in HIDEABLE, so isHidden() can never return true for it.
 //
@@ -14,7 +14,7 @@
 import type { Env } from "../env";
 import { loadContent } from "./content";
 
-export const HIDEABLE = ["about", "company", "contact", "faq", "projects", "testimonials", "blog"] as const;
+export const HIDEABLE = ["about", "company", "contact", "faq", "products", "testimonials", "blog"] as const;
 export type HideableSlug = (typeof HIDEABLE)[number];
 
 /** content table key holding a hideable page's visibility flag. */
