@@ -229,6 +229,22 @@ describe("injectLists", () => {
     });
   });
 
+  it("renders product catalog cards linking to the service detail page", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+       ('services','manual-pallet-truck',1,'/assets/img/products/mpt-1.webp',
+        '{"title":"Manual Pallet Truck","body":"Move loaded pallets without the strain.","category":"Pallet Trucks"}','published')`,
+    ).run();
+
+    const out = await injectLists(res(`<div data-cms-list="services:catalog">FALLBACK</div>`), env).text();
+
+    expect(out).not.toContain("FALLBACK");
+    expect(out).toContain("Manual Pallet Truck");
+    expect(out).toContain('href="/services/manual-pallet-truck"');
+    expect(out).toContain("/assets/img/products/mpt-1.webp");
+    expect(out).toContain("Pallet Trucks");
+  });
+
   describe("blog", () => {
     it("leaves fallback markup when there are no published posts", async () => {
       const out = await injectLists(res(`<div data-cms-list="blog">FALLBACK</div>`), env).text();

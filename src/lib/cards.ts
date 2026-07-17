@@ -86,6 +86,32 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
           </div>`;
   },
 
+  // Catalog card for /products: the product grid. Same underlying `services`
+  // collection as the `services` entry above (injectLists strips the suffix),
+  // but this variant carries the category eyebrow + a "Check details" CTA and
+  // omits the icon - it is a product listing, not a service teaser.
+  "services:catalog"(i: Item): string {
+    const title = txt(i.data.title);
+    const category = txt(i.data.category ?? "Products");
+    const body = txt(i.data.body);
+    const image = i.image || "/assets/img/post-1.jpg";
+    const href = i.slug ? `/services/${i.slug}` : "/services/sample";
+
+    return `<div class="col-lg-4 col-md-6">
+            <div class="service-item wow fade-in-bottom" data-wow-delay="100ms">
+              <div class="service-thumb">
+                <img src="${image}" alt="thumb" data-ci-img="services:${i.id}:image" />
+              </div>
+              <div class="service-content">
+                <span class="category" data-ci="services:${i.id}:category">${category}</span>
+                <h3><a href="${href}" data-ci="services:${i.id}:title">${title}</a></h3>
+                <p data-ci="services:${i.id}:body">${body}</p>
+                <a class="read-more" href="${href}">Check details</a>
+              </div>
+            </div>
+          </div>`;
+  },
+
   // Inner card markup copied verbatim from project-item
   // (index.html .project-carousel + projects.html .projects-section .row).
   projects(i: Item): string {
