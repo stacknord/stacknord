@@ -176,6 +176,16 @@ describe("service detail /services/:slug", () => {
     expect(html).toContain("Specification sheet available on request");
     expect(html).not.toContain("spec-table-wrap");
   });
+
+  it("renders gallery fallback when a product has NO image and NO gallery data", async () => {
+    await insertItem("services", "no-images", null, { title: "No Images", body: "Empty gallery test" });
+
+    const res = await SELF.fetch("https://x.com/services/no-images");
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain("Product photos coming soon");
+    expect(html).not.toContain('data-gall="product-');
+  });
 });
 
 describe("project detail /projects/:slug", () => {

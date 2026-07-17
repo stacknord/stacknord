@@ -132,8 +132,9 @@ function setServiceFields(content: Map<string, CmsValue>, item: Item) {
   const specs = coerceSpecTable(item.data.specs);
   if (specs) content.set("service.specs", { value: renderSpecTable(specs), type: "richtext" });
 
-  // Gallery falls back to the hero image so the section is never a lone empty
-  // row; hero is de-duped if it is already listed.
+  // Gallery falls back to the hero image when one exists; hero is de-duped if
+  // already listed. When the product has no images at all, the key is left
+  // unset and the template's own fallback copy shows.
   const listed = coerceGallery(item.data.gallery);
   const urls = listed.length ? listed : item.image ? [item.image] : [];
   if (urls.length) content.set("service.gallery", { value: renderGallery(urls, item.id), type: "richtext" });
