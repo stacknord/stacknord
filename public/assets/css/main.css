@@ -3255,3 +3255,44 @@ html { overflow-x: clip; }
   object-fit: cover;
   border-radius: 6px;
 }
+
+/* ---- Product cards: show the WHOLE machine, equal heights (17 Jul 2026) ---- */
+/* The theme forces `object-fit:cover !important` on a fixed 250px thumb, which
+   crops tall machines (a stacker loses its mast). Product shots are studio
+   cutouts on white, so `contain` on a white box shows the full machine and
+   still reads as a clean product photo. Needs !important to beat the theme. */
+.product-card .service-thumb {
+  height: 260px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.product-card .service-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+}
+/* Cards in a row must bottom-align regardless of how long the copy is -
+   without this, differing body lengths leave ragged gaps between rows. */
+.projects-section .row > [class*="col-"],
+.project-carousel .swiper-slide {
+  display: flex;
+  height: auto;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.product-card .service-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+/* Push the CTA to the card's foot so every "Check details" sits on one line. */
+.product-card .service-content .read-more {
+  margin-top: auto;
+}

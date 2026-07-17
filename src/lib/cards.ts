@@ -91,25 +91,13 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   // but this variant carries the category eyebrow + a "Check details" CTA and
   // omits the icon - it is a product listing, not a service teaser.
   "services:catalog"(i: Item): string {
-    const title = txt(i.data.title);
-    const category = txt(i.data.category ?? "Products");
-    const body = txt(i.data.body);
-    const image = esc(i.image || "/assets/img/post-1.jpg");
-    const href = esc(i.slug ? `/services/${i.slug}` : "/services/sample");
-
-    return `<div class="col-lg-4 col-md-6">
-            <div class="service-item wow fade-in-bottom" data-wow-delay="100ms">
-              <div class="service-thumb">
-                <img src="${image}" alt="thumb" data-ci-img="services:${i.id}:image" />
-              </div>
-              <div class="service-content">
-                <span class="category" data-ci="services:${i.id}:category">${category}</span>
-                <h3><a href="${href}" data-ci="services:${i.id}:title">${title}</a></h3>
-                <p data-ci="services:${i.id}:body">${body}</p>
-                <a class="read-more" href="${href}">Check details</a>
-              </div>
-            </div>
-          </div>`;
+    return catalogItem(i, `<div class="col-lg-4 col-md-6">`, `</div>`);
+  },
+  // Carousel variant for the homepage product section. Same card, different
+  // repeating wrapper: Swiper's JS selects `.swiper-slide` directly, so a
+  // `.col-*` wrapper would leave it with no slides to drive.
+  "services:carousel"(i: Item): string {
+    return catalogItem(i, `<div class="swiper-slide">`, `</div>`);
   },
 
   // Inner card markup copied verbatim from project-item
@@ -301,6 +289,32 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
     return blogItem(i, `<div class="col-lg-4 col-md-6">`, `</div>`, "post-card wow fade-in-bottom");
   },
 };
+
+// Product catalog card. Shared by the /products grid and the homepage carousel:
+// identical inner markup, only the repeating wrapper differs (a Bootstrap
+// column vs a Swiper slide), so it follows the same wrapOpen/wrapClose shape
+// projectItem/testimonialItem already use.
+function catalogItem(i: Item, wrapOpen: string, wrapClose: string): string {
+  const title = txt(i.data.title);
+  const category = txt(i.data.category ?? "Products");
+  const body = txt(i.data.body);
+  const image = esc(i.image || "/assets/img/post-1.jpg");
+  const href = esc(i.slug ? `/services/${i.slug}` : "/services/sample");
+
+  return `${wrapOpen}
+            <div class="service-item product-card wow fade-in-bottom" data-wow-delay="100ms">
+              <div class="service-thumb">
+                <a href="${href}"><img src="${image}" alt="${title}" data-ci-img="services:${i.id}:image" /></a>
+              </div>
+              <div class="service-content">
+                <span class="category" data-ci="services:${i.id}:category">${category}</span>
+                <h3><a href="${href}" data-ci="services:${i.id}:title">${title}</a></h3>
+                <p data-ci="services:${i.id}:body">${body}</p>
+                <a class="read-more" href="${href}">Check details</a>
+              </div>
+            </div>
+          ${wrapClose}`;
+}
 
 function projectItem(i: Item, wrapOpen: string, wrapClose: string): string {
   const category = txt(i.data.category);
