@@ -23,6 +23,18 @@ async function loginCookie(): Promise<string> {
   return setCookie.split(";")[0];
 }
 
+/** Cookie-authed single-edit save, returning whether a row was actually written. */
+async function saveInline(ref: string, value: string): Promise<boolean> {
+  const cookie = await loginCookie();
+  const res = await SELF.fetch("https://x.com/admin/inline-save-item", {
+    method: "POST",
+    headers: { "content-type": "application/json", Cookie: cookie },
+    body: JSON.stringify({ edits: [{ ref, value }] }),
+  });
+  const data = (await res.json()) as { ok: boolean; count: number; skipped: number };
+  return data.ok === true && data.count === 1;
+}
+
 describe("POST /admin/inline-save-item", () => {
   let serviceId: number;
   let blogId: number;
@@ -129,5 +141,41 @@ describe("POST /admin/inline-save-item", () => {
 
     const row = await env.DB.prepare("SELECT data FROM collection_items WHERE id=?").bind(serviceId).first<{ data: string }>();
     expect(JSON.parse(row!.data)).toEqual({ title: "Road Freight", body: "Fast and reliable" });
+  });
+
+  it("updates one gallery frame by index", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+       ('services','p',1,'/media/a.webp','{"title":"P","gallery":["/media/a.webp","/media/b.webp"]}','published')`,
+    ).run();
+    const id = (await env.DB.prepare("SELECT id FROM collection_items WHERE slug='p'").first<{ id: number }>())!.id;
+
+    const ok = await saveInline(`services:${id}:gallery.1`, "/media/c.webp");
+    expect(ok).toBe(true);
+
+    const row = await env.DB.prepare("SELECT data FROM collection_items WHERE id=?").bind(id).first<{ data: string }>();
+    expect(JSON.parse(row!.data).gallery).toEqual(["/media/a.webp", "/media/c.webp"]);
+  });
+
+  it("rejects an out-of-bounds, negative, or non-numeric gallery index", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,data,status) VALUES
+       ('services','q',1,'{"title":"Q","gallery":["/media/a.webp"]}','published')`,
+    ).run();
+    const id = (await env.DB.prepare("SELECT id FROM collection_items WHERE slug='q'").first<{ id: number }>())!.id;
+
+    expect(await saveInline(`services:${id}:gallery.9`, "/media/x.webp")).toBe(false);
+    expect(await saveInline(`services:${id}:gallery.-1`, "/media/x.webp")).toBe(false);
+    expect(await saveInline(`services:${id}:gallery.x`, "/media/x.webp")).toBe(false);
+    expect(await saveInline(`services:${id}:specs.0`, "hack")).toBe(false); // only gallery is indexable
+  });
+
+  it("rejects an unsafe gallery URL", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,data,status) VALUES
+       ('services','r',1,'{"title":"R","gallery":["/media/a.webp"]}','published')`,
+    ).run();
+    const id = (await env.DB.prepare("SELECT id FROM collection_items WHERE slug='r'").first<{ id: number }>())!.id;
+    expect(await saveInline(`services:${id}:gallery.0`, "https://evil.com/x.png")).toBe(false);
   });
 });

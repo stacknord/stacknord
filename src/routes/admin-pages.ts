@@ -20,7 +20,7 @@ const LABELS: Record<string, string> = {
   company: "Company",
   contact: "Contact",
   faq: "FAQ",
-  projects: "Projects",
+  products: "Products",
   testimonials: "Testimonials",
   blog: "Blog",
 };

@@ -1,10 +1,22 @@
 import { env } from "cloudflare:test";
 import { describe, it, expect, beforeEach } from "vitest";
-import { injectLists } from "../src/lib/listinject";
+import { Hono } from "hono";
+import type { Env } from "../src/env";
+import { injectLists, paginate, PAGE_SIZE } from "../src/lib/listinject";
 import { _resetCollectionsCache } from "../src/lib/collections";
+import { registerPages } from "../src/routes/pages";
 
 function res(html: string) {
   return new Response(html, { headers: { "content-type": "text/html" } });
+}
+
+// Throwaway Hono app w/ only pages.ts registered - same convention as
+// pagevis.test.ts's buildApp() - exercises the real /projects -> /products
+// redirect wired in registerPages() without booting the full index.ts stack.
+function buildApp() {
+  const app = new Hono<{ Bindings: Env }>();
+  registerPages(app);
+  return app;
 }
 
 describe("injectLists", () => {
@@ -229,6 +241,62 @@ describe("injectLists", () => {
     });
   });
 
+  it("renders product catalog cards linking to the service detail page", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+       ('services','manual-pallet-truck',1,'/assets/img/products/mpt-1.webp',
+        '{"title":"Manual Pallet Truck","body":"Move loaded pallets without the strain.","category":"Pallet Trucks"}','published')`,
+    ).run();
+
+    const out = await injectLists(res(`<div data-cms-list="services:catalog">FALLBACK</div>`), env).text();
+
+    expect(out).not.toContain("FALLBACK");
+    expect(out).toContain("Manual Pallet Truck");
+    expect(out).toContain('href="/services/manual-pallet-truck"');
+    expect(out).toContain("/assets/img/products/mpt-1.webp");
+    expect(out).toContain("Pallet Trucks");
+  });
+
+  it("escapes catalog card title containing markup", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+       ('services','product1',1,'/img/prod.webp','{"title":"<script>alert(1)</script>","body":"desc","category":"Gear"}','published')`,
+    ).run();
+
+    const out = await injectLists(res(`<div data-cms-list="services:catalog">FALLBACK</div>`), env).text();
+
+    expect(out).not.toContain("FALLBACK");
+    expect(out).toContain("&lt;script&gt;");
+    expect(out).not.toContain("<script>alert(1)</script>");
+  });
+
+  it("escapes catalog card image src to prevent attribute breakout", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+       ('services','product2',1,'x" onerror="alert(1)','{"title":"Product","body":"desc","category":"Gear"}','published')`,
+    ).run();
+
+    const out = await injectLists(res(`<div data-cms-list="services:catalog">FALLBACK</div>`), env).text();
+
+    expect(out).not.toContain("FALLBACK");
+    expect(out).not.toContain('onerror="alert(1)');
+    expect(out).toContain("&quot;");
+  });
+
+  it("escapes catalog card slug to prevent href attribute breakout", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+       ('services','product"evil',1,'/img/prod.webp','{"title":"Product","body":"desc","category":"Gear"}','published')`,
+    ).run();
+
+    const out = await injectLists(res(`<div data-cms-list="services:catalog">FALLBACK</div>`), env).text();
+
+    expect(out).not.toContain("FALLBACK");
+    // the quote must be escaped so it cannot break out of the href attribute
+    expect(out).not.toContain('href="/services/product"evil"');
+    expect(out).toContain("&quot;");
+  });
+
   describe("blog", () => {
     it("leaves fallback markup when there are no published posts", async () => {
       const out = await injectLists(res(`<div data-cms-list="blog">FALLBACK</div>`), env).text();
@@ -335,5 +403,109 @@ describe("injectLists", () => {
       expect(out).toContain("Air &amp; Sea Freight");
       expect(out).not.toContain("&amp;amp;");
     });
+  });
+});
+
+describe("paginate", () => {
+  const items = Array.from({ length: 12 }, (_, i) => i);
+  it("slices page 1", () => {
+    expect(paginate(items, 1, 9)).toEqual({ slice: items.slice(0, 9), page: 1, totalPages: 2 });
+  });
+  it("slices the last page", () => {
+    expect(paginate(items, 2, 9)).toEqual({ slice: items.slice(9), page: 2, totalPages: 2 });
+  });
+  it("clamps an over-range page to the last page", () => {
+    expect(paginate(items, 99, 9).page).toBe(2);
+  });
+  it("clamps garbage/zero/negative to page 1", () => {
+    expect(paginate(items, 0, 9).page).toBe(1);
+    expect(paginate(items, -3, 9).page).toBe(1);
+    expect(paginate(items, NaN, 9).page).toBe(1);
+  });
+  it("reports 1 total page when empty", () => {
+    expect(paginate([], 1, 9)).toEqual({ slice: [], page: 1, totalPages: 1 });
+  });
+});
+
+describe("catalog pagination", () => {
+  beforeEach(async () => {
+    _resetCollectionsCache();
+    await env.DB.prepare("DELETE FROM collection_items").run();
+    await env.DB.prepare("DELETE FROM blog_posts").run();
+  });
+
+  async function seed(n: number) {
+    for (let i = 1; i <= n; i++) {
+      await env.DB.prepare(
+        `INSERT INTO collection_items (collection,slug,sort_order,data,status)
+         VALUES ('services',?,?,?,'published')`,
+      ).bind(`p${i}`, i, JSON.stringify({ title: `Product ${i}`, body: "b" })).run();
+    }
+  }
+  const page = (n?: number) =>
+    injectLists(
+      res(`<div data-cms-list="services:catalog">FALLBACK</div><div data-cms-pagination="services:catalog"></div>`),
+      env,
+      n,
+    ).text();
+
+  it("shows only PAGE_SIZE cards and renders controls when over the limit", async () => {
+    await seed(12);
+    const out = await page(1);
+    expect(out).toContain("Product 1");
+    expect(out).toContain("Product 9");
+    expect(out).not.toContain("Product 10");
+    expect(out).toContain('href="/products?page=2"');
+  });
+
+  it("renders the remainder on the last page", async () => {
+    await seed(12);
+    const out = await page(2);
+    expect(out).toContain("Product 10");
+    expect(out).not.toContain("Product 1<");
+  });
+
+  it("renders NO controls at or under the limit", async () => {
+    await seed(9);
+    const out = await page(1);
+    expect(out).toContain("Product 9");
+    expect(out).not.toContain("?page=2");
+  });
+
+  it("redirects the old /projects URL to /products, keeping ?page", async () => {
+    // Registered in pages.ts, so this asserts via the real app - see the
+    // pages.test.ts pattern for building it.
+    const app = buildApp();
+    const r1 = await app.request("/projects", {}, env);
+    expect(r1.status).toBe(301);
+    expect(r1.headers.get("location")).toBe("/products");
+    const r2 = await app.request("/projects?page=2", {}, env);
+    expect(r2.headers.get("location")).toBe("/products?page=2");
+  });
+
+  it("does not paginate non-catalog lists", async () => {
+    await seed(12);
+    const out = await injectLists(res(`<div data-cms-list="services">FALLBACK</div>`), env, 1).text();
+    expect(out).toContain("Product 12");
+  });
+
+  it("renders controls even when the pagination container appears before the list element", async () => {
+    // HTMLRewriter fires handlers in document order; the list handler is
+    // async. If the pagination handler depended on state the list handler
+    // computed, it would run on stale defaults here and render nothing.
+    await seed(12);
+    const out = await injectLists(
+      res(`<div data-cms-pagination="services:catalog"></div><div data-cms-list="services:catalog">FALLBACK</div>`),
+      env,
+      1,
+    ).text();
+    expect(out).toContain('href="/products?page=2"');
+  });
+
+  it("renders the current page as a styleable <a>, not an unstyled <span>", async () => {
+    await seed(12);
+    const out = await page(1);
+    expect(out).toContain('<a class="active"');
+    expect(out).not.toContain('<span class="active"');
   });
 });

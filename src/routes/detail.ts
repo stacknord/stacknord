@@ -17,6 +17,8 @@ import {
   type BlogComment,
   type Item,
 } from "../lib/collections";
+import { coerceSpecTable, renderSpecTable } from "../lib/specs";
+import { coerceGallery, renderGallery } from "../lib/gallery";
 
 import blogDetails from "../templates/blog-details.html";
 import serviceDetails from "../templates/service-details.html";
@@ -121,6 +123,21 @@ function setServiceFields(content: Map<string, CmsValue>, item: Item) {
   content.set("service.title", { value: item.data.title ?? "", type: "text" });
   content.set("service.body", { value: item.data.body ?? "", type: "richtext" });
   if (item.image) content.set("service.image", { value: item.image, type: "image" });
+
+  // Specs/gallery are nested structures, not plain slots - build the HTML and
+  // richtext-inject the whole block (same trick member.skills uses). An empty
+  // value leaves the template's own fallback copy in place (proven behaviour),
+  // so a product with no spec sheet reads "available on request" rather than
+  // rendering an empty table.
+  const specs = coerceSpecTable(item.data.specs);
+  if (specs) content.set("service.specs", { value: renderSpecTable(specs), type: "richtext" });
+
+  // Gallery falls back to the hero image when one exists; hero is de-duped if
+  // already listed. When the product has no images at all, the key is left
+  // unset and the template's own fallback copy shows.
+  const listed = coerceGallery(item.data.gallery);
+  const urls = listed.length ? listed : item.image ? [item.image] : [];
+  if (urls.length) content.set("service.gallery", { value: renderGallery(urls, item.id), type: "richtext" });
 }
 
 function setProjectFields(content: Map<string, CmsValue>, item: Item) {

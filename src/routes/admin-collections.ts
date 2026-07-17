@@ -19,6 +19,8 @@
 import type { Hono } from "hono";
 import type { Env } from "../env";
 import { adminLayout, esc, icon } from "../lib/admin-ui";
+import { parseSpecsTsv, specsToTsv, coerceSpecTable } from "../lib/specs";
+import { parseGalleryList } from "../lib/gallery";
 
 const COLLECTIONS = ["services", "projects", "team_members", "testimonials", "sponsors", "faq_items", "branches"] as const;
 type CollectionName = (typeof COLLECTIONS)[number];
@@ -43,7 +45,7 @@ function isCollection(name: string): name is CollectionName {
 // edit, this set is unioned with whatever keys the existing row's JSON
 // actually has (see collectionForm below).
 const COLLECTION_FIELDS: Record<CollectionName, string[]> = {
-  services: ["title", "body", "icon", "readMoreLabel"],
+  services: ["title", "body", "category", "icon", "readMoreLabel", "specs", "gallery"],
   projects: ["category", "title"],
   team_members: ["name", "position", "facebook", "twitter", "instagram", "tiktok"],
   testimonials: ["name", "role", "quote", "rating"],
@@ -53,7 +55,7 @@ const COLLECTION_FIELDS: Record<CollectionName, string[]> = {
 };
 
 // Long-form fields get a <textarea> instead of a single-line <input>.
-const TEXTAREA_FIELDS = new Set(["body", "quote", "answer"]);
+const TEXTAREA_FIELDS = new Set(["body", "quote", "answer", "specs", "gallery"]);
 
 // data_* keys whose value is an image URL (hand-seeded fields, case-insensitive)
 // get the upload button too, same as the main `image` column.
@@ -112,10 +114,26 @@ function collectionForm(name: CollectionName, item: CollectionRow): string {
 
   const fieldInputs = [...fields]
     .map((key) => {
-      const val = esc(String(item.data?.[key] ?? ""));
+      // specs/gallery are structured in D1 but edited as plain text: specs as
+      // TSV (paste straight from a spec sheet / Excel), gallery as one URL per
+      // line. Anything else in the form stays a verbatim string.
+      let val = esc(String(item.data?.[key] ?? ""));
+      if (key === "specs") {
+        const t = coerceSpecTable(item.data?.specs);
+        val = esc(t ? specsToTsv(t) : "");
+      } else if (key === "gallery") {
+        const g = Array.isArray(item.data?.gallery) ? item.data.gallery : [];
+        val = esc(g.join("\n"));
+      }
       const isImg = IMAGE_DATA_KEYS.has(key.toLowerCase());
+      const hint =
+        key === "specs"
+          ? `<small>One row per line, columns separated by a TAB. First line = column headings. Paste straight from Excel.</small>`
+          : key === "gallery"
+            ? `<small>One image URL per line. Use Upload to add a photo.</small>`
+            : "";
       const tag = TEXTAREA_FIELDS.has(key)
-        ? `<textarea name="data_${esc(key)}">${val}</textarea>`
+        ? `<textarea name="data_${esc(key)}"${key === "gallery" ? " data-upload-append" : ""}>${val}</textarea>${hint}`
         : `<input type="text" name="data_${esc(key)}" value="${val}"${isImg ? " data-upload" : ""}>`;
       return `<div class="form-group"><label>${esc(friendlyLabel(key))}</label>${tag}</div>`;
     })
@@ -330,10 +348,25 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
     const image = str(body.image) || null;
     const status = body.status === "hidden" ? "hidden" : "published";
 
-    const data: Record<string, string> = {};
+    const data: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(body)) {
       if (key.startsWith("data_") && typeof value === "string") data[key.slice(5)] = value;
     }
+
+    // Text -> structured. Unparseable/empty specs are DROPPED rather than
+    // stored half-parsed: the detail page then shows its "available on
+    // request" fallback instead of a broken table.
+    if ("specs" in data) {
+      const parsed = parseSpecsTsv(String(data.specs ?? ""));
+      if (parsed) data.specs = parsed;
+      else delete data.specs;
+    }
+    if ("gallery" in data) {
+      const urls = parseGalleryList(String(data.gallery ?? ""));
+      if (urls.length) data.gallery = urls;
+      else delete data.gallery;
+    }
+
     const dataJson = JSON.stringify(data);
     const now = Date.now();
 
