@@ -488,4 +488,24 @@ describe("catalog pagination", () => {
     const out = await injectLists(res(`<div data-cms-list="services">FALLBACK</div>`), env, 1).text();
     expect(out).toContain("Product 12");
   });
+
+  it("renders controls even when the pagination container appears before the list element", async () => {
+    // HTMLRewriter fires handlers in document order; the list handler is
+    // async. If the pagination handler depended on state the list handler
+    // computed, it would run on stale defaults here and render nothing.
+    await seed(12);
+    const out = await injectLists(
+      res(`<div data-cms-pagination="services:catalog"></div><div data-cms-list="services:catalog">FALLBACK</div>`),
+      env,
+      1,
+    ).text();
+    expect(out).toContain('href="/products?page=2"');
+  });
+
+  it("renders the current page as a styleable <a>, not an unstyled <span>", async () => {
+    await seed(12);
+    const out = await page(1);
+    expect(out).toContain('<a class="active"');
+    expect(out).not.toContain('<span class="active"');
+  });
 });

@@ -31,7 +31,7 @@ export function renderPagination(page: number, totalPages: number, basePath: str
   for (let n = 1; n <= totalPages; n++) {
     items.push(
       n === page
-        ? `<li><span class="active" aria-current="page">${n}</span></li>`
+        ? `<li><a class="active" aria-current="page">${n}</a></li>`
         : `<li><a href="${href(n)}">${n}</a></li>`,
     );
   }
@@ -40,11 +40,15 @@ export function renderPagination(page: number, totalPages: number, basePath: str
 }
 
 export function injectLists(res: Response, env: Env, page = 1): Response {
-  // Both handlers need the same page-slice maths; remember what the list
-  // handler computed so the pagination handler agrees with it.
-  let lastTotalPages = 1;
-  let lastPage = 1;
-
+  // HTMLRewriter is a streaming parser - handlers fire in DOCUMENT ORDER, and
+  // the list handler below is async. If the pagination handler read state
+  // the list handler computed, it would silently see stale defaults whenever
+  // the pagination container appears before the list element in the HTML
+  // (order the template happens to use today, not something enforced). So
+  // each handler derives its own state independently instead: the repeat
+  // loadCollection() call here is a cache hit against the list handler's
+  // call (30s module-level cache, see collections.ts), not a second D1
+  // query, so this costs nothing while making the slots order-independent.
   return new HTMLRewriter()
     .on("[data-cms-list]", {
       async element(el) {
@@ -65,19 +69,19 @@ export function injectLists(res: Response, env: Env, page = 1): Response {
         // shape (Item[] | BlogPost[] is not directly a T[] for any single T).
         let shown: (Item | BlogPost)[] = items;
         if (PAGINATED_LISTS.has(name)) {
-          const r = paginate(shown, page, PAGE_SIZE);
-          shown = r.slice;
-          lastTotalPages = r.totalPages;
-          lastPage = r.page;
+          shown = paginate(shown, page, PAGE_SIZE).slice;
         }
         el.setInnerContent(shown.map(renderCard[name]).join(""), { html: true });
       },
     })
     .on("[data-cms-pagination]", {
-      element(el) {
+      async element(el) {
         const name = el.getAttribute("data-cms-pagination");
         if (!name || !PAGINATED_LISTS.has(name)) return;
-        el.setInnerContent(renderPagination(lastPage, lastTotalPages, LIST_BASE_PATH[name] ?? "/"), { html: true });
+        const collection = name.split(":")[0];
+        const items = await loadCollection(env, collection);
+        const { page: p, totalPages } = paginate(items, page, PAGE_SIZE);
+        el.setInnerContent(renderPagination(p, totalPages, LIST_BASE_PATH[name] ?? "/"), { html: true });
       },
     })
     .transform(res);
