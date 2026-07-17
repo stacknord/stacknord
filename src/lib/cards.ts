@@ -94,8 +94,8 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
     const title = txt(i.data.title);
     const category = txt(i.data.category ?? "Products");
     const body = txt(i.data.body);
-    const image = i.image || "/assets/img/post-1.jpg";
-    const href = i.slug ? `/services/${i.slug}` : "/services/sample";
+    const image = esc(i.image || "/assets/img/post-1.jpg");
+    const href = esc(i.slug ? `/services/${i.slug}` : "/services/sample");
 
     return `<div class="col-lg-4 col-md-6">
             <div class="service-item wow fade-in-bottom" data-wow-delay="100ms">

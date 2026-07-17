@@ -245,6 +245,46 @@ describe("injectLists", () => {
     expect(out).toContain("Pallet Trucks");
   });
 
+  it("escapes catalog card title containing markup", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+       ('services','product1',1,'/img/prod.webp','{"title":"<script>alert(1)</script>","body":"desc","category":"Gear"}','published')`,
+    ).run();
+
+    const out = await injectLists(res(`<div data-cms-list="services:catalog">FALLBACK</div>`), env).text();
+
+    expect(out).not.toContain("FALLBACK");
+    expect(out).toContain("&lt;script&gt;");
+    expect(out).not.toContain("<script>alert(1)</script>");
+  });
+
+  it("escapes catalog card image src to prevent attribute breakout", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+       ('services','product2',1,'x" onerror="alert(1)','{"title":"Product","body":"desc","category":"Gear"}','published')`,
+    ).run();
+
+    const out = await injectLists(res(`<div data-cms-list="services:catalog">FALLBACK</div>`), env).text();
+
+    expect(out).not.toContain("FALLBACK");
+    expect(out).not.toContain('onerror="alert(1)');
+    expect(out).toContain("&quot;");
+  });
+
+  it("escapes catalog card slug to prevent href attribute breakout", async () => {
+    await env.DB.prepare(
+      `INSERT INTO collection_items (collection,slug,sort_order,image,data,status) VALUES
+       ('services','product"evil',1,'/img/prod.webp','{"title":"Product","body":"desc","category":"Gear"}','published')`,
+    ).run();
+
+    const out = await injectLists(res(`<div data-cms-list="services:catalog">FALLBACK</div>`), env).text();
+
+    expect(out).not.toContain("FALLBACK");
+    // the quote must be escaped so it cannot break out of the href attribute
+    expect(out).not.toContain('href="/services/product"evil"');
+    expect(out).toContain("&quot;");
+  });
+
   describe("blog", () => {
     it("leaves fallback markup when there are no published posts", async () => {
       const out = await injectLists(res(`<div data-cms-list="blog">FALLBACK</div>`), env).text();
