@@ -3252,7 +3252,10 @@ html { overflow-x: clip; }
 .product-gallery-item img {
   width: 100%;
   height: 180px;
-  object-fit: cover;
+  object-fit: contain !important;
+  background: #fff;
+  padding: 8px;
+  border: 1px solid #eef0f6;
   border-radius: 6px;
 }
 
@@ -3321,4 +3324,45 @@ html { overflow-x: clip; }
 }
 .project-carousel .swiper-slide > .product-card {
   width: 100%;
+}
+
+/* ---- Whole machine visible EVERYWHERE (17 Jul 2026) --------------------- */
+/* The theme's `object-fit:cover !important` on a fixed-height thumb crops tall
+   machines. This applies to EVERY service card - the homepage "Our Services!"
+   grid uses the plain `services` card, which has no .product-card class, so the
+   earlier .product-card-only rule missed it entirely. Product shots are white-bg
+   studio cutouts, so contain on a white box shows the full machine. */
+.service-item .service-thumb,
+.service-card .service-thumb {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.service-item .service-thumb > a,
+.service-card .service-thumb > a {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.service-item .service-thumb img,
+.service-card .service-thumb img {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+}
+/* Detail page hero: same crop problem, same fix. */
+.service-details .service-featured-img {
+  background: #fff;
+  text-align: center;
+}
+.service-details .service-featured-img img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain !important;
 }

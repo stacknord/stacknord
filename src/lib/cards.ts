@@ -96,8 +96,10 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   // Carousel variant for the homepage product section. Same card, different
   // repeating wrapper: Swiper's JS selects `.swiper-slide` directly, so a
   // `.col-*` wrapper would leave it with no slides to drive.
+  // Homepage carousel: photo + name + CTA only. The full description made the
+  // slides tall and ragged (client, 17 Jul) - the detail page carries the copy.
   "services:carousel"(i: Item): string {
-    return catalogItem(i, `<div class="swiper-slide">`, `</div>`);
+    return catalogItem(i, `<div class="swiper-slide">`, `</div>`, false);
   },
 
   // Inner card markup copied verbatim from project-item
@@ -294,7 +296,7 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
 // identical inner markup, only the repeating wrapper differs (a Bootstrap
 // column vs a Swiper slide), so it follows the same wrapOpen/wrapClose shape
 // projectItem/testimonialItem already use.
-function catalogItem(i: Item, wrapOpen: string, wrapClose: string): string {
+function catalogItem(i: Item, wrapOpen: string, wrapClose: string, showBody = true): string {
   const title = txt(i.data.title);
   const category = txt(i.data.category ?? "Products");
   const body = txt(i.data.body);
@@ -309,7 +311,7 @@ function catalogItem(i: Item, wrapOpen: string, wrapClose: string): string {
               <div class="service-content">
                 <span class="category" data-ci="services:${i.id}:category">${category}</span>
                 <h3><a href="${href}" data-ci="services:${i.id}:title">${title}</a></h3>
-                <p data-ci="services:${i.id}:body">${body}</p>
+                ${showBody ? `<p data-ci="services:${i.id}:body">${body}</p>` : ""}
                 <a class="read-more" href="${href}">Check details</a>
               </div>
             </div>
