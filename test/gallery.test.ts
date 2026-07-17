@@ -24,6 +24,13 @@ describe("isSafeMediaUrl", () => {
   it("rejects scheme smuggling", () => {
     expect(isSafeMediaUrl("javascript:/assets/x")).toBe(false);
   });
+  it("rejects encoded path separators (%2f, %5c) that bypass dot-segment normalization", () => {
+    expect(isSafeMediaUrl("/assets/%2e%2e%2f%2e%2e%2fadmin")).toBe(false);
+    expect(isSafeMediaUrl("/media/..%2f..%2fadmin")).toBe(false);
+    expect(isSafeMediaUrl("/assets/..%5c..%5cadmin")).toBe(false);
+    expect(isSafeMediaUrl("/assets/%252e%252e/%252e%252e/admin")).toBe(false);
+    expect(isSafeMediaUrl("/media/%2E%2E%2F%2E%2E%2Fadmin")).toBe(false);
+  });
 });
 
 describe("parseGalleryList", () => {
