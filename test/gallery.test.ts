@@ -5,6 +5,7 @@ describe("isSafeMediaUrl", () => {
   it("allows same-origin asset + media paths", () => {
     expect(isSafeMediaUrl("/assets/img/products/a.webp")).toBe(true);
     expect(isSafeMediaUrl("/media/products-1.webp")).toBe(true);
+    expect(isSafeMediaUrl("/media/a.webp?v=2")).toBe(true);
   });
   it("rejects everything else", () => {
     expect(isSafeMediaUrl("https://evil.com/a.png")).toBe(false);
@@ -12,6 +13,16 @@ describe("isSafeMediaUrl", () => {
     expect(isSafeMediaUrl("//evil.com/a.png")).toBe(false);
     expect(isSafeMediaUrl("/assets/../../etc/passwd")).toBe(false);
     expect(isSafeMediaUrl("")).toBe(false);
+  });
+  it("rejects encoded traversal attacks", () => {
+    expect(isSafeMediaUrl("/media/%2e%2e/%2e%2e/site/brochure.pdf")).toBe(false);
+    expect(isSafeMediaUrl("/assets/%2e%2e/%2e%2e/admin")).toBe(false);
+  });
+  it("rejects backslash traversal", () => {
+    expect(isSafeMediaUrl("/assets\\..\\..\\evil")).toBe(false);
+  });
+  it("rejects scheme smuggling", () => {
+    expect(isSafeMediaUrl("javascript:/assets/x")).toBe(false);
   });
 });
 

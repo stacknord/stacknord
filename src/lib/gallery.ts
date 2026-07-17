@@ -6,13 +6,32 @@ import { esc } from "./collections";
  * protocol-relative, javascript:, traversal - is rejected. This is an
  * allowlist, not a denylist, so a hostile stored value can never become a
  * live external/script URL.
+ *
+ * The URL parser is used to normalize the path, collapsing "..", "%2e%2e",
+ * backslash separators, and other encoded traversal techniques that the
+ * browser will resolve identically. Substring checks cannot defend against
+ * encoded segments.
  */
 export function isSafeMediaUrl(u: string): boolean {
   const v = String(u ?? "").trim();
-  if (!v.startsWith("/assets/") && !v.startsWith("/media/")) return false;
-  if (v.startsWith("//")) return false;
-  if (v.includes("..")) return false;
-  return true;
+  // Must be a root-relative path. Rejects "javascript:…", "https://…",
+  // and anything else carrying a scheme, before the parser sees it.
+  if (!v.startsWith("/")) return false;
+  const BASE = "http://local.invalid";
+  let parsed: URL;
+  try {
+    parsed = new URL(v, BASE);
+  } catch {
+    return false;
+  }
+  // A protocol-relative value ("//evil.com/x") parses to a DIFFERENT origin -
+  // reject anything that escaped our own.
+  if (parsed.origin !== BASE) return false;
+  // Check the NORMALIZED pathname: the parser has already collapsed "..",
+  // "%2e%2e" and backslash segments, so an encoded traversal can no longer
+  // smuggle the value outside these two prefixes.
+  const p = parsed.pathname;
+  return p.startsWith("/assets/") || p.startsWith("/media/");
 }
 
 /** Admin edits the gallery as one URL per line. */
