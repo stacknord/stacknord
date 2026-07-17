@@ -2449,6 +2449,23 @@ blockquote span {
   }
 }
 
+/* Phones get a bigger strip than the 100px above, by client request - the art
+   is the point of the footer on a narrow screen. padding-bottom is raised to
+   match it: 100px was not an arbitrary size, it is the band the theme reserves
+   (main.css, max-width 767px), so growing the art without growing the band
+   would just push it into the last widget's text. Raising both keeps that
+   clearance identical. Stops at 130px because the machines driving over the
+   strip are fixed at 76-84px tall - past ~130 the buildings start to dwarf
+   them, which is the same mismatch this whole rule exists to fix, just
+   inverted. This block must stay AFTER the 1200px one: same specificity, both
+   !important, so source order is what makes it win on phones. */
+@media (max-width: 767px) {
+  .footer-wrapper {
+    background-size: auto 130px !important;
+    padding-bottom: 130px !important;
+  }
+}
+
 /* Company "Who We Are" collage: image1 is a fixed 300x400 portrait frame in
    the theme - cover keeps our photo undistorted; image2 is the transparent
    forklift cutout overlay (restored), never an opaque rectangle. */
