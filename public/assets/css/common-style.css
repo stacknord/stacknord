@@ -2343,7 +2343,8 @@ blockquote span {
    - .counter-wrap / .feature-tab .tab-inner : world-map flight-route pattern
      stays removed (clean panels read better than a wrong map).
    - .footer-wrapper : theme's illustrated strip (footer-shape.png) kept, by
-     client request - no override, the theme's own rule applies. */
+     client request - the art itself is the theme's, only its size is
+     overridden below 1200px (see the background-size rule further down). */
 .content-features .bg-half,
 .project-section .bg-half {
   background-image: url(/media/stats-bg.webp) !important;
@@ -2412,6 +2413,40 @@ blockquote span {
   background-image: url(/media/footer-forklift.webp) !important;
   width: 122px !important;
   height: 80px !important;
+}
+
+/* The three machines drove too fast for the client, so the theme's 20s/30s/35s
+   crossings are slowed ~1.8x. The durations stay unequal on purpose - that is
+   what keeps the three drifting apart instead of moving as a block. */
+.running-truck .truck {
+  animation-duration: 36s !important;
+}
+
+.running-truck .truck-2 {
+  animation-duration: 54s !important;
+}
+
+.running-truck .truck-3 {
+  animation-duration: 63s !important;
+}
+
+/* Footer street art on phones: the theme paints footer-shape.png (1920x160, a
+   12:1 strip) with `background-size: contain`, which fits it to the WIDTH - so
+   the buildings scale down with the viewport (32px tall at 390px) while the
+   vehicles keep their fixed pixel heights and end up towering over the houses.
+   Below 1200px the strip is pinned to a 100px height and left to crop at the
+   sides instead; it is a repeating streetscape, so the crop costs nothing.
+   100px is the theme's own reserved band - it pads the wrapper 100px at the
+   bottom on phones (main.css, max-width 767px) and 120px above that - so the
+   strip can never grow into the last widget's text. 1200px is then forced as
+   the crossover: 100 x 12 = 1200, so at that width `contain` already paints
+   exactly 100px (no jump at the breakpoint) and every narrower viewport is
+   still spanned by the 1200px-wide image (no side gaps, which matter here
+   because the strip is background-repeat: no-repeat). */
+@media (max-width: 1200px) {
+  .footer-wrapper {
+    background-size: auto 100px !important;
+  }
 }
 
 /* Company "Who We Are" collage: image1 is a fixed 300x400 portrait frame in
