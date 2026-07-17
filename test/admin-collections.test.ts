@@ -142,6 +142,42 @@ describe("admin collections + blog + comments", () => {
       const listRes = await app.request("/admin/collections/services", { headers: { Cookie: cookie } }, env);
       expect(await listRes.text()).not.toContain("to-delete");
     });
+
+    it("saves specs as TSV -> structured JSON and renders them back as TSV", async () => {
+      const app = buildApp();
+      const cookie = await loginCookie(app);
+
+      const body = new URLSearchParams({
+        slug: "manual-pallet-truck",
+        sort_order: "1",
+        image: "/assets/img/products/mpt-1.webp",
+        status: "published",
+        data_title: "Manual Pallet Truck",
+        data_body: "Move loaded pallets without the strain.",
+        data_specs: "Parameter\tUnit\tSN-PT-2500\nCapacity\tkg\t2500",
+        data_gallery: "/assets/img/products/mpt-1.webp\nhttps://evil.com/x.png\n/media/mpt-2.webp",
+      });
+
+      const save = await app.request(
+        "/admin/collections/services/save",
+        { method: "POST", body, headers: { cookie, "content-type": "application/x-www-form-urlencoded" } },
+        env,
+      );
+      expect(save.status).toBe(302);
+
+      const row = await env.DB.prepare("SELECT data FROM collection_items WHERE collection='services' AND slug=?")
+        .bind("manual-pallet-truck")
+        .first<{ data: string }>();
+      const data = JSON.parse(row!.data);
+
+      expect(data.specs).toEqual({ columns: ["Parameter", "Unit", "SN-PT-2500"], rows: [["Capacity", "kg", "2500"]] });
+      expect(data.gallery).toEqual(["/assets/img/products/mpt-1.webp", "/media/mpt-2.webp"]); // evil.com dropped
+
+      const id = await env.DB.prepare("SELECT id FROM collection_items WHERE slug='manual-pallet-truck'").first<{ id: number }>();
+      const edit = await app.request(`/admin/collections/services/${id!.id}/edit`, { headers: { cookie } }, env);
+      const html = await edit.text();
+      expect(html).toContain("Parameter\tUnit\tSN-PT-2500");
+    });
   });
 
   describe("blog", () => {

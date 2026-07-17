@@ -15,20 +15,28 @@
     '<polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
 
   document.addEventListener("DOMContentLoaded", function () {
-    var inputs = document.querySelectorAll("input[data-upload]");
+    var inputs = document.querySelectorAll("input[data-upload], textarea[data-upload-append]");
     for (var i = 0; i < inputs.length; i++) wire(inputs[i]);
   });
 
   function wire(input) {
+    // A gallery textarea holds a whole list of URLs (one per line), so an
+    // upload APPENDS a new line instead of replacing the field's value -
+    // that's what data-upload-append signals, vs plain data-upload which
+    // still means "this single-line input IS the URL".
+    var append = input.hasAttribute("data-upload-append");
+
     var wrap = document.createElement("span");
     wrap.style.cssText = "display:inline-flex;align-items:center;gap:8px;margin-top:6px;";
 
     var preview = document.createElement("img");
     preview.alt = "";
     preview.style.cssText =
-      "width:36px;height:36px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;background:#f1f5f9;" +
-      (input.value ? "" : "display:none;");
-    if (input.value) preview.src = input.value;
+      "width:36px;height:36px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;background:#f1f5f9;display:none;";
+    if (!append && input.value) {
+      preview.src = input.value;
+      preview.style.display = "";
+    }
 
     var btn = document.createElement("button");
     btn.type = "button";
@@ -47,7 +55,7 @@
     fileInput.addEventListener("change", function () {
       var file = fileInput.files && fileInput.files[0];
       fileInput.value = "";
-      if (file) upload(file, input, preview, btn);
+      if (file) upload(file, input, preview, btn, append);
     });
 
     wrap.appendChild(preview);
@@ -56,7 +64,7 @@
     input.insertAdjacentElement("afterend", wrap);
   }
 
-  function upload(file, input, preview, btn) {
+  function upload(file, input, preview, btn, append) {
     var fd = new FormData();
     fd.append("file", file);
     var origHtml = btn.innerHTML;
@@ -73,7 +81,12 @@
         if (!r.ok || !r.data || !r.data.ok || !r.data.url) {
           throw new Error((r.data && r.data.error) || "Upload failed");
         }
-        input.value = r.data.url;
+        if (append) {
+          var trimmed = input.value.replace(/\s+$/, "");
+          input.value = trimmed ? trimmed + "\n" + r.data.url : r.data.url;
+        } else {
+          input.value = r.data.url;
+        }
         preview.src = r.data.url;
         preview.style.display = "";
         input.dispatchEvent(new Event("input", { bubbles: true }));
