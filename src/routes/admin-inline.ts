@@ -12,6 +12,7 @@
 // registerAdmin(app) - this file adds no auth of its own.
 import type { Hono } from "hono";
 import type { Env } from "../env";
+import { isSafeMediaUrl } from "../lib/gallery";
 
 type Edit = { key: string; value: string };
 
@@ -145,6 +146,23 @@ async function applyItemEdit(env: Env, edit: ItemEdit, now: number): Promise<boo
   } catch {
     data = {};
   }
+  // Indexed gallery write: "gallery.<n>". Deliberately narrow - ONLY the
+  // gallery array, ONLY an existing index, ONLY a safe same-origin URL. No
+  // key creation and no other dotted path, so this cannot be used to graft
+  // arbitrary structure into the data blob.
+  const idx = field.match(/^gallery\.(\d+)$/);
+  if (idx) {
+    if (!Array.isArray(data.gallery)) return false;
+    const n = Number(idx[1]);
+    if (!Number.isInteger(n) || n < 0 || n >= data.gallery.length) return false;
+    if (!isSafeMediaUrl(edit.value)) return false;
+    data.gallery[n] = edit.value;
+    const result = await env.DB.prepare("UPDATE collection_items SET data=?, updated_at=? WHERE collection=? AND id=?")
+      .bind(JSON.stringify(data), now, collection, id)
+      .run();
+    return result.meta.changes > 0;
+  }
+
   // Only an already-present data key can be edited inline - blocks a crafted
   // ref from injecting a brand-new arbitrary JSON key.
   if (!Object.prototype.hasOwnProperty.call(data, field)) return false;
