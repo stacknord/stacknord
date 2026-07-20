@@ -2823,3 +2823,9 @@ li:has(.fa-tiktok) {
   margin: 0 !important;
   border: none !important;
 }
+
+/* Blog sidebar "Recent Posts" (social) widget - hidden entirely when there are
+   no posts (the slot stays empty -> whole widget collapses). */
+.social-recent-widget:has(.social-recent:empty) {
+  display: none;
+}

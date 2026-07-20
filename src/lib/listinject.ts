@@ -3,6 +3,7 @@ import { loadCollection, loadBlogPosts } from "./collections";
 import type { Item, BlogPost } from "./collections";
 import { renderCard } from "./cards";
 import { filterItemsByGroup, renderCategoryList, renderProductFilterBar } from "./categories";
+import { socialPostUrl } from "./cards";
 
 export const PAGE_SIZE = 9;
 
@@ -90,6 +91,27 @@ export function injectLists(res: Response, env: Env, page = 1, category?: string
             })
             .join("");
           if (lis) el.setInnerContent(lis, { html: true });
+          return;
+        }
+        // Blog sidebar "Recent Posts": compact previews of the 2 newest
+        // IG/FB posts (same script-free iframes the admin previews use -
+        // Instagram's /embed/, Facebook's post plugin). Empty -> widget
+        // collapses via CSS.
+        if (name === "social-recent") {
+          const posts = (await loadCollection(env, "social_posts"))
+            .sort((a, b) => b.id - a.id)
+            .slice(0, 2);
+          const frames = posts
+            .map((p) => {
+              const url = socialPostUrl(p.data?.url);
+              if (!url) return "";
+              const src = url.host.endsWith("instagram.com")
+                ? `${url.origin}${url.pathname.replace(/\/?$/, "/")}embed/`
+                : `https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(url.href)}&show_text=true&width=320`;
+              return `<iframe src="${src}" style="border:1px solid #eceae4;border-radius:8px;width:100%;height:340px;background:#fff;margin-bottom:14px" scrolling="no" loading="lazy"></iframe>`;
+            })
+            .join("");
+          if (frames) el.setInnerContent(frames, { html: true });
           return;
         }
         if (!renderCard[name]) return;
