@@ -2695,3 +2695,28 @@ blockquote span {
 .team-section {
   display: none !important;
 }
+
+/* /products category filter bar (round-9 follow-up). Shown above the grid only
+   when ?category=<group> is active (e.g. clicking a Category in a product-page
+   sidebar). Server-rendered into <div data-product-filter> by injectLists. */
+.products-filter-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  padding: 13px 20px;
+  background: #f6f5f1;
+  border: 1px solid #e5e4de;
+  border-left: 3px solid var(--primary-color);
+  border-radius: 6px;
+  font-size: 15px;
+}
+.products-filter-note strong { color: var(--primary-color); }
+.products-filter-note a {
+  font-weight: 700;
+  color: var(--primary-color);
+  text-decoration: underline;
+  white-space: nowrap;
+}

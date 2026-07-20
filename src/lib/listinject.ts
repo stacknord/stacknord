@@ -2,6 +2,7 @@ import type { Env } from "../env";
 import { loadCollection, loadBlogPosts } from "./collections";
 import type { Item, BlogPost } from "./collections";
 import { renderCard } from "./cards";
+import { filterItemsByGroup, renderCategoryList, renderProductFilterBar } from "./categories";
 
 export const PAGE_SIZE = 9;
 
@@ -33,7 +34,9 @@ export function paginate<T>(
 /** Theme .pagination-wrap markup, real hrefs. Empty when there's one page. */
 export function renderPagination(page: number, totalPages: number, basePath: string): string {
   if (totalPages <= 1) return "";
-  const href = (n: number) => (n === 1 ? basePath : `${basePath}?page=${n}`);
+  // basePath may already carry a query (e.g. ?category=stackers) - use & then.
+  const sep = basePath.includes("?") ? "&" : "?";
+  const href = (n: number) => (n === 1 ? basePath : `${basePath}${sep}page=${n}`);
   const items: string[] = [];
   if (page > 1) items.push(`<li><a href="${href(page - 1)}" aria-label="Previous page"><i class="fa-regular fa-arrow-left"></i></a></li>`);
   for (let n = 1; n <= totalPages; n++) {
@@ -47,7 +50,7 @@ export function renderPagination(page: number, totalPages: number, basePath: str
   return `<ul class="pagination-wrap">${items.join("")}</ul>`;
 }
 
-export function injectLists(res: Response, env: Env, page = 1): Response {
+export function injectLists(res: Response, env: Env, page = 1, category?: string): Response {
   // HTMLRewriter is a streaming parser - handlers fire in DOCUMENT ORDER, and
   // the list handler below is async. If the pagination handler read state
   // the list handler computed, it would silently see stale defaults whenever
@@ -61,15 +64,29 @@ export function injectLists(res: Response, env: Env, page = 1): Response {
     .on("[data-cms-list]", {
       async element(el) {
         const name = el.getAttribute("data-cms-list");
-        if (!name || !renderCard[name]) return;
+        if (!name) return;
+        // The sidebar "Categories" widget: real product-category groups + live
+        // counts, each linking to the filtered /products page (not per-item
+        // cards, so it's handled before the renderCard path).
+        if (name === "product-categories") {
+          const cats = renderCategoryList(await loadCollection(env, "services"));
+          if (cats) el.setInnerContent(cats, { html: true }); // else keep fallback <li>s
+          return;
+        }
+        if (!renderCard[name]) return;
         // "<collection>:carousel"/"<collection>:card" keys render a
         // differently-wrapped variant of the same collection's cards (see
         // cards.ts) - strip the suffix to get the real collection/table
         // name for the DB lookup.
         const collection = name.split(":")[0];
         // Blog cards read their own table (blog_posts), not collection_items.
-        const items = collection === "blog" ? await loadBlogPosts(env) : await loadCollection(env, collection);
+        let items = collection === "blog" ? await loadBlogPosts(env) : await loadCollection(env, collection);
         if (!items.length) return; // fallback: leave theme demo cards
+
+        // /products?category=<group> filters the catalog grid to one category.
+        if (name === "services:catalog" && category) {
+          items = filterItemsByGroup(items as Item[], category);
+        }
 
         // `items` is `Item[] | BlogPost[]` (from the ternary above); annotate
         // `shown` as the array-of-union so the generic `paginate<T>` call
@@ -84,14 +101,27 @@ export function injectLists(res: Response, env: Env, page = 1): Response {
         el.setInnerContent(shown.map(renderCard[name]).join(""), { html: true });
       },
     })
+    .on("[data-product-filter]", {
+      // The "Showing <category> (n) · View all" bar above the /products grid,
+      // filled only when a known ?category= filter is active (empty otherwise).
+      async element(el) {
+        if (!category) return;
+        el.setInnerContent(renderProductFilterBar(await loadCollection(env, "services"), category), {
+          html: true,
+        });
+      },
+    })
     .on("[data-cms-pagination]", {
       async element(el) {
         const name = el.getAttribute("data-cms-pagination");
         if (!name || !PAGINATED_LISTS.has(name)) return;
         const collection = name.split(":")[0];
-        const items = await loadCollection(env, collection);
+        let items = await loadCollection(env, collection);
+        if (name === "services:catalog" && category) items = filterItemsByGroup(items, category);
         const { page: p, totalPages } = paginate(items, page, PAGE_SIZE);
-        el.setInnerContent(renderPagination(p, totalPages, LIST_BASE_PATH[name] ?? "/"), { html: true });
+        const base = LIST_BASE_PATH[name] ?? "/";
+        const basePath = category ? `${base}?category=${encodeURIComponent(category)}` : base;
+        el.setInnerContent(renderPagination(p, totalPages, basePath), { html: true });
       },
     })
     .transform(res);

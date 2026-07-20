@@ -41,7 +41,9 @@ export function registerPages(app: Hono<{ Bindings: Env }>) {
         () => new Map<string, CmsValue>(),
       );
       const page = Number(c.req.query("page")) || 1;
-      let response = injectLists(injectContent(html(template), content), c.env, page);
+      // /products?category=<group> filters the catalog grid (ignored elsewhere).
+      const category = c.req.query("category") || undefined;
+      let response = injectLists(injectContent(html(template), content), c.env, page, category);
       response = injectNavHide(response, hidden);
       // Anonymous visitors never reach injectEditMode: no extra script, no
       // extra CSS, no perf cost. Only a valid sn_admin session gets it.

@@ -2,7 +2,7 @@ import { env } from "cloudflare:test";
 import { describe, it, expect, beforeEach } from "vitest";
 import { Hono } from "hono";
 import type { Env } from "../src/env";
-import { injectLists, paginate, PAGE_SIZE } from "../src/lib/listinject";
+import { injectLists, paginate, PAGE_SIZE, renderPagination } from "../src/lib/listinject";
 import { _resetCollectionsCache } from "../src/lib/collections";
 import { registerPages } from "../src/routes/pages";
 
@@ -534,5 +534,18 @@ describe("catalog pagination", () => {
     const out = await page(1);
     expect(out).toContain('<a class="active"');
     expect(out).not.toContain('<span class="active"');
+  });
+});
+
+describe("renderPagination query separator", () => {
+  it("uses ? for a bare base path", () => {
+    const html = renderPagination(1, 3, "/products");
+    expect(html).toContain('href="/products?page=2"');
+  });
+  it("uses & when the base path already carries a query (e.g. ?category=)", () => {
+    // A category filter that spans >1 page must not produce ...?category=x?page=2.
+    const html = renderPagination(1, 3, "/products?category=stackers");
+    expect(html).toContain('href="/products?category=stackers&page=2"');
+    expect(html).not.toContain("?category=stackers?page=");
   });
 });
