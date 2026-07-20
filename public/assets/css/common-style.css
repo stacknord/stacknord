@@ -2720,3 +2720,17 @@ blockquote span {
   text-decoration: underline;
   white-space: nowrap;
 }
+
+/* Product gallery lightbox (VenoBox): the product photos are tall portraits
+   (675x1200), and VenoBox only caps the image WIDTH (`max-width:100%;
+   height:auto`) with no height limit - so a tall image renders ~1200px high,
+   overflows the viewport, and .vbox-content's overflow:hidden clips the
+   BOTTOM of the machine. Cap the height to the viewport (leaving room for the
+   close button + numeration + prev/next arrows) and let width follow, so the
+   WHOLE product is always visible. */
+.vbox-container img {
+  max-height: calc(100vh - 96px) !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+}
