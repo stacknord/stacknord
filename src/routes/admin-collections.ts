@@ -131,29 +131,41 @@ function collectionForm(name: CollectionName, item: CollectionRow): string {
       }
       const isImg = IMAGE_DATA_KEYS.has(key.toLowerCase());
       const hint =
-        key === "specs"
+        key === "url"
+          ? `<small>Paste the Instagram or Facebook post link (e.g. https://www.instagram.com/p/... or a facebook.com post URL). That's all you need - Save and it appears on the home page.</small>`
+          : key === "specs"
           ? `<small>One row per line, columns separated by a TAB. First line = column headings. Paste straight from Excel.</small>`
           : key === "gallery"
             ? `<small>One image URL per line. Use Upload to add a photo.</small>`
             : "";
       const tag = TEXTAREA_FIELDS.has(key)
         ? `<textarea name="data_${esc(key)}"${key === "gallery" ? " data-upload-append" : ""}>${val}</textarea>${hint}`
-        : `<input type="text" name="data_${esc(key)}" value="${val}"${isImg ? " data-upload" : ""}>`;
+        : `<input type="text" name="data_${esc(key)}" value="${val}"${isImg ? " data-upload" : ""}${key === "url" ? " required placeholder=\"https://www.instagram.com/p/...\"" : ""}>`;
       return `<div class="form-group"><label>${esc(friendlyLabel(key))}</label>${tag}</div>`;
     })
     .join("\n    ");
 
-  return `<div class="card">
-  <form method="post" action="/admin/collections/${name}/save">
-    <input type="hidden" name="id" value="${item.id ?? ""}">
-    <div class="form-row">
+  // social_posts is the paste-a-link collection for a non-technical admin:
+  // hide the technical Slug/Sort/Image fields (all optional; the feed orders
+  // itself newest-first and needs no slug or image). Hidden inputs preserve
+  // any existing values on edit.
+  const technicalRows = name === "social_posts"
+    ? `<input type="hidden" name="slug" value="${esc(item.slug ?? "")}">
+    <input type="hidden" name="sort_order" value="${item.sort_order ?? 0}">
+    <input type="hidden" name="image" value="${esc(item.image ?? "")}">`
+    : `<div class="form-row">
       <div class="form-group"><label>Slug</label><input type="text" name="slug" value="${esc(item.slug ?? "")}"></div>
       <div class="form-group"><label>Sort order</label><input type="number" name="sort_order" value="${item.sort_order ?? 0}"></div>
     </div>
     <div class="form-group">
       <label>Image (URL)</label>
       <input type="text" name="image" value="${esc(item.image ?? "")}" data-upload>
-    </div>
+    </div>`;
+
+  return `<div class="card">
+  <form method="post" action="/admin/collections/${name}/save">
+    <input type="hidden" name="id" value="${item.id ?? ""}">
+    ${technicalRows}
     <div class="form-group">
       <label>Status</label>
       <select name="status">
