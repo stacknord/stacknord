@@ -21,6 +21,7 @@ import type { Env } from "../env";
 import { adminLayout, esc, icon } from "../lib/admin-ui";
 import { parseSpecsTsv, specsToTsv, coerceSpecTable } from "../lib/specs";
 import { parseGalleryList } from "../lib/gallery";
+import { socialPostUrl } from "../lib/cards";
 
 const COLLECTIONS = ["services", "projects", "team_members", "testimonials", "sponsors", "faq_items", "branches", "social_posts"] as const;
 type CollectionName = (typeof COLLECTIONS)[number];
@@ -65,6 +66,17 @@ const TEXTAREA_FIELDS = new Set(["body", "quote", "answer", "specs", "gallery"])
 // get the upload button too, same as the main `image` column.
 const IMAGE_DATA_KEYS = new Set(["image", "photo", "logo", "flag", "flagimage", "cover", "thumbnail"]);
 
+/** Small live preview of an IG/FB post for the admin (script-free iframes:
+ * Instagram's /embed/ endpoint, Facebook's plugins/post.php). "" = invalid. */
+function socialPreview(urlValue: unknown, height: number): string {
+  const url = socialPostUrl(urlValue);
+  if (!url) return "";
+  const src = url.host.endsWith("instagram.com")
+    ? `${url.origin}${url.pathname.replace(/\/?$/, "/")}embed/`
+    : `https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(url.href)}&show_text=true&width=320`;
+  return `<iframe src="${esc(src)}" style="border:1px solid #e5e7eb;border-radius:8px;width:320px;max-width:100%;height:${height}px;background:#fff" scrolling="no" loading="lazy"></iframe>`;
+}
+
 function str(v: unknown): string {
   return typeof v === "string" ? v.trim() : v == null ? "" : String(v).trim();
 }
@@ -81,7 +93,7 @@ function slugify(s: string): string {
 
 /** Best-effort "title" for a collection item's list row - first matching key wins. */
 function titleField(data: Record<string, unknown>, fallback: string): string {
-  const candidate = data.title ?? data.name ?? data.question ?? data.href ?? data.country;
+  const candidate = data.title ?? data.name ?? data.question ?? data.href ?? data.url ?? data.country;
   return candidate != null && String(candidate).trim() ? String(candidate) : fallback;
 }
 
@@ -162,7 +174,9 @@ function collectionForm(name: CollectionName, item: CollectionRow): string {
       <input type="text" name="image" value="${esc(item.image ?? "")}" data-upload>
     </div>`;
 
-  return `<div class="card">
+  const formPreview = name === "social_posts" ? socialPreview(item.data?.url, 420) : "";
+
+  return `${formPreview ? `<div class="card"><h2>This post</h2>${formPreview}</div>` : ""}<div class="card">
   <form method="post" action="/admin/collections/${name}/save">
     <input type="hidden" name="id" value="${item.id ?? ""}">
     ${technicalRows}
@@ -283,8 +297,11 @@ export function registerAdminCollections(app: Hono<{ Bindings: Env }>) {
       .map((r) => {
         const data = parseData(r.data);
         const title = titleField(data, r.slug ?? `Item #${r.id}`);
+        // social_posts: a URL alone doesn't tell the admin WHICH post it is -
+        // show a small live preview so they know what they're editing/deleting.
+        const preview = name === "social_posts" ? socialPreview(data.url, 240) : "";
         return `<tr>
-      <td>${esc(title)}</td>
+      <td>${preview ? `${preview}<br>` : ""}${esc(title)}</td>
       <td><span class="badge badge-${esc(r.status)}">${esc(r.status)}</span></td>
       <td>
         <div class="btn-bar">

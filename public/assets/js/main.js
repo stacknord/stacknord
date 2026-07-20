@@ -483,6 +483,30 @@
             });
         }
 
+        // Social posts carousel (round 10 follow-up). Guarded: section may be
+        // absent (no posts). Slider only matters past 3 posts - with 3 or
+        // fewer, swiper simply shows them static (no loop, nothing to drag).
+        var socialEl = document.querySelector(".social-carousel");
+        if (socialEl) {
+            var socialCount = socialEl.querySelectorAll(".swiper-slide").length;
+            new Swiper(".social-carousel", {
+                slidesPerView: 3,
+                spaceBetween: 24,
+                loop: socialCount > 3,
+                autoplay: socialCount > 3 ? { delay: 5000 } : false,
+                speed: 500,
+                pagination: {
+                    el: ".social-carousel .carousel-pagination",
+                    clickable: true,
+                },
+                breakpoints: {
+                    320: { slidesPerView: 1 },
+                    767: { slidesPerView: 2 },
+                    1024: { slidesPerView: 3 }
+                }
+            });
+        }
+
         //Project Carousel
         var swiperProject = new Swiper(".project-carousel", {
             slidesPerView: 3,

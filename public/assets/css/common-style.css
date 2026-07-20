@@ -2809,7 +2809,7 @@ li:has(.fa-tiktok) {
 /* Homepage "Follow Us" social section (round 10). Cards center; a section with
    NO posts collapses entirely (the row stays empty when the collection is
    empty, so :has hides the whole section - no bare heading). */
-.social-section:has([data-cms-list="social_posts"]:empty) {
+.social-section:has([data-cms-list^="social_posts"]:empty) {
   display: none;
 }
 .social-post-item {

@@ -298,19 +298,29 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   // live attribute. IG uses the blockquote + instagram.com/embed.js pattern;
   // FB uses the plugins/post.php iframe (no SDK, no app id needed).
   social_posts(i: Item): string {
-    const url = socialPostUrl(i.data.url);
-    if (!url) return "";
-    const wrapOpen = `<div class="col-lg-4 col-md-6"><div class="social-post-item">`;
-    const wrapClose = `</div></div>`;
-    if (url.host.endsWith("instagram.com")) {
-      return `${wrapOpen}<blockquote class="instagram-media" data-instgrm-permalink="${url.href}" data-instgrm-version="14" style="width:100%;min-width:0"></blockquote>${wrapClose}`;
-    }
-    return `${wrapOpen}<iframe src="https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(url.href)}&show_text=true&width=500" style="border:none;overflow:hidden;width:100%;height:570px" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>${wrapClose}`;
+    const inner = socialEmbedHtml(i.data.url);
+    return inner ? `<div class="col-lg-4 col-md-6"><div class="social-post-item">${inner}</div></div>` : "";
+  },
+  // Swiper-carousel variant: same embed, swiper-slide wrapper (used when the
+  // homepage section becomes a slider - all posts render, swiper paginates).
+  "social_posts:carousel"(i: Item): string {
+    const inner = socialEmbedHtml(i.data.url);
+    return inner ? `<div class="swiper-slide"><div class="social-post-item">${inner}</div></div>` : "";
   },
 };
 
+/** The embed markup for one validated post URL ("" = don't render). */
+export function socialEmbedHtml(v: unknown): string {
+  const url = socialPostUrl(v);
+  if (!url) return "";
+  if (url.host.endsWith("instagram.com")) {
+    return `<blockquote class="instagram-media" data-instgrm-permalink="${url.href}" data-instgrm-version="14" style="width:100%;min-width:0"></blockquote>`;
+  }
+  return `<iframe src="https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(url.href)}&show_text=true&width=500" style="border:none;overflow:hidden;width:100%;height:570px" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>`;
+}
+
 /** Allowlist-parse a stored social-post URL. null = don't render. */
-function socialPostUrl(v: unknown): URL | null {
+export function socialPostUrl(v: unknown): URL | null {
   if (typeof v !== "string") return null;
   let u: URL;
   try {

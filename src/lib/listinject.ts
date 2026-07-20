@@ -18,7 +18,7 @@ const LIST_BASE_PATH: Record<string, string> = { "services:catalog": "/products"
 // (4 rows of 3) instead of staying a taster. Capped at 6 (2 rows of 3) - the
 // "View All Products" CTA next to it goes to /products for the rest.
 // Sliced, never paginated: a teaser has no page controls.
-const LIST_LIMITS: Record<string, number> = { services: 6, social_posts: 3 };
+const LIST_LIMITS: Record<string, number> = { services: 6 };
 
 export function paginate<T>(
   items: T[],
@@ -115,7 +115,7 @@ export function injectLists(res: Response, env: Env, page = 1, category?: string
         // Social feed shows the most RECENT posts (like the sidebar's "Recent
         // Articles"): newest first by id (autoincrement = creation order), so
         // the admin just adds a post and it appears first - no sort fiddling.
-        if (name === "social_posts") {
+        if (name.startsWith("social_posts")) {
           items = [...(items as Item[])].sort((a, b) => b.id - a.id);
         }
 
