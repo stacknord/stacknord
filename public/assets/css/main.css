@@ -3356,6 +3356,55 @@ html { overflow-x: clip; }
   object-fit: contain !important;
   object-position: center;
 }
+
+/* ---- Company page product cards match the /products grid (19 Jul 2026) ----
+   Client: the company-page product images don't fit like the /products page —
+   we fixed products before but not here. company.html's grid uses .service-card
+   (company-only class), which kept the theme's 400px thumb + a -100px content
+   overlap that floats a card over the image's lower white space. The object-fit
+   was already `contain` (block above), so the ONLY wrong things were the box
+   being 400px (loose, machine floats in whitespace vs the tight 260px /products
+   box) and the overlap — which at 260px would cover the bottom of the machine.
+   Match the /products look: 260px white contain box + content flowing below,
+   no overlap. Beats the theme's line-1359 400px / line-1373 -100px (same
+   specificity, loads later). Whole machine visible, consistent with /products. */
+.service-card .service-thumb {
+  height: 260px;
+  overflow: hidden;
+}
+.service-card .service-content {
+  margin-top: 0;
+  margin-right: 0;
+}
+
+/* Client (20 Jul 2026): company cards not aligned - same ragged-row bug the
+   /products grid and the home "Our Services!" teaser both had. THIRD time a
+   card fix has missed a sibling card class: .product-card got the equal-
+   height treatment first, then .service-item needed the identical fix
+   separately (17 Jul), and this company-only .service-card was still missed
+   because it uses neither class. Body-copy length varies per product, so
+   without this the shorter cards in a row stay short instead of stretching to
+   the row's tallest, and the next row starts at a different height per
+   column - the misalignment compounds down the whole grid (measured up to
+   112px of raggedness in one row before this fix).
+   Same technique as the other two: the Bootstrap .row already stretches its
+   columns to the tallest, the card just has to fill that column. .service-
+   card has no CTA/read-more (services:card in cards.ts, verified) so there is
+   nothing to pin to the foot - letting .service-content grow is enough to
+   make every card in a row match the column height. */
+.row > [class*="col-"] > .service-card {
+  height: 100%;
+}
+.service-card {
+  display: flex;
+  flex-direction: column;
+}
+.service-card .service-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
 /* Detail page hero: same crop problem, same fix. */
 .service-details .service-featured-img {
   background: #fff;

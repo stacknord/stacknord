@@ -2161,14 +2161,10 @@ blockquote span {
    StackNord equipment-brand overrides (14 Jul 2026)
    ============================================================ */
 
-/* Hide the theme's LOGISTICS-ONLY decorations (hanging cargo container,
-   running-truck strip) and the fabricated "Since 1995" image badge.
-   NOTE: .slider-truck and .slider-badge are NOT hidden - they carry on-brand
-   replacements (a loaded pallet truck that "drives" across the hero road, and
-   a "We Lift The World!" badge) via their CMS keys home.deco.sliderTruck /
-   home.deco.sliderBadge. Hiding them earlier left the hero looking empty -
-   the client noticed. */
-.container-img,
+/* .container-img is RE-ENABLED for the round-9 hero redesign (a red shipping
+   container that drops in from the top). Its geometry + animation live in the
+   "ROUND 9 — HERO REDESIGN" block further down. Only the other theme
+   decorations stay hidden. */
 .cargo-container,
 .about-img-info {
   display: none !important;
@@ -2190,11 +2186,11 @@ blockquote span {
   height: 84px !important;
 }
 
-/* Hero machine now lives INSIDE the background photo itself (client-supplied
-   hero-main.webp: warehouse + blue stacker in one image), so nothing can get
-   cut at the edge. The overlay layers are off again: the container-forklift
-   cutout clipped at the right edge and the client asked the badge removed. */
-.slider-truck,
+/* Round-9 hero redesign: the machine is a SEPARATE animated layer again (the
+   client supplied a CLEAN warehouse photo + a cut-out stacker, and wants the
+   stacker to drive in from the right like the theme's old truck). So
+   .slider-truck is re-enabled (see the "ROUND 9 — HERO REDESIGN" block). Only
+   the fabricated "Since 1995" badge stays hidden - the client removed it. */
 .slider-badge {
   display: none !important;
 }
@@ -2255,6 +2251,39 @@ blockquote span {
   z-index: 1;
 }
 
+/* ==========================================================================
+   ROUND 9 — item 4: inner-page hero "slider" feel. The client asked every
+   inner page's hero to be animated "like the home slider". Inner pages share
+   ONE .page-header banner (a single editable data-cms-bg image), so instead of
+   a multi-photo carousel (which would need per-page images the client hasn't
+   supplied) we give the banner a slow, continuous Ken-Burns zoom — the
+   recognisable "living hero" motion — on the SAME editable image.
+   The zoom lives on a ::after layer that INHERITS the element's inline
+   background-image, so the photo scales but the title text does NOT. It sits
+   below the dark readability overlay (::before, z-index 0) and the text
+   (z-index 1): element-bg < ::after zoom (z-index -1) < ::before dim < text.
+   Scoped to .page-header so the CTA/quote bands are unaffected. If the client
+   later wants a true multi-image carousel per page, that needs their images. */
+.page-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center center;
+  transform: scale(1.03);
+  animation: page-hero-zoom 22s ease-in-out infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+@keyframes page-hero-zoom {
+  0%, 100% { transform: scale(1.03); }
+  50% { transform: scale(1.16) translateY(-1.5%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-header::after { animation: none; }
+}
+
 /* Hero: the theme's light composition. home.hero.bg is the full-bleed cover
    photo. The white wash keeps the dark headline readable on the LEFT, then
    clears completely by ~60% so the machine on the right is FULLY visible
@@ -2310,6 +2339,68 @@ blockquote span {
   height: 100% !important;
   left: auto !important;
   right: 0 !important;
+}
+
+/* ==========================================================================
+   ROUND 9 — HERO REDESIGN (client): a CLEAN warehouse photo (home.hero.photo,
+   the editable <img>), a cut-out STACKER that drives in from the RIGHT, and a
+   red CONTAINER that drops in from the TOP. The stacker + container are the
+   theme's dormant .slider-truck / .container-img overlays, re-skinned and
+   re-enabled. Both stay admin-editable via their data-cms-bg keys
+   (home.deco.sliderTruck / home.deco.containerImg) -> NO !important on their
+   background-image, or an admin's uploaded image (an inline style) could not
+   override the default. common-style.css loads after slider.css, so these
+   plain rules already beat the theme defaults without !important.
+   The stacker png and the bg photo are the SAME 1920x1000 canvas, so sizing
+   the stacker layer exactly like the bg <img> (natural aspect, full height,
+   right-anchored) registers it perfectly onto the warehouse floor. ========= */
+
+/* STACKER — full-frame layer, sized like the bg <img>, slides in from the
+   right via the theme's own truck-animation-right keyframe (translateX 60%->0,
+   already the element's data-animation). Above the bg's white-wash ::after
+   (z-index -1) so the wash never dims it; below the text (z-index 20). */
+.slider-truck {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  background-image: url(/assets/img/hero-stacker.webp);
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: auto 100%;
+  z-index: 2;
+}
+
+/* CONTAINER — a red shipping container on crane cables, dropping from the top.
+   Upper-centre-right, reading like a crane placing a load beside the stacker. */
+.container-img {
+  top: 0;
+  right: 26%;
+  left: auto;
+  bottom: auto;
+  width: 230px;
+  height: 216px;
+  background-image: url(/assets/img/hero-container.webp);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: contain;
+  z-index: 1;
+}
+
+/* Real "drops from the top" entry (the theme's fade-in-top only nudges 20px).
+   Element rests at translateY(0) once doAnimations removes the class. */
+.container-drop-top {
+  -webkit-animation-name: container-drop-top;
+  animation-name: container-drop-top;
+  animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  animation-fill-mode: both;
+}
+@keyframes container-drop-top {
+  0% { transform: translateY(-140%); opacity: 0; }
+  55% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
 }
 
 /* Mobile: the copy sits over the photo, so keep the wash solid enough for the
@@ -2573,4 +2664,34 @@ blockquote span {
   max-width: 100%;
   max-height: 38px;
   width: auto;
+}
+
+/* ==========================================================================
+   ROUND 9 — CLIENT-REQUESTED HIDES (reversible: delete a block to restore).
+   The client wants these hidden for now and easily brought back later, with
+   NO admin toggle and no data deleted. Each block below is self-contained;
+   removing it fully un-hides the thing, nothing else is touched.
+   ========================================================================== */
+
+/* HIDE #1 — the header "Pages" menu (its only two items are Help & Faqs and
+   Testimonials, which the client asked to hide). Targeting the parent <li>
+   avoids leaving an empty "Pages" dropdown box on hover. Scoped to .nav-menu
+   so the FOOTER "Help & Faqs" link and the topbar Help/FAQ links stay. The
+   /testimonials link exists ONLY inside this dropdown, so it uniquely
+   identifies the Pages <li>. The mobile menu is a runtime clone of .nav-menu
+   (main.js), so it is covered automatically. The /faq and /testimonials pages
+   themselves stay reachable by direct URL.
+   TO RESTORE: delete this rule. */
+.nav-menu > li:has(a[href="/testimonials"]) {
+  display: none !important;
+}
+
+/* HIDE #2 — the "The People Behind The Machines" team section (4 employees).
+   Client is unsure about it; hide now, un-hide on request. This targets the
+   .team-section wrapper, which appears on the home, /company and /about pages
+   (3 instances). The team_members CMS collection + its rows are left intact,
+   so restoring is a pure revert — no data to re-seed.
+   TO RESTORE: delete this rule. */
+.team-section {
+  display: none !important;
 }

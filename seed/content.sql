@@ -159,7 +159,10 @@ INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.newsletter.n
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.footer.copyright','© <span id="currentYear"></span> Logisko, All Rights Reserved. Design By
         <span style="color: red">Mehul Chovatiya</span>','richtext','global');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('global.header.logo','/assets/img/stacknord-logo.png','image','global');
-INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.bg','/assets/img/slider-bg.jpg','image','home');
+-- Round 9: hero redesign uses a fresh key (home.hero.photo) so the change ships
+-- with the code merge alone — the old home.hero.bg live value (a client upload)
+-- is left orphaned, invisible to the inline editor which reads page attributes.
+INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.hero.photo','/assets/img/hero-bg-warehouse.webp','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.image1','/assets/img/content-bg-1.jpg','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.image2','/assets/img/post-2.jpg','image','home');
 INSERT OR IGNORE INTO content (key,value,type,page) VALUES ('home.about.image3','/assets/img/delivery-man.png','image','home');
