@@ -290,7 +290,45 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   "blog:card"(i: BlogPost): string {
     return blogItem(i, `<div class="col-lg-4 col-md-6">`, `</div>`, "post-card wow fade-in-bottom");
   },
+
+  // Homepage "Follow Us" social feed. Admin pastes an Instagram/Facebook post
+  // URL (admin > Collections > social_posts); each renders as the official
+  // embed. URL is ALLOWLIST-validated (https + a real IG/FB post path) before
+  // it reaches markup - a bad/hostile stored value renders NOTHING, never a
+  // live attribute. IG uses the blockquote + instagram.com/embed.js pattern;
+  // FB uses the plugins/post.php iframe (no SDK, no app id needed).
+  social_posts(i: Item): string {
+    const url = socialPostUrl(i.data.url);
+    if (!url) return "";
+    const wrapOpen = `<div class="col-lg-4 col-md-6"><div class="social-post-item">`;
+    const wrapClose = `</div></div>`;
+    if (url.host.endsWith("instagram.com")) {
+      return `${wrapOpen}<blockquote class="instagram-media" data-instgrm-permalink="${url.href}" data-instgrm-version="14" style="width:100%;min-width:0"></blockquote>${wrapClose}`;
+    }
+    return `${wrapOpen}<iframe src="https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(url.href)}&show_text=true&width=500" style="border:none;overflow:hidden;width:100%;height:570px" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>${wrapClose}`;
+  },
 };
+
+/** Allowlist-parse a stored social-post URL. null = don't render. */
+function socialPostUrl(v: unknown): URL | null {
+  if (typeof v !== "string") return null;
+  let u: URL;
+  try {
+    u = new URL(v.trim());
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:") return null;
+  const host = u.hostname.toLowerCase();
+  if (host === "www.instagram.com" || host === "instagram.com") {
+    // real post/reel permalinks only
+    return /^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?/.test(u.pathname) ? u : null;
+  }
+  if (host === "www.facebook.com" || host === "facebook.com" || host === "m.facebook.com") {
+    return u.pathname.length > 1 ? u : null;
+  }
+  return null;
+}
 
 // Product catalog card. Shared by the /products grid and the homepage carousel:
 // identical inner markup, only the repeating wrapper differs (a Bootstrap

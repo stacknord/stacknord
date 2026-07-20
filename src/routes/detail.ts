@@ -116,7 +116,32 @@ export function registerDetail(app: Hono<{ Bindings: Env }>) {
   });
 }
 
+// Round-10: per-product "random" images. Deterministic by slug (hash -> pick)
+// so a given product always shows the same banner/photos (no flicker across
+// loads), while different products vary. Only set when the admin hasn't
+// uploaded their own value (admin edit in D1 wins).
+function slugHash(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+const PRODUCT_BANNERS = ["/assets/img/product-banner-1.webp", "/assets/img/product-banner-2.webp"];
+const PRODUCT_FEATURES = [
+  "/assets/img/product-feature-1.webp",
+  "/assets/img/product-feature-2.webp",
+  "/assets/img/product-feature-3.webp",
+];
+
 function setServiceFields(content: Map<string, CmsValue>, item: Item) {
+  // Hero banner: one of 2 per product; the two photos above "What You Get":
+  // 2 distinct of the 3, rotated by slug. These route-set values deliberately
+  // OVERRIDE the D1 globals: those keys hold ONE site-wide value (an earlier
+  // round set the same photo for every product), and the client now wants
+  // per-product variety - which a single global key cannot express.
+  const h = slugHash(item.slug || String(item.id));
+  content.set("service-details.header.bg", { value: PRODUCT_BANNERS[h % PRODUCT_BANNERS.length], type: "image" });
+  content.set("service.gallery1", { value: PRODUCT_FEATURES[h % 3], type: "image" });
+  content.set("service.gallery2", { value: PRODUCT_FEATURES[(h + 1) % 3], type: "image" });
   // service-details.html's page-header h2 is the title slot (same slot
   // pattern as post.title on blog-details.html), .service-featured-img the
   // image, and the first paragraph under it the body.

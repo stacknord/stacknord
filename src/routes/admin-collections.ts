@@ -22,7 +22,7 @@ import { adminLayout, esc, icon } from "../lib/admin-ui";
 import { parseSpecsTsv, specsToTsv, coerceSpecTable } from "../lib/specs";
 import { parseGalleryList } from "../lib/gallery";
 
-const COLLECTIONS = ["services", "projects", "team_members", "testimonials", "sponsors", "faq_items", "branches"] as const;
+const COLLECTIONS = ["services", "projects", "team_members", "testimonials", "sponsors", "faq_items", "branches", "social_posts"] as const;
 type CollectionName = (typeof COLLECTIONS)[number];
 
 // A fitting icon per collection for the overview tiles (all come from the
@@ -35,6 +35,7 @@ const COLLECTION_ICON: Record<CollectionName, string> = {
   sponsors: "collections",
   faq_items: "comments",
   branches: "viewsite",
+  social_posts: "comments",
 };
 
 function isCollection(name: string): name is CollectionName {
@@ -52,6 +53,9 @@ const COLLECTION_FIELDS: Record<CollectionName, string[]> = {
   sponsors: ["href"],
   faq_items: ["question", "answer"],
   branches: ["country", "address"],
+  // Instagram/Facebook post links for the homepage social section. Admin
+  // pastes the post URL; the site renders the official embed for it.
+  social_posts: ["url"],
 };
 
 // Long-form fields get a <textarea> instead of a single-line <input>.

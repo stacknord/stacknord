@@ -18,7 +18,7 @@ const LIST_BASE_PATH: Record<string, string> = { "services:catalog": "/products"
 // (4 rows of 3) instead of staying a taster. Capped at 6 (2 rows of 3) - the
 // "View All Products" CTA next to it goes to /products for the rest.
 // Sliced, never paginated: a teaser has no page controls.
-const LIST_LIMITS: Record<string, number> = { services: 6 };
+const LIST_LIMITS: Record<string, number> = { services: 6, social_posts: 3 };
 
 export function paginate<T>(
   items: T[],
@@ -73,6 +73,25 @@ export function injectLists(res: Response, env: Env, page = 1, category?: string
           if (cats) el.setInnerContent(cats, { html: true }); // else keep fallback <li>s
           return;
         }
+        // Blog sidebar "Categories": real post categories + live counts, each
+        // linking to /blog?category=<name> (filters the post grid below).
+        if (name === "blog-categories") {
+          const posts = await loadBlogPosts(env);
+          const counts = new Map<string, number>();
+          for (const p of posts) {
+            const cat = (p.category || "").trim();
+            if (cat) counts.set(cat, (counts.get(cat) ?? 0) + 1);
+          }
+          const lis = [...counts.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .map(([cat, n]) => {
+              const esc = cat.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+              return `<li><a href="/blog?category=${encodeURIComponent(cat)}">${esc}</a><span>${String(n).padStart(2, "0")}</span></li>`;
+            })
+            .join("");
+          if (lis) el.setInnerContent(lis, { html: true });
+          return;
+        }
         if (!renderCard[name]) return;
         // "<collection>:carousel"/"<collection>:card" keys render a
         // differently-wrapped variant of the same collection's cards (see
@@ -86,6 +105,18 @@ export function injectLists(res: Response, env: Env, page = 1, category?: string
         // /products?category=<group> filters the catalog grid to one category.
         if (name === "services:catalog" && category) {
           items = filterItemsByGroup(items as Item[], category);
+        }
+        // /blog?category=<name> filters the post grid (unknown name -> all).
+        if (name === "blog" && category) {
+          const filtered = (items as BlogPost[]).filter((p) => (p.category || "") === category);
+          if (filtered.length) items = filtered;
+        }
+
+        // Social feed shows the most RECENT posts (like the sidebar's "Recent
+        // Articles"): newest first by id (autoincrement = creation order), so
+        // the admin just adds a post and it appears first - no sort fiddling.
+        if (name === "social_posts") {
+          items = [...(items as Item[])].sort((a, b) => b.id - a.id);
         }
 
         // `items` is `Item[] | BlogPost[]` (from the ternary above); annotate

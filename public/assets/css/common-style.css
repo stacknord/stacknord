@@ -2430,7 +2430,7 @@ blockquote span {
 /* Hide the theme's "global shipping" background patterns - world map with
    flight routes + planes (map-pattern), plane/ship/truck patterns. Off-brand
    for a material-handling equipment company; sections keep their plain bg. */
-.map-pattern,
+.map-pattern:not(.service-section *),
 .plane-pattern,
 .ship-pattern,
 .truck-pattern,
@@ -2438,6 +2438,33 @@ blockquote span {
 [class*="ship-pattern"] {
   display: none !important;
   background-image: none !important;
+}
+
+/* EXCEPTION: the "Get The Right Machine For The Job" (.service-section) uses its
+   .map-pattern div as the CMS-editable section background (data-cms-bg=
+   home.deco.mapPattern). The rule above hides every OTHER map-pattern (the
+   off-brand world-map), but this one is excluded (:not(.service-section *)) so
+   an admin can set a real background image here. By default it has no image ->
+   transparent -> the section shows its plain grey; an uploaded image covers the
+   section, behind the product cards (z-index:-1). Nothing here is !important on
+   the image, so the admin's inline upload wins - this is what fixes the
+   "shows uploading but never uploaded" bug for this section. */
+.service-section {
+  position: relative;
+}
+.service-section .map-pattern {
+  display: block;
+  position: absolute;
+  inset: 0;
+  /* Default = no image (the section shows plain grey). NOT !important, and this
+     2-class rule beats the theme's 1-class .map-pattern{background-image:...} so
+     the off-brand world-map never shows; an admin's inline upload beats both. */
+  background-image: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* Category tiles (.promo-item) carried faint truck/ship/plane line-art
@@ -2463,9 +2490,18 @@ blockquote span {
      overridden below 1200px (see the background-size rule further down). */
 .content-features .bg-half,
 .project-section .bg-half {
-  background-image: url(/media/stats-bg.webp) !important;
   background-size: cover !important;
   background-position: center !important;
+}
+/* EDITABLE bg (client couldn't change the "Discover Our Products" section image:
+   an !important background-image here overrode the admin's inline-uploaded one,
+   so the upload "succeeded" but nothing changed). The image is now a non-
+   !important fallback so an admin's data-cms-bg=home.deco.bgHalf upload wins,
+   but 3 classes deep (.padding / .bg-dark) so it still beats main.css's 2-class
+   theme default. Same editable-fallback pattern as .cta-men above. */
+.content-features.bg-dark .bg-half,
+.project-section.padding .bg-half {
+  background-image: url(/media/stats-bg.webp);
 }
 /* CTA person image is CMS-EDITABLE: the div carries
    data-cms-bg="global.cta.person", so the admin's uploaded image lands as an
@@ -2478,12 +2514,13 @@ blockquote span {
   background-size: contain !important;
   background-position: bottom right !important;
   background-repeat: no-repeat !important;
-  /* Fully contained INSIDE the band (client: the head poking onto the white
-     section above "looked mismatched") - anchored bottom-right, person is
-     exactly the band's height. */
-  width: 340px !important;
-  height: calc(100% - 6px) !important;
+  /* ROUND 10: client now wants this image BIGGER. Widened + allowed to stand a
+     little taller than the band (rises slightly above the band top, like the
+     original theme person) so the worker + stacker read larger. */
+  width: 470px !important;
+  height: calc(100% + 55px) !important;
   bottom: 0 !important;
+  right: 40px !important;
 }
 
 /* Sidebar search bar removed site-wide (client request - service details,
@@ -2733,4 +2770,56 @@ blockquote span {
   width: auto !important;
   height: auto !important;
   object-fit: contain;
+}
+
+/* ROUND 10 — client: remove TikTok from the WHOLE site. Every tiktok link is a
+   <li><a><i class="fa-brands fa-tiktok"></i></a></li> in a social list (top
+   header, footer, team cards, author lists), so one rule hides the whole <li>
+   (and its flex gap) everywhere — header, footer, team, blog author, member.
+   Delete this block to bring TikTok back. */
+li:has(.fa-tiktok) {
+  display: none !important;
+}
+
+/* ROUND 10 — 3 different machines drive in, one per hero slide. Slides 2/3 got
+   their own CMS keys (home.deco.sliderTruck2/3, still admin-editable); these
+   attribute selectors give each its default image. Swiper loop CLONES copy
+   attributes, so clones match too. Same geometry/animation as .slider-truck. */
+.slider-truck[data-cms-bg="home.deco.sliderTruck2"] {
+  background-image: url(/assets/img/hero-stacker-2.webp);
+}
+.slider-truck[data-cms-bg="home.deco.sliderTruck3"] {
+  background-image: url(/assets/img/hero-stacker-3.webp);
+}
+
+/* ROUND 10 follow-up: the two "What You Get" photos have different natural
+   aspects (client: "make it same height"). Give both cells one fixed aspect
+   and cover-crop into it - equal heights regardless of which of the 3 rotated
+   photos land here. Real workplace photos, so cover loses nothing important. */
+.post-details-gallery li {
+  margin: 0;
+}
+.post-details-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Homepage "Follow Us" social section (round 10). Cards center; a section with
+   NO posts collapses entirely (the row stays empty when the collection is
+   empty, so :has hides the whole section - no bare heading). */
+.social-section:has([data-cms-list="social_posts"]:empty) {
+  display: none;
+}
+.social-post-item {
+  background: #fff;
+  border: 1px solid #eceae4;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 300px;
+}
+.social-post-item .instagram-media {
+  margin: 0 !important;
+  border: none !important;
 }
