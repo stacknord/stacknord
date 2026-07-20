@@ -4,22 +4,29 @@
 (function ($) {
     "use strict";
 
-    // Smooth Animation
-    const lenis = new Lenis({
-        smooth: true,
-        lerp: 0.1, // Adjust smoothness
-        gestureOrientation: "vertical",
-        normalizeWheel: true,
-        smoothTouch: true, // Enables smooth scrolling on touch devices
-        touchMultiplier: 2 // Adjust sensitivity
-    });
+    // Smooth Animation.
+    // GUARDED: if the Lenis vendor script isn't on the page, skip smooth-scroll
+    // instead of throwing. `new Lenis()` runs at the very top of this IIFE, so
+    // an undefined Lenis (a page that forgot to load lenis.min.js) used to throw
+    // here and kill EVERYTHING below it - the lightbox, mobile menu, sliders,
+    // all of it. A missing vendor <script> must degrade one feature, not the page.
+    if (typeof Lenis !== 'undefined') {
+        const lenis = new Lenis({
+            smooth: true,
+            lerp: 0.1, // Adjust smoothness
+            gestureOrientation: "vertical",
+            normalizeWheel: true,
+            smoothTouch: true, // Enables smooth scrolling on touch devices
+            touchMultiplier: 2 // Adjust sensitivity
+        });
 
-    lenis.on('scroll', (e) => {});
-    function raf(time) {
-        lenis.raf(time);
+        lenis.on('scroll', (e) => {});
+        const raf = (time) => {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        };
         requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
 
 
     // Preloader
