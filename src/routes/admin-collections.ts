@@ -144,7 +144,7 @@ function collectionForm(name: CollectionName, item: CollectionRow): string {
       const isImg = IMAGE_DATA_KEYS.has(key.toLowerCase());
       const hint =
         key === "url"
-          ? `<small>Paste the Instagram or Facebook post link (e.g. https://www.instagram.com/p/... or a facebook.com post URL). That's all you need - Save and it appears on the home page.</small>`
+          ? `<small>Paste the Instagram or Facebook post link. That's all you need - Save and it appears on the home page.<br><b>Facebook:</b> the post must be PUBLIC and from a PAGE (not a personal profile), and use the post's own address - open the post and copy the URL from the address bar. “Share” links (facebook.com/share/...) don't work. If the preview below stays empty or shows an error, the post can't be embedded.</small>`
           : key === "specs"
           ? `<small>One row per line, columns separated by a TAB. First line = column headings. Paste straight from Excel.</small>`
           : key === "gallery"

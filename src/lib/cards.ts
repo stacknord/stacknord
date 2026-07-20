@@ -335,6 +335,9 @@ export function socialPostUrl(v: unknown): URL | null {
     return /^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?/.test(u.pathname) ? u : null;
   }
   if (host === "www.facebook.com" || host === "facebook.com" || host === "m.facebook.com") {
+    // "share" short-links (facebook.com/share/p/xxx) do NOT work in the post
+    // plugin - Meta shows "no longer available". Only real post URLs embed.
+    if (u.pathname.startsWith("/share")) return null;
     return u.pathname.length > 1 ? u : null;
   }
   return null;
