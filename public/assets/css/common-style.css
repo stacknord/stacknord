@@ -2829,3 +2829,29 @@ li:has(.fa-tiktok) {
 .social-recent-widget:has(.social-recent:empty) {
   display: none;
 }
+
+/* ==========================================================================
+   FOOTER STRIP (client, round 11): the streetscape footer-shape.png is
+   replaced by the client's warehouse/boxes artwork (footer-strip.webp,
+   3166x349 ~ 9:1, white knocked out to transparency so it sits on the beige
+   footer). Sizing lessons from rounds 6-7 still apply: NEVER `contain` (it
+   fits WIDTH -> collapses to a sliver on phones), pin a HEIGHT inside the
+   band the theme reserves (120px desktop / we set 130px on phones) and let
+   it repeat sideways - at a pinned height the image is only ~1000-1180px
+   wide, narrower than desktop viewports, so repeat-x fills the width with
+   no bare side gaps (the scene is episodic vignettes on white; the seam is
+   invisible). This block is LAST in the file, so its !important declarations
+   supersede both the theme rule and the earlier round-6/7 media overrides
+   (same specificity -> later wins). The footer vehicles keep driving on it. */
+.footer-wrapper {
+  background-image: url(/assets/img/footer-strip.webp) !important;
+  background-repeat: repeat-x !important;
+  background-size: auto 110px !important;
+  background-position: bottom center !important;
+}
+@media (max-width: 767px) {
+  .footer-wrapper {
+    background-size: auto 130px !important;
+    /* round-7 rule already reserves padding-bottom:130px on phones */
+  }
+}
