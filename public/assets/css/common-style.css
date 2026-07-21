@@ -2846,12 +2846,17 @@ li:has(.fa-tiktok) {
 .footer-wrapper {
   background-image: url(/assets/img/footer-strip.webp) !important;
   background-repeat: repeat-x !important;
-  background-size: auto 110px !important;
+  /* Client: bigger. 160/170px keeps the driving vehicles (76-84px fixed)
+     clearly SMALLER than the artwork's buildings, and padding-bottom grows
+     with the strip (the round-6 lesson: grow the art AND its reserved band
+     together or it rides into the widget text). */
+  background-size: auto 160px !important;
   background-position: bottom center !important;
+  padding-bottom: 175px !important;
 }
 @media (max-width: 767px) {
   .footer-wrapper {
-    background-size: auto 130px !important;
-    /* round-7 rule already reserves padding-bottom:130px on phones */
+    background-size: auto 170px !important;
+    padding-bottom: 185px !important;
   }
 }
