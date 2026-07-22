@@ -2171,19 +2171,19 @@ blockquote span {
 }
 
 /* Footer driving vehicles: all THREE run again (client request, like the
-   original theme), re-skinned as flat-art handling machines:
+   original theme), re-skinned as handling machines:
    - .truck   : loaded hand pallet truck, faces left   (running-anim, R->L)
-   - .truck-2 : walkie stacker, MIRRORED to face right (running-anim-left, L->R)
-   - .truck-3 : client's forklift, faces left          (running-anim, R->L)   */
+   - .truck-2 : yellow StackNord stacker w/ operator, faces right (running-anim-left, L->R)
+   - .truck-3 : blue StackNord stacker w/ operator, faces left   (running-anim, R->L)   */
 .running-truck .truck {
   background-image: url(/media/flat-pallet-truck.webp?v=2) !important;
   width: 120px !important;
   height: 76px !important;
 }
 .running-truck .truck-2 {
-  background-image: url(/media/flat-stacker-r.webp?v=2) !important;
-  width: 96px !important;
-  height: 84px !important;
+  background-image: url(../img/footer-stacker-yellow.webp) !important;
+  width: 110px !important;
+  height: 100px !important;
 }
 
 /* Round-9 hero redesign: the machine is a SEPARATE animated layer again (the
@@ -2560,12 +2560,12 @@ blockquote span {
   background-image: none !important;
 }
 
-/* Third footer vehicle: the client's flat-art forklift (white bg keyed out,
-   assets/genimg/web/footer-forklift.webp), faces left on running-anim. */
+/* Third footer vehicle: client's blue StackNord stacker with operator
+   (public/assets/img/footer-stacker-blue.webp), faces left on running-anim. */
 .footer-wrapper .truck-3 {
-  background-image: url(/media/footer-forklift.webp) !important;
-  width: 122px !important;
-  height: 80px !important;
+  background-image: url(../img/footer-stacker-blue.webp) !important;
+  width: 110px !important;
+  height: 100px !important;
 }
 
 /* The three machines drove too fast for the client, so the theme's 20s/30s/35s
