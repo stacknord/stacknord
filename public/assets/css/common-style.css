@@ -2430,7 +2430,7 @@ blockquote span {
 /* Hide the theme's "global shipping" background patterns - world map with
    flight routes + planes (map-pattern), plane/ship/truck patterns. Off-brand
    for a material-handling equipment company; sections keep their plain bg. */
-.map-pattern:not(.service-section *),
+.map-pattern:not(.service-section *):not(.footer-section *),
 .plane-pattern,
 .ship-pattern,
 .truck-pattern,
