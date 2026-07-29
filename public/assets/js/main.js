@@ -36,19 +36,19 @@
             svgFlat = "M0 2S175 1 500 1s500 1 500 1V0H0Z";
 
         loaderTl.to("#preloader-wrap .site-preloader", {
-            delay: 1.5,
+            delay: 0.5,
             y: -70,
             opacity: 0,
         });
 
         loaderTl.to("#preloader-bg", {
-            duration: 0.7,
+            duration: 0.4,
             attr: {
                 d: svgCurve
             },
             ease: "power2.easeIn"
         }).to("#preloader-bg", {
-            duration: 0.7,
+            duration: 0.4,
             attr: {
                 d: svgFlat
             },
@@ -61,7 +61,7 @@
 
         setTimeout(function () {
             $('#preloader-wrap').remove();
-        }, 5000);
+        }, 2000);
     });
 
     $(document).ready(function () {
