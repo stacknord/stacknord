@@ -1980,6 +1980,16 @@
     "type": "image"
   },
   {
+    "key": "home.deco.containerImg",
+    "value": "/media/1785327455907-1.....jpg.jpeg",
+    "type": "image"
+  },
+  {
+    "key": "home.deco.sliderTruck",
+    "value": "/media/1785328060213-hero-stacker.webp",
+    "type": "image"
+  },
+  {
     "key": "home.deco.bgHalf",
     "value": "/media/1785312999401-3-A-.jpg",
     "type": "image"
@@ -2441,12 +2451,22 @@
   },
   {
     "key": "home.deco.sliderTruck2",
-    "value": "/media/1785315573670-1...jpg",
+    "value": "/media/1785327510458-hero-stacker-2.webp",
     "type": "text"
   },
   {
     "key": "home.deco.sliderTruck3",
-    "value": "/media/1785316134003-1....jpg",
+    "value": "/media/1785328188101-hero-stacker-3.webp",
     "type": "text"
+  },
+  {
+    "key": "home.hero.photo2",
+    "value": "/media/hero-bg-2.png",
+    "type": "image"
+  },
+  {
+    "key": "home.hero.photo3",
+    "value": "/media/hero-bg-3.jpeg",
+    "type": "image"
   }
 ]
