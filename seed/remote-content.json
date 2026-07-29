@@ -1,0 +1,2452 @@
+[
+  {
+    "key": "global.topbar.phone",
+    "value": "+91 99899 90999",
+    "type": "text"
+  },
+  {
+    "key": "global.topbar.email",
+    "value": "info.help@mail.com",
+    "type": "text"
+  },
+  {
+    "key": "global.topbar.help",
+    "value": "Help",
+    "type": "text"
+  },
+  {
+    "key": "global.topbar.support",
+    "value": "Support",
+    "type": "text"
+  },
+  {
+    "key": "global.topbar.faq",
+    "value": "FAQ",
+    "type": "text"
+  },
+  {
+    "key": "global.header.trackLabel",
+    "value": "<i class=\"fa-regular fa-file-pdf\"></i>Download Brochure",
+    "type": "richtext"
+  },
+  {
+    "key": "home.hero.eyebrow",
+    "value": "Built For The Heavy Side Of Work",
+    "type": "text"
+  },
+  {
+    "key": "home.hero.title",
+    "value": "Heavy Loads Made <br><span>Light Work!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.hero.subtitle",
+    "value": "We manufacture pallet trucks, stackers and hoists <br>that keep goods moving and people safe.",
+    "type": "richtext"
+  },
+  {
+    "key": "home.hero.ctaLabel",
+    "value": "Explore Products",
+    "type": "text"
+  },
+  {
+    "key": "home.about.eyebrow",
+    "value": "Equipment Trusted Across India<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.about.title",
+    "value": "Machines That Carry <br>The <span class=\"hl\">Hard Part!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.about.body",
+    "value": "StackNord designs and manufactures material handling equipment for warehouses, factories, logistics floors, construction sites and farms. Our range covers manual pallet trucks, manual and semi-electric stackers, full-electric walkie stackers and electric wire-rope hoists. Every machine is built with one goal: your team spends less effort moving loads and more time getting real work done.",
+    "type": "text"
+  },
+  {
+    "key": "home.services.eyebrow",
+    "value": "Our Services!<span class=\"sh-underline\" style=\"width: 100%;\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\" style=\"right: 0px; opacity: 1;\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.services.title",
+    "value": "Offering Reliable Material&nbsp;<div>Handling<span style=\"text-transform: inherit;\">&nbsp;</span><span class=\"hl\" style=\"text-transform: inherit; --hl-bd-width: 100%;\"><div class=\"word\" style=\"display: inline-block; position: relative;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px); position: relative;\"><div class=\"word\" style=\"display: inline-block; position: relative;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px); position: relative;\"><div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">Equipment!</div></div></div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px); position: relative;\"><div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">!</div></div></div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px); position: relative;\"><div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">!</div></div></div></div></div></div></span></div>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.services.subtitle",
+    "value": "Precision-built solutions that keep your operations moving.",
+    "type": "richtext"
+  },
+  {
+    "key": "home.stats.counter1.label",
+    "value": "States Across India",
+    "type": "text"
+  },
+  {
+    "key": "home.stats.counter2.label",
+    "value": "Years Of Experience",
+    "type": "text"
+  },
+  {
+    "key": "home.stats.counter3.label",
+    "value": "Product Innovations",
+    "type": "text"
+  },
+  {
+    "key": "home.quote.eyebrow",
+    "value": "Get The Right Machine For The Job<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.quote.title",
+    "value": "Material Handling, Redefined&nbsp;<div>For<span style=\"text-transform: inherit;\">&nbsp;</span><span class=\"hl\" style=\"text-transform: inherit; --hl-bd-width: 100%;\"><div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">T</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">o</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">m</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">o</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">r</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">r</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">o</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">w</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">!</div></div></span></div>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.quote.subtitle",
+    "value": "We combine rugged engineering with a customer-first approach, designing every solution around your operation's real challenges — for optimal performance and longevity",
+    "type": "richtext"
+  },
+  {
+    "key": "home.process.eyebrow",
+    "value": "Our Working Process!<span class=\"sh-underline\"\r\n              ><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"\r\n            ></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.process.title",
+    "value": "How We Get Equipment <br>To Your <span class=\"hl\">Floor!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.process.subtitle",
+    "value": "Tell us what you move. We help you pick, build <br>and deliver the right machine.",
+    "type": "richtext"
+  },
+  {
+    "key": "home.cta.eyebrow",
+    "value": "Ready To Upgrade Your Handling?<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.cta.title",
+    "value": "Move Loads Safely<br>With The Right <span class=\"hl\">Equipment!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.cta.label",
+    "value": "Get a Quote",
+    "type": "text"
+  },
+  {
+    "key": "home.quote.callLabel",
+    "value": "Have Any Questions? <span>+1840 8415 2569</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.quote.formTitle",
+    "value": "Request a Quote",
+    "type": "text"
+  },
+  {
+    "key": "home.quote.submitLabel",
+    "value": "Send Request",
+    "type": "text"
+  },
+  {
+    "key": "home.testimonials.eyebrow",
+    "value": "Clients Testimonials!<span class=\"sh-underline\"\r\n              ><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"\r\n            ></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.testimonials.title",
+    "value": "Customer <span class=\"hl\">Reviews!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.testimonials.subtitle",
+    "value": "What buyers say about working <br>with StackNord equipment.",
+    "type": "richtext"
+  },
+  {
+    "key": "home.blog.eyebrow",
+    "value": "News and Insights!<span class=\"sh-underline\"\r\n                ><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"\r\n              ></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.blog.title",
+    "value": "Ideas And Updates From <br>The Factory <span class=\"hl\">Floor!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "global.footer.about",
+    "value": "StackNord manufactures material handling equipment — pallet trucks, stackers and electric hoists — for warehousing, manufacturing, logistics, construction and agriculture.",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.address",
+    "value": "<span>Address:</span>Zundal Circle, Ahmedabad, <br>Gujarat, India",
+    "type": "richtext"
+  },
+  {
+    "key": "global.footer.phone",
+    "value": "<span>Phone:</span>+91 99899 90999",
+    "type": "richtext"
+  },
+  {
+    "key": "global.footer.email",
+    "value": "info.help@mail.com",
+    "type": "text"
+  },
+  {
+    "key": "global.newsletter.title",
+    "value": "Newsletter Signup",
+    "type": "text"
+  },
+  {
+    "key": "global.newsletter.note",
+    "value": "Subscribe for product news and updates.",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.copyright",
+    "value": "© <span id=\"currentYear\">2026</span> StackNord, All Rights Reserved. Designed by <span style=\"color: red\">Mitul topia</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "global.header.logo",
+    "value": "/assets/img/stacknord-logo.png",
+    "type": "image"
+  },
+  {
+    "key": "home.hero.bg",
+    "value": "/media/1784266336602-ChatGPT-Image-Jul-17--2026--11_01_55-AM.png",
+    "type": "image"
+  },
+  {
+    "key": "home.about.image1",
+    "value": "/media/1785313077257-2-B-.jpg",
+    "type": "image"
+  },
+  {
+    "key": "home.about.image2",
+    "value": "/media/1785313092905-2-c-.jpg",
+    "type": "image"
+  },
+  {
+    "key": "home.about.image3",
+    "value": "/media/ctx-pallet-truck.webp",
+    "type": "image"
+  },
+  {
+    "key": "global.footer.logo",
+    "value": "/assets/img/stacknord-logo.png",
+    "type": "image"
+  },
+  {
+    "key": "global.social.facebook",
+    "value": "https://www.facebook.com/profile.php?id=61591539993096",
+    "type": "url"
+  },
+  {
+    "key": "global.social.twitter",
+    "value": "https://x.com/",
+    "type": "url"
+  },
+  {
+    "key": "global.social.instagram",
+    "value": "https://www.instagram.com/stacknord?igsh=eGE1Ym05OXFsY20y",
+    "type": "url"
+  },
+  {
+    "key": "global.header.trackHref",
+    "value": "/download/brochure",
+    "type": "url"
+  },
+  {
+    "key": "home.stats.counter1.value",
+    "value": "28",
+    "type": "url"
+  },
+  {
+    "key": "home.stats.counter2.value",
+    "value": "5",
+    "type": "url"
+  },
+  {
+    "key": "home.stats.counter3.value",
+    "value": "28",
+    "type": "url"
+  },
+  {
+    "key": "home.cta.href",
+    "value": "/contact",
+    "type": "url"
+  },
+  {
+    "key": "about.header.eyebrow",
+    "value": "About Us!",
+    "type": "text"
+  },
+  {
+    "key": "about.header.title",
+    "value": "Built to move <br>what you <span>make!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.header.subtitle",
+    "value": "StackNord designs and builds material handling equipment —<br>pallet trucks, stackers and hoists for hard-working floors.",
+    "type": "richtext"
+  },
+  {
+    "key": "about.about.eyebrow",
+    "value": "Who We Are<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.about.title",
+    "value": "Material Handling Equipment, <br>Engineered For <span class=\"hl\">Real Work!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.about.body",
+    "value": "StackNord builds the machines that carry the weight of a working day. Our range covers manual pallet trucks, stackers, semi-electric and full-electric walkie stackers, and wire-rope hoists — equipment made for warehouses, factories, construction sites and farms. Heavy lifting belongs to the machine, so your people can work faster and go home less tired.",
+    "type": "text"
+  },
+  {
+    "key": "about.services.eyebrow",
+    "value": "Our Product Range<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.services.title",
+    "value": "Equipment That Does <br>The Heavy <span class=\"hl\">Part!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.services.subtitle",
+    "value": "From manual pallet trucks to full-electric walkie stackers —<br>a machine for every load and every floor.",
+    "type": "richtext"
+  },
+  {
+    "key": "about.quote.eyebrow",
+    "value": "Request a Quote<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.quote.title",
+    "value": "Find The Right Machine <br>For Your <span class=\"hl\">Operation!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.quote.subtitle",
+    "value": "Tell us what you move and how much it weighs —<br>we'll recommend the right equipment for the job.",
+    "type": "richtext"
+  },
+  {
+    "key": "about.quote.callLabel",
+    "value": "Have Any Questions? <span>+1840 8415 2569</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.quote.formTitle",
+    "value": "Equipment Enquiry",
+    "type": "text"
+  },
+  {
+    "key": "about.quote.submitLabel",
+    "value": "Request Quote",
+    "type": "text"
+  },
+  {
+    "key": "about.team.eyebrow",
+    "value": "The People Behind The Machines<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.team.title",
+    "value": "Engineers Who Know <span class=\"hl\">Heavy</span><br>Work!",
+    "type": "richtext"
+  },
+  {
+    "key": "about.team.subtitle",
+    "value": "Our team designs, builds and supports every machine\n            <br>we put on your floor.",
+    "type": "richtext"
+  },
+  {
+    "key": "about.cta.eyebrow",
+    "value": "Ready To Lift Smarter?<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.cta.title",
+    "value": "Could Your Team Move More<br>With Less <span class=\"hl\">Effort?</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.cta.label",
+    "value": "Get a Quote",
+    "type": "text"
+  },
+  {
+    "key": "about.cta.href",
+    "value": "/contact",
+    "type": "url"
+  },
+  {
+    "key": "company.header.eyebrow",
+    "value": "About Company!",
+    "type": "text"
+  },
+  {
+    "key": "company.header.title",
+    "value": "The company behind <br>the <span>machines!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.header.subtitle",
+    "value": "StackNord manufactures pallet trucks, stackers and hoists<br>that make heavy daily work safer and faster.",
+    "type": "richtext"
+  },
+  {
+    "key": "company.company.eyebrow",
+    "value": "Who We Are<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.company.title",
+    "value": "Manufacturers Of <br>Material Handling <span class=\"hl\">Equipment!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.company.body",
+    "value": "StackNord designs and manufactures material handling equipment for warehousing, manufacturing, logistics, construction and agriculture. Our range covers manual pallet trucks, stackers, semi-electric and full-electric walkie stackers, and electric wire-rope hoists — machines built so the equipment takes the strain, not your people.",
+    "type": "text"
+  },
+  {
+    "key": "company.company.founderName",
+    "value": "Shaswat Bhalani<br><span>Founder</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.services.eyebrow",
+    "value": "Our Product Range<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.services.title",
+    "value": "Equipment That Does <br>The Heavy <span class=\"hl\">Part!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.services.subtitle",
+    "value": "From manual pallet trucks to full-electric walkie stackers —<br>a machine for every load and every floor.",
+    "type": "richtext"
+  },
+  {
+    "key": "company.quote.eyebrow",
+    "value": "Request a Quote<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.quote.title",
+    "value": "Find The Right Machine <br>For Your <span class=\"hl\">Operation!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.quote.subtitle",
+    "value": "Tell us what you move and how much it weighs —<br>we'll recommend the right equipment for the job.",
+    "type": "richtext"
+  },
+  {
+    "key": "company.quote.callLabel",
+    "value": "Have Any Questions? <span>+91 99781 93099</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.quote.formTitle",
+    "value": "Equipment Enquiry",
+    "type": "text"
+  },
+  {
+    "key": "company.quote.submitLabel",
+    "value": "Request Quote",
+    "type": "text"
+  },
+  {
+    "key": "company.team.eyebrow",
+    "value": "The People Behind The Machines<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.team.title",
+    "value": "Engineers Who Know <span class=\"hl\">Heavy</span><br>Work!",
+    "type": "richtext"
+  },
+  {
+    "key": "company.team.subtitle",
+    "value": "Our team designs, builds and supports every machine\n            <br>we put on your floor.",
+    "type": "richtext"
+  },
+  {
+    "key": "company.skill.eyebrow",
+    "value": "Why Teams Choose Us<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.skill.title",
+    "value": "Machines You Can <br>Count On <span class=\"hl\">Daily!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.skill.subtitle",
+    "value": "Every StackNord machine is built for the shift that never gets easier on its own. Rugged frames, precise handling and simple maintenance keep your equipment working as hard as your team does.",
+    "type": "text"
+  },
+  {
+    "key": "company.branches.eyebrow",
+    "value": "Where We Serve<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.branches.title",
+    "value": "Our Service <span class=\"hl\">Network!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.branches.subtitle",
+    "value": "Sales and support wherever your equipment\n            <br>works — reach the branch nearest to you.",
+    "type": "richtext"
+  },
+  {
+    "key": "company.cta.eyebrow",
+    "value": "Ready To Lift Smarter?<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.cta.title",
+    "value": "Could Your Team Move More<br>With Less <span class=\"hl\">Effort?</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.cta.label",
+    "value": "Get a Quote",
+    "type": "text"
+  },
+  {
+    "key": "company.company.signatureImg",
+    "value": "/assets/img/sign.png",
+    "type": "image"
+  },
+  {
+    "key": "company.cta.href",
+    "value": "/contact",
+    "type": "url"
+  },
+  {
+    "key": "contact.form.eyebrow",
+    "value": "Send Us Mail<span class=\"sh-underline\"\r\n                    ><img \n                      class=\"sh-truck\"\r\n                      src=\"/assets/img/truck.svg\"\r\n                      alt=\"truck\"\r\n                  ></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "contact.form.title",
+    "value": "<div class=\"line\" style=\"display: block; text-align: start; width: 100%;\"><div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">F</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">e</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">e</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">l</div></div> <div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">F</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">r</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">e</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">e</div></div> <div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">T</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">o</div></div> <span class=\"hl\" style=\"display: inline-block; position: relative; --hl-bd-width: 100%;\"><div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">W</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">r</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">i</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">t</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">e</div></div></span></div>",
+    "type": "richtext"
+  },
+  {
+    "key": "contact.form.subtitle",
+    "value": "Tell us about your operation and the loads you handle —<br>\n                  our team will get back to you with the right equipment.",
+    "type": "richtext"
+  },
+  {
+    "key": "contact.form.submitLabel",
+    "value": "Send Message",
+    "type": "text"
+  },
+  {
+    "key": "contact.info.eyebrow",
+    "value": "Need Any Help?<span class=\"sh-underline\"\r\n                  ><img \n                    class=\"sh-truck\"\r\n                    src=\"/assets/img/truck.svg\"\r\n                    alt=\"truck\"\r\n                ></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "contact.info.title",
+    "value": "<div class=\"line\" style=\"display: block; text-align: start; width: 100%;\"><div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">G</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">e</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">t</div></div> <div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">I</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">n</div></div> <div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">T</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">o</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">u</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">c</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">h</div></div><span class=\"hl\" style=\"display: inline-block; position: relative; --hl-bd-width: 100%;\"><div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">W</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">i</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">t</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">h</div></div> <div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">U</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">s</div><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">!</div></div></span></div>",
+    "type": "richtext"
+  },
+  {
+    "key": "contact.info.subtitle",
+    "value": "Questions about a product, a quote or\n                <br>spare parts? We're here to help.",
+    "type": "richtext"
+  },
+  {
+    "key": "contact.info.phone",
+    "value": "Have any question? <span>+91 99899 90999</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "contact.info.email",
+    "value": "Write us email\r\n                  <span \n                    ><a \n                      href=\"/cdn-cgi/l/email-protection\"\r\n                      class=\"__cf_email__\"\r\n                      data-cfemail=\"c2abaca4ad82a7baa3afb2aea7eca1adaf\"\r\n                      >[email&#160;protected]</a></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "contact.info.address",
+    "value": "Head Office <span>Zundal Circle, Ahmedabad, Gujarat, India</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "faq.header.eyebrow",
+    "value": "Help and faqs",
+    "type": "text"
+  },
+  {
+    "key": "faq.header.title",
+    "value": "Frequently asked <br><span>questions!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "faq.header.subtitle",
+    "value": "Answers to common questions about our equipment,\n            <br>capacities, servicing and spare parts.",
+    "type": "richtext"
+  },
+  {
+    "key": "faq.sidebar.categoriesTitle",
+    "value": "Categories",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.recentTitle",
+    "value": "Recent Articles",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.tagsTitle",
+    "value": "Tags",
+    "type": "text"
+  },
+  {
+    "key": "projects.header.eyebrow",
+    "value": "Product Showcase",
+    "type": "text"
+  },
+  {
+    "key": "projects.header.title",
+    "value": "Equipment built for <br>real industrial <span>work!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "projects.header.subtitle",
+    "value": "See our machines up close — pallet trucks, stackers\n            <br>and hoists ready for your floor.",
+    "type": "richtext"
+  },
+  {
+    "key": "projects.cta.eyebrow",
+    "value": "Ready To Lift Smarter?<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "projects.cta.title",
+    "value": "Could Your Team Move More<br>With Less <span class=\"hl\">Effort?</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "projects.cta.label",
+    "value": "Get a Quote",
+    "type": "text"
+  },
+  {
+    "key": "projects.cta.href",
+    "value": "/contact",
+    "type": "url"
+  },
+  {
+    "key": "testimonials.header.eyebrow",
+    "value": "Testimonials",
+    "type": "text"
+  },
+  {
+    "key": "testimonials.header.title",
+    "value": "Honest Reviews from <br>Real <span>Customers!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "testimonials.header.subtitle",
+    "value": "What the teams using StackNord equipment <br>say about their machines.",
+    "type": "richtext"
+  },
+  {
+    "key": "testimonials.cta.eyebrow",
+    "value": "Ready To Lift Smarter?<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "testimonials.cta.title",
+    "value": "Could Your Team Move More<br>With Less <span class=\"hl\">Effort?</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "testimonials.cta.label",
+    "value": "Get a Quote",
+    "type": "text"
+  },
+  {
+    "key": "testimonials.cta.href",
+    "value": "/contact",
+    "type": "url"
+  },
+  {
+    "key": "home.stats.tab1.image",
+    "value": "/media/1785313022767-3-B-.jpg",
+    "type": "image"
+  },
+  {
+    "key": "home.stats.tab2.image",
+    "value": "/media/1784554533442-3.jpg",
+    "type": "image"
+  },
+  {
+    "key": "home.cta.bg",
+    "value": "/media/1784479951817-2.jpg",
+    "type": "image"
+  },
+  {
+    "key": "home.quote.bg",
+    "value": "/media/1784554673683-Product--1-.jpg",
+    "type": "image"
+  },
+  {
+    "key": "about.about.image1",
+    "value": "/media/1784727772004-5.jpg",
+    "type": "image"
+  },
+  {
+    "key": "about.about.image2",
+    "value": "/media/about-workshop.webp",
+    "type": "image"
+  },
+  {
+    "key": "about.about.image3",
+    "value": "/media/ctx-manual-stacker.webp",
+    "type": "image"
+  },
+  {
+    "key": "about.header.bg",
+    "value": "/media/1784727656641-Product--2-.jpg",
+    "type": "image"
+  },
+  {
+    "key": "about.quote.bg",
+    "value": "/media/stock-hero-warehouse.webp",
+    "type": "image"
+  },
+  {
+    "key": "about.cta.bg",
+    "value": "/media/1784479991957-2.jpg",
+    "type": "image"
+  },
+  {
+    "key": "post.title",
+    "value": "Choosing Between Manual <br>and Electric Stackers",
+    "type": "text"
+  },
+  {
+    "key": "post.authorMeta",
+    "value": "<i class=\"fa-regular fa-user\"></i>Elliot Alderson",
+    "type": "richtext"
+  },
+  {
+    "key": "post.dateMeta",
+    "value": "<i class=\"fa-regular fa-calendar-lines\"></i>Jan 10 2025",
+    "type": "richtext"
+  },
+  {
+    "key": "post.commentsMeta",
+    "value": "<i class=\"fa-regular fa-message-dots\"></i>Comments 0",
+    "type": "richtext"
+  },
+  {
+    "key": "post.body",
+    "value": "Every warehouse eventually faces the same question: keep lifting by hand, or let a machine take over? The answer usually starts with how often you lift and how heavy the loads are. A manual stacker handles loads up to 2000 kg and suits floors where lifting happens a few times an hour. When lifting becomes constant, a semi-electric or full-electric walkie stacker pays for itself in saved time and fresher operators at the end of the shift.",
+    "type": "richtext"
+  },
+  {
+    "key": "post.tags",
+    "value": "<li><a href=\"#\">Business</a></li>\r\n                            <li><a href=\"#\">Marketing</a></li>\r\n                            <li><a href=\"#\">Startup</a></li>\r\n                            <li><a href=\"#\">Design</a></li>",
+    "type": "richtext"
+  },
+  {
+    "key": "post.prevTitle",
+    "value": "<span><i class=\"fa-regular fa-arrow-left\"></i>Previous</span>How Pallet Trucks Cut Manual Strain in Warehouses",
+    "type": "richtext"
+  },
+  {
+    "key": "post.nextTitle",
+    "value": "<span>Next<i class=\"fa-regular fa-arrow-right\"></i></span>Maintenance Habits That Extend Equipment Life",
+    "type": "richtext"
+  },
+  {
+    "key": "post.author",
+    "value": "Elliot Alderson",
+    "type": "text"
+  },
+  {
+    "key": "post.image",
+    "value": "/media/blog-choose.webp",
+    "type": "image"
+  },
+  {
+    "key": "post.gallery1",
+    "value": "/media/ctx-manual-stacker.webp",
+    "type": "image"
+  },
+  {
+    "key": "post.gallery2",
+    "value": "/media/ctx-semi-stacker.webp",
+    "type": "image"
+  },
+  {
+    "key": "post.author.photo",
+    "value": "/assets/img/team-1.jpg",
+    "type": "image"
+  },
+  {
+    "key": "blog-details.header.bg",
+    "value": "/assets/img/banner-dark-1.webp",
+    "type": "image"
+  },
+  {
+    "key": "post.prevHref",
+    "value": "/blog",
+    "type": "url"
+  },
+  {
+    "key": "post.nextHref",
+    "value": "/blog",
+    "type": "url"
+  },
+  {
+    "key": "blog-grid.header.bg",
+    "value": "/assets/img/banner-dark-1.webp",
+    "type": "image"
+  },
+  {
+    "key": "company.company.image1",
+    "value": "/media/1784170511256-stats-bg.webp",
+    "type": "image"
+  },
+  {
+    "key": "company.company.image2",
+    "value": "/media/1784555027608-2-B--Photoroom.png",
+    "type": "image"
+  },
+  {
+    "key": "company.company.founderPhoto",
+    "value": "/assets/img/team-4.jpg",
+    "type": "image"
+  },
+  {
+    "key": "company.video.poster",
+    "value": "/media/1784555096222-5.jpg",
+    "type": "image"
+  },
+  {
+    "key": "company.header.bg",
+    "value": "/media/1784554874028-1_v2.jpg",
+    "type": "image"
+  },
+  {
+    "key": "company.quote.bg",
+    "value": "/media/1784555071883-Product--1-.jpg",
+    "type": "image"
+  },
+  {
+    "key": "company.cta.bg",
+    "value": "/media/1784480017187-2.jpg",
+    "type": "image"
+  },
+  {
+    "key": "faq.header.bg",
+    "value": "/media/stock-hero-industrial.webp",
+    "type": "image"
+  },
+  {
+    "key": "project.title",
+    "value": "Machines That Carry <br>The Working <span>Day</span>",
+    "type": "text"
+  },
+  {
+    "key": "project.body",
+    "value": "StackNord equipment is designed around one idea: the machine should take the heavy part of the job. This unit combines a rugged steel frame with smooth, precise handling, so operators can position loads confidently in tight aisles and busy floors. It is built for warehousing, manufacturing, logistics, construction and agriculture — anywhere loads move daily and downtime costs money.",
+    "type": "richtext"
+  },
+  {
+    "key": "project.category",
+    "value": "Material Handling",
+    "type": "text"
+  },
+  {
+    "key": "project.image",
+    "value": "/media/ctx-pallet-truck.webp",
+    "type": "image"
+  },
+  {
+    "key": "project.gallery1",
+    "value": "/media/ctx-walkie-stacker.webp",
+    "type": "image"
+  },
+  {
+    "key": "project.gallery2",
+    "value": "/media/ctx-hoist.webp",
+    "type": "image"
+  },
+  {
+    "key": "project-details.header.bg",
+    "value": "/media/stock-ind-construction.webp",
+    "type": "image"
+  },
+  {
+    "key": "projects.header.bg",
+    "value": "/media/1784555448884-Product--2-.jpg",
+    "type": "image"
+  },
+  {
+    "key": "projects.cta.bg",
+    "value": "/media/1784480048702-2.jpg",
+    "type": "image"
+  },
+  {
+    "key": "service.title",
+    "value": "Equipment That Works <br>As Hard As <span>You Do</span>",
+    "type": "text"
+  },
+  {
+    "key": "service.body",
+    "value": "StackNord equipment is built around one idea: the machine should take the heavy part of the job. This range pairs rugged steel construction with precise, predictable handling — so loads move safely through tight aisles, busy docks and rough floors. From warehousing and manufacturing to construction and agriculture, it is designed for the shifts where downtime is not an option.",
+    "type": "richtext"
+  },
+  {
+    "key": "service.image",
+    "value": "/media/ctx-semi-stacker.webp",
+    "type": "image"
+  },
+  {
+    "key": "service.gallery1",
+    "value": "/media/ctx-pallet-truck.webp",
+    "type": "image"
+  },
+  {
+    "key": "service.gallery2",
+    "value": "/media/ctx-hoist.webp",
+    "type": "image"
+  },
+  {
+    "key": "service-details.header.bg",
+    "value": "/media/stock-ind-warehousing.webp",
+    "type": "image"
+  },
+  {
+    "key": "member.position",
+    "value": "Team Details",
+    "type": "text"
+  },
+  {
+    "key": "member.name",
+    "value": "Abraham <span>McGraw</span>",
+    "type": "text"
+  },
+  {
+    "key": "member.bio",
+    "value": "Part of the StackNord team, helping customers choose and get the most from their material handling equipment — from the first enquiry to years of service support. Focused on matching the right machine to each floor, so heavy work gets safer and faster.",
+    "type": "richtext"
+  },
+  {
+    "key": "member.skills",
+    "value": "<li class=\"skill-item\">\n                            <h4>Build Quality</h4>\n                            <div class=\"progress-box\">\n                                <div class=\"progress\">\n                                    <div class=\"progress-bar wow progress-bar-anim\" data-wow-delay=\"0ms\" data-wow-duration=\"2000ms\" role=\"progressbar\" style=\"--progress-bar-count: 85%\">\n                                        <span>85%</span>\n                                    </div>\n                                </div>\n                            </div>\n                        </li>\n                        <li class=\"skill-item\">\n                            <h4>After-Sales Support</h4>\n                            <div class=\"progress-box\">\n                                <div class=\"progress\">\n                                    <div class=\"progress-bar wow progress-bar-anim\" data-wow-delay=\"200ms\" data-wow-duration=\"2000ms\" role=\"progressbar\" style=\"--progress-bar-count: 75%\">\n                                        <span>75%</span>\n                                    </div>\n                                </div>\n                            </div>\n                        </li>",
+    "type": "richtext"
+  },
+  {
+    "key": "member.photo",
+    "value": "/assets/img/team-1.jpg",
+    "type": "image"
+  },
+  {
+    "key": "team-details.joinForm.image",
+    "value": "/media/ctx-walkie-stacker.webp",
+    "type": "image"
+  },
+  {
+    "key": "team-details.header.bg",
+    "value": "/media/stock-ind-agriculture.webp",
+    "type": "image"
+  },
+  {
+    "key": "member.facebook",
+    "value": "#",
+    "type": "url"
+  },
+  {
+    "key": "member.twitter",
+    "value": "#",
+    "type": "url"
+  },
+  {
+    "key": "member.instagram",
+    "value": "#",
+    "type": "url"
+  },
+  {
+    "key": "member.tiktok",
+    "value": "#",
+    "type": "url"
+  },
+  {
+    "key": "testimonials.header.bg",
+    "value": "/media/stock-ind-manufacturing.webp",
+    "type": "image"
+  },
+  {
+    "key": "testimonials.cta.bg",
+    "value": "/media/stats-bg.webp",
+    "type": "image"
+  },
+  {
+    "key": "home.hero.title2",
+    "value": "Stackers And Pallet Trucks <br>Built To <span>Last!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.hero.title3",
+    "value": "Material Handling <br>Equipment That <span>Delivers!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.about.badge",
+    "value": "Since 1995",
+    "type": "text"
+  },
+  {
+    "key": "home.about.promo1.title",
+    "value": "Heritage of Excellence",
+    "type": "text"
+  },
+  {
+    "key": "home.about.promo1.body",
+    "value": "Roots in high-quality manufacturing, built on reliability and expertise.",
+    "type": "text"
+  },
+  {
+    "key": "home.about.promo2.title",
+    "value": "Future-Forward Thinking",
+    "type": "text"
+  },
+  {
+    "key": "home.about.promo2.body",
+    "value": "Advanced automation and robotics-driven equipment design.",
+    "type": "text"
+  },
+  {
+    "key": "home.about.check1",
+    "value": "<i class=\"fa-solid fa-check\"></i>Efficient, ergonomic equipment design",
+    "type": "richtext"
+  },
+  {
+    "key": "home.about.check2",
+    "value": "<i class=\"fa-solid fa-check\"></i>Specialized handling solutions for fragile &amp; heavy loads",
+    "type": "richtext"
+  },
+  {
+    "key": "home.about.check3",
+    "value": "<i class=\"fa-solid fa-check\"></i>Real-time performance monitoring on select models",
+    "type": "richtext"
+  },
+  {
+    "key": "home.about.aboutBtn",
+    "value": "More About Us",
+    "type": "text"
+  },
+  {
+    "key": "home.about.callLabel",
+    "value": "Have Any Questions? <span>+1840 8415 2569</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.marquee.item1",
+    "value": "Strength In Every Lift",
+    "type": "text"
+  },
+  {
+    "key": "home.marquee.item2",
+    "value": "28+ Product Innovations",
+    "type": "text"
+  },
+  {
+    "key": "home.marquee.item3",
+    "value": "Pan-India Service",
+    "type": "text"
+  },
+  {
+    "key": "home.marquee.item4",
+    "value": "Built For Every Industry",
+    "type": "text"
+  },
+  {
+    "key": "home.projects.eyebrow",
+    "value": "Discover Our Products!<span class=\"sh-underline\"\r\n                ><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"\r\n              ></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.projects.title",
+    "value": "Equipment Built For Real&nbsp;<div>Industrial<span style=\"text-transform: inherit;\">&nbsp;</span><span class=\"hl\" style=\"text-transform: inherit; --hl-bd-width: 100%;\"><div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\"><h2 class=\"text-anim\" data-effect=\"fade-in-right\" data-split=\"char\" data-delay=\"0.3\" data-duration=\"1\" data-cms=\"home.projects.title\" data-cms-type=\"richtext\" style=\"color: rgb(255, 255, 255); font-family: &quot;DM Sans&quot;, sans-serif, sans-serif; text-transform: none; outline: rgb(37, 99, 235) solid 2px;\">Challenges!</h2></div></div></span></div>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.projects.subtitle",
+    "value": "We build machines for the floors where work is physical:<br>warehouses, factories, sites and farms.",
+    "type": "richtext"
+  },
+  {
+    "key": "home.projects.viewAllLabel",
+    "value": "View All Products",
+    "type": "text"
+  },
+  {
+    "key": "home.quote.promo1.title",
+    "value": "Customer-Centric Approach",
+    "type": "text"
+  },
+  {
+    "key": "home.quote.promo1.body",
+    "value": "Every solution designed around your<br>unique operational needs.",
+    "type": "richtext"
+  },
+  {
+    "key": "home.quote.promo2.title",
+    "value": "Rapid Innovation",
+    "type": "text"
+  },
+  {
+    "key": "home.quote.promo2.body",
+    "value": "A growing product range shaped by<br>what real operations need.",
+    "type": "richtext"
+  },
+  {
+    "key": "home.stats.tab1.navLabel",
+    "value": "Rugged Build Quality",
+    "type": "text"
+  },
+  {
+    "key": "home.stats.tab2.navLabel",
+    "value": "Safety In Every Lift",
+    "type": "text"
+  },
+  {
+    "key": "home.stats.tab1.title",
+    "value": "Rugged Build Quality",
+    "type": "text"
+  },
+  {
+    "key": "home.stats.tab1.body",
+    "value": "Every StackNord machine is built to handle daily industrial use without fuss.",
+    "type": "text"
+  },
+  {
+    "key": "home.stats.tab1.check1",
+    "value": "<i class=\"fa-solid fa-check\"></i>Heavy-duty frames and components",
+    "type": "richtext"
+  },
+  {
+    "key": "home.stats.tab1.check2",
+    "value": "<i class=\"fa-solid fa-check\"></i>Smooth, precise lifting control",
+    "type": "richtext"
+  },
+  {
+    "key": "home.stats.tab1.check3",
+    "value": "<i class=\"fa-solid fa-check\"></i>Low-maintenance, long-life design",
+    "type": "richtext"
+  },
+  {
+    "key": "home.stats.tab1.btnLabel",
+    "value": "Discover More",
+    "type": "text"
+  },
+  {
+    "key": "home.stats.tab2.title",
+    "value": "Safety In Every Lift",
+    "type": "text"
+  },
+  {
+    "key": "home.stats.tab2.body",
+    "value": "Handling equipment should protect the people who use it. Ours is designed that way.",
+    "type": "text"
+  },
+  {
+    "key": "home.stats.tab2.check1",
+    "value": "<i class=\"fa-solid fa-check\"></i>Stable handling under full load",
+    "type": "richtext"
+  },
+  {
+    "key": "home.stats.tab2.check2",
+    "value": "<i class=\"fa-solid fa-check\"></i>Operator-friendly controls",
+    "type": "richtext"
+  },
+  {
+    "key": "home.stats.tab2.check3",
+    "value": "<i class=\"fa-solid fa-check\"></i>Designed to reduce physical effort",
+    "type": "richtext"
+  },
+  {
+    "key": "home.stats.tab2.btnLabel",
+    "value": "Discover More",
+    "type": "text"
+  },
+  {
+    "key": "home.process.step1.title",
+    "value": "Share Your Requirement",
+    "type": "text"
+  },
+  {
+    "key": "home.process.step1.body",
+    "value": "Tell us your loads, lift heights and floor conditions.",
+    "type": "text"
+  },
+  {
+    "key": "home.process.step2.title",
+    "value": "Get The Right Match",
+    "type": "text"
+  },
+  {
+    "key": "home.process.step2.body",
+    "value": "We recommend the equipment that fits your operation.",
+    "type": "text"
+  },
+  {
+    "key": "home.process.step3.title",
+    "value": "Order And Build",
+    "type": "text"
+  },
+  {
+    "key": "home.process.step3.body",
+    "value": "Your machine is assembled and checked before dispatch.",
+    "type": "text"
+  },
+  {
+    "key": "home.process.step4.title",
+    "value": "Delivered To Site",
+    "type": "text"
+  },
+  {
+    "key": "home.process.step4.body",
+    "value": "Equipment arrives ready to work from day one.",
+    "type": "text"
+  },
+  {
+    "key": "home.cta.promo1.title",
+    "value": "Pallet Trucks",
+    "type": "text"
+  },
+  {
+    "key": "home.cta.promo1.body",
+    "value": "Manual pallet trucks in multiple capacity options.",
+    "type": "text"
+  },
+  {
+    "key": "home.cta.promo2.title",
+    "value": "Stackers",
+    "type": "text"
+  },
+  {
+    "key": "home.cta.promo2.body",
+    "value": "Manual, semi-electric and full-electric stacker range.",
+    "type": "text"
+  },
+  {
+    "key": "home.cta.promo3.title",
+    "value": "Electric Hoists",
+    "type": "text"
+  },
+  {
+    "key": "home.cta.promo3.body",
+    "value": "Wire-rope hoists with hook and pendant control.",
+    "type": "text"
+  },
+  {
+    "key": "home.team.eyebrow",
+    "value": "The People Behind The Machines<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "home.team.title",
+    "value": "Meet The <span class=\"hl\">Makers</span><br>Behind StackNord!",
+    "type": "richtext"
+  },
+  {
+    "key": "home.team.subtitle",
+    "value": "The team that designs, builds and <br>stands behind every machine.",
+    "type": "richtext"
+  },
+  {
+    "key": "home.blog.viewAllLabel",
+    "value": "View All Insights",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.companyTitle",
+    "value": "Company",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.touchTitle",
+    "value": "Get In Touch",
+    "type": "text"
+  },
+  {
+    "key": "about.about.badge",
+    "value": "Since 1995",
+    "type": "text"
+  },
+  {
+    "key": "about.about.promo1Title",
+    "value": "Rugged and Precise",
+    "type": "text"
+  },
+  {
+    "key": "about.about.promo1Body",
+    "value": "Tough steel construction paired with handling you can place to the centimetre.",
+    "type": "text"
+  },
+  {
+    "key": "about.about.promo2Title",
+    "value": "Safety First",
+    "type": "text"
+  },
+  {
+    "key": "about.about.promo2Body",
+    "value": "Every machine is designed to protect the person operating it.",
+    "type": "text"
+  },
+  {
+    "key": "about.about.check1",
+    "value": "<i class=\"fa-solid fa-check\"></i>Rugged builds tested for daily industrial use",
+    "type": "richtext"
+  },
+  {
+    "key": "about.about.check2",
+    "value": "<i class=\"fa-solid fa-check\"></i>Manual, semi-electric and full-electric options",
+    "type": "richtext"
+  },
+  {
+    "key": "about.about.check3",
+    "value": "<i class=\"fa-solid fa-check\"></i>After-sales support and genuine spare parts",
+    "type": "richtext"
+  },
+  {
+    "key": "about.about.moreLabel",
+    "value": "More About Us",
+    "type": "text"
+  },
+  {
+    "key": "about.about.callLabel",
+    "value": "Have Any Questions? <span>+1840 8415 2569</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "about.marquee.item1",
+    "value": "Material handling equipment",
+    "type": "text"
+  },
+  {
+    "key": "about.marquee.item2",
+    "value": "Built for heavy daily use",
+    "type": "text"
+  },
+  {
+    "key": "about.marquee.item3",
+    "value": "Pallet trucks, stackers and hoists",
+    "type": "text"
+  },
+  {
+    "key": "about.marquee.item4",
+    "value": "Serving every industry",
+    "type": "text"
+  },
+  {
+    "key": "about.ctaPromo.item1Title",
+    "value": "Pallet Trucks",
+    "type": "text"
+  },
+  {
+    "key": "about.ctaPromo.item1Body",
+    "value": "Manual pallet trucks in 2500 kg and 3000 kg capacities.",
+    "type": "text"
+  },
+  {
+    "key": "about.ctaPromo.item2Title",
+    "value": "Stackers",
+    "type": "text"
+  },
+  {
+    "key": "about.ctaPromo.item2Body",
+    "value": "Manual, semi-electric and full-electric walkie stackers.",
+    "type": "text"
+  },
+  {
+    "key": "about.ctaPromo.item3Title",
+    "value": "Hoists",
+    "type": "text"
+  },
+  {
+    "key": "about.ctaPromo.item3Body",
+    "value": "Electric wire-rope hoists with pendant control.",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.contactTitle",
+    "value": "Get In Touch",
+    "type": "text"
+  },
+  {
+    "key": "about.about.moreHref",
+    "value": "/about",
+    "type": "url"
+  },
+  {
+    "key": "blog-details.header.eyebrow",
+    "value": "Blog Details",
+    "type": "text"
+  },
+  {
+    "key": "blog-details.header.subtitle",
+    "value": "Practical reads on material handling — choosing equipment, <br>safer lifting and getting more from every shift.",
+    "type": "richtext"
+  },
+  {
+    "key": "post.body2",
+    "value": "Manual stackers are the simplest place to start. There is no battery to charge and almost nothing to maintain — a solid choice for smaller stores, workshops and farms where the pace is steady rather than relentless. Operators pump the load up by hand, which is fine for occasional lifts but tiring when repeated all day.",
+    "type": "text"
+  },
+  {
+    "key": "post.quote",
+    "value": "<i class=\"fa-sharp fa-regular fa-quote-right\"></i>\n                            The right machine doesn't just move the load — it <br>changes how the whole day feels…<span>StackNord Team</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "post.body3",
+    "value": "Semi-electric stackers split the difference: the battery powers the lift while the operator still steers and moves the machine. That removes the hardest part of the job — the pumping — without the cost of a fully powered unit. For many growing operations this is the sweet spot between budget and relief.",
+    "type": "text"
+  },
+  {
+    "key": "post.heading1",
+    "value": "Match the Machine to the Shift:",
+    "type": "text"
+  },
+  {
+    "key": "post.body4",
+    "value": "Full-electric walkie stackers power both drive and lift from the battery, controlled from a tiller head. When pallets move all day, every day, this is the machine that keeps the pace up and the strain down. Whichever you choose, the goal is the same: the machine does the heavy part, and your people finish the day with energy left over.",
+    "type": "text"
+  },
+  {
+    "key": "post.authorBio",
+    "value": "Part of the StackNord team, writing about material handling equipment and safer ways to move heavy loads.",
+    "type": "text"
+  },
+  {
+    "key": "blog-details.comments.title",
+    "value": "Post Comments",
+    "type": "text"
+  },
+  {
+    "key": "blog-details.commentForm.title",
+    "value": "Leave a Comment",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.col1Title",
+    "value": "Company",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.col2Title",
+    "value": "Get In Touch",
+    "type": "text"
+  },
+  {
+    "key": "blog-grid.header.eyebrow",
+    "value": "Blog Grid",
+    "type": "text"
+  },
+  {
+    "key": "blog-grid.header.title",
+    "value": "News and <span>Insights</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "blog-grid.header.text",
+    "value": "Practical reads on material handling — choosing equipment,\n            <br>safer lifting and getting more from every shift.",
+    "type": "richtext"
+  },
+  {
+    "key": "blog-grid.sidebar.categoriesTitle",
+    "value": "Categories",
+    "type": "text"
+  },
+  {
+    "key": "blog-grid.sidebar.recentTitle",
+    "value": "Recent Articles",
+    "type": "text"
+  },
+  {
+    "key": "blog-grid.sidebar.tagsTitle",
+    "value": "Tags",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.getInTouchTitle",
+    "value": "Get In Touch",
+    "type": "text"
+  },
+  {
+    "key": "company.company.certBadge",
+    "value": "100% <span>Trusted Manufacturer</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.company.check1",
+    "value": "<i class=\"fa-solid fa-check\"></i>Rugged steel construction, built to last",
+    "type": "richtext"
+  },
+  {
+    "key": "company.company.check2",
+    "value": "<i class=\"fa-solid fa-check\"></i>Manual to full-electric — a machine for every budget",
+    "type": "richtext"
+  },
+  {
+    "key": "company.company.check3",
+    "value": "<i class=\"fa-solid fa-check\"></i>Operator safety designed into every product",
+    "type": "richtext"
+  },
+  {
+    "key": "company.company.check4",
+    "value": "<i class=\"fa-solid fa-check\"></i>After-sales support and genuine spare parts",
+    "type": "richtext"
+  },
+  {
+    "key": "company.company.aboutBtn",
+    "value": "More About Us",
+    "type": "text"
+  },
+  {
+    "key": "company.company.callLabel",
+    "value": "Have Any Questions? <span>+1840 8415 2569</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "company.marquee.item1",
+    "value": "Material handling equipment",
+    "type": "text"
+  },
+  {
+    "key": "company.marquee.item2",
+    "value": "Built for heavy daily use",
+    "type": "text"
+  },
+  {
+    "key": "company.marquee.item3",
+    "value": "Pallet trucks, stackers and hoists",
+    "type": "text"
+  },
+  {
+    "key": "company.marquee.item4",
+    "value": "Serving every industry",
+    "type": "text"
+  },
+  {
+    "key": "company.skill.skill1Label",
+    "value": "Build Quality",
+    "type": "text"
+  },
+  {
+    "key": "company.skill.skill1Value",
+    "value": "85%",
+    "type": "text"
+  },
+  {
+    "key": "company.skill.skill2Label",
+    "value": "After-Sales Support",
+    "type": "text"
+  },
+  {
+    "key": "company.skill.skill2Value",
+    "value": "75%",
+    "type": "text"
+  },
+  {
+    "key": "company.skill.quoteBtn",
+    "value": "Request a Quote",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.linksTitle",
+    "value": "Company",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.recent1Title",
+    "value": "Choosing Between Manual and Electric Stackers",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.recent1Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.recent2Title",
+    "value": "How Pallet Trucks Cut Manual Strain in Warehouses",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.recent2Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.recent3Title",
+    "value": "Wire-Rope Hoists: Where They Fit on Your Floor",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.recent3Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.recent4Title",
+    "value": "Maintenance Habits That Extend Equipment Life",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.recent4Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "faq.sidebar.recent1Img",
+    "value": "/media/blog-choose.webp",
+    "type": "image"
+  },
+  {
+    "key": "faq.sidebar.recent2Img",
+    "value": "/media/blog-dock.webp",
+    "type": "image"
+  },
+  {
+    "key": "faq.sidebar.recent3Img",
+    "value": "/media/blog-safety.webp",
+    "type": "image"
+  },
+  {
+    "key": "faq.sidebar.recent4Img",
+    "value": "/media/ctx-hoist.webp",
+    "type": "image"
+  },
+  {
+    "key": "project.eyebrow",
+    "value": "Project Details",
+    "type": "text"
+  },
+  {
+    "key": "project.subtitle",
+    "value": "A closer look at the build, capacity and everyday <br>performance of this StackNord machine.",
+    "type": "richtext"
+  },
+  {
+    "key": "project.heading1",
+    "value": "Built For The Daily Grind:",
+    "type": "text"
+  },
+  {
+    "key": "project.feature1",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Rugged steel frame for daily industrial use",
+    "type": "richtext"
+  },
+  {
+    "key": "project.feature2",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Smooth, precise load positioning",
+    "type": "richtext"
+  },
+  {
+    "key": "project.feature3",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Operator-first safety design",
+    "type": "richtext"
+  },
+  {
+    "key": "project.feature4",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Simple, low-cost maintenance",
+    "type": "richtext"
+  },
+  {
+    "key": "project.feature5",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Multiple capacity options across the range",
+    "type": "richtext"
+  },
+  {
+    "key": "project.feature6",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Comfortable controls for full shifts",
+    "type": "richtext"
+  },
+  {
+    "key": "project.feature7",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Works in tight aisles and busy floors",
+    "type": "richtext"
+  },
+  {
+    "key": "project.feature8",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Genuine spare parts and after-sales support",
+    "type": "richtext"
+  },
+  {
+    "key": "project.body2",
+    "value": "Every contact point is chosen for long service life — from the wheels that keep rolling on rough concrete to the controls that stay comfortable through a full shift. Maintenance is deliberately simple, so the machine spends its time working, not waiting for parts.",
+    "type": "text"
+  },
+  {
+    "key": "project.heading2",
+    "value": "Solution And Results:",
+    "type": "text"
+  },
+  {
+    "key": "project.body3",
+    "value": "Multiple capacity options are available across the range, so you can match the machine to the loads you actually move. Talk to our team and we'll help you pick the right fit for your floor.",
+    "type": "text"
+  },
+  {
+    "key": "project.sidebarTitle",
+    "value": "Project Details",
+    "type": "text"
+  },
+  {
+    "key": "project.clientLabel",
+    "value": "Client Name:",
+    "type": "text"
+  },
+  {
+    "key": "project.clientName",
+    "value": "Fiorella Ibáñez",
+    "type": "text"
+  },
+  {
+    "key": "project.categoryLabel",
+    "value": "Categories:",
+    "type": "text"
+  },
+  {
+    "key": "project.costLabel",
+    "value": "Project Cost:",
+    "type": "text"
+  },
+  {
+    "key": "project.cost",
+    "value": "450000 USD",
+    "type": "text"
+  },
+  {
+    "key": "project.handoverLabel",
+    "value": "Handover:",
+    "type": "text"
+  },
+  {
+    "key": "project.handover",
+    "value": "Jan 10, 2025",
+    "type": "text"
+  },
+  {
+    "key": "project.categoriesTitle",
+    "value": "Categories",
+    "type": "text"
+  },
+  {
+    "key": "projects.promo.title1",
+    "value": "Pallet Trucks",
+    "type": "text"
+  },
+  {
+    "key": "projects.promo.text1",
+    "value": "Manual pallet trucks in 2500 kg and 3000 kg capacities.",
+    "type": "text"
+  },
+  {
+    "key": "projects.promo.title2",
+    "value": "Stackers",
+    "type": "text"
+  },
+  {
+    "key": "projects.promo.text2",
+    "value": "Manual, semi-electric and full-electric walkie stackers.",
+    "type": "text"
+  },
+  {
+    "key": "projects.promo.title3",
+    "value": "Hoists",
+    "type": "text"
+  },
+  {
+    "key": "projects.promo.text3",
+    "value": "Electric wire-rope hoists with pendant control.",
+    "type": "text"
+  },
+  {
+    "key": "service.header.eyebrow",
+    "value": "Service Details",
+    "type": "text"
+  },
+  {
+    "key": "service.header.subtitle",
+    "value": "Details, features and everyday performance of\n            <br>StackNord material handling equipment.",
+    "type": "richtext"
+  },
+  {
+    "key": "service.body.heading1",
+    "value": "Built For The Daily Grind:",
+    "type": "text"
+  },
+  {
+    "key": "service.features.item1",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Rugged steel frame for daily industrial use",
+    "type": "richtext"
+  },
+  {
+    "key": "service.features.item2",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Smooth, precise load positioning",
+    "type": "richtext"
+  },
+  {
+    "key": "service.features.item3",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Operator-first safety design",
+    "type": "richtext"
+  },
+  {
+    "key": "service.features.item4",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Simple, low-cost maintenance",
+    "type": "richtext"
+  },
+  {
+    "key": "service.features.item5",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Multiple capacity options across the range",
+    "type": "richtext"
+  },
+  {
+    "key": "service.features.item6",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Comfortable controls for full shifts",
+    "type": "richtext"
+  },
+  {
+    "key": "service.features.item7",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Works in tight aisles and busy floors",
+    "type": "richtext"
+  },
+  {
+    "key": "service.features.item8",
+    "value": "<i class=\"fa-solid fa-thumbs-up\"></i>Genuine spare parts and after-sales support",
+    "type": "richtext"
+  },
+  {
+    "key": "service.body.para2",
+    "value": "Every contact point is chosen for long service life — wheels that keep rolling on rough concrete, controls that stay comfortable through a full shift, and frames that shrug off daily knocks. Maintenance is deliberately simple, so the machine spends its time working rather than waiting for parts.",
+    "type": "text"
+  },
+  {
+    "key": "service.body.heading2",
+    "value": "What You Get:",
+    "type": "text"
+  },
+  {
+    "key": "service.body.para3",
+    "value": "Multiple capacity options are available across the range, so you can match the machine to the loads you actually move. Not sure which fits? Tell our team about your operation and we'll recommend the right unit.",
+    "type": "text"
+  },
+  {
+    "key": "service.sidebar.categoriesTitle",
+    "value": "Categories",
+    "type": "text"
+  },
+  {
+    "key": "service.sidebar.recentTitle",
+    "value": "Recent Articles",
+    "type": "text"
+  },
+  {
+    "key": "service.sidebar.tagsTitle",
+    "value": "Tags",
+    "type": "text"
+  },
+  {
+    "key": "team-details.header.text",
+    "value": "Meet the people who design, build and support <br>StackNord material handling equipment.",
+    "type": "richtext"
+  },
+  {
+    "key": "team-details.thumb.badge",
+    "value": "100% <span>Trusted Manufacturer</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "team-details.about.eyebrow",
+    "value": "Team Details<span class=\"sh-underline\"><img class=\"sh-truck\" src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "team-details.about.title",
+    "value": "Personal Experience And <br>Overall <span class=\"hl\">Biography!</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "team-details.joinForm.eyebrow",
+    "value": "Send Us Mail<span class=\"sh-underline\"><img src=\"/assets/img/truck.svg\" alt=\"truck\"></span>",
+    "type": "richtext"
+  },
+  {
+    "key": "team-details.joinForm.title",
+    "value": "Feel free to <span>write</span>",
+    "type": "richtext"
+  },
+  {
+    "key": "team-details.joinForm.text",
+    "value": "Have a question about our equipment or want to work with us? Drop us a line.",
+    "type": "text"
+  },
+  {
+    "key": "team-details.joinForm.submitLabel",
+    "value": "Send Message",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.linkAbout",
+    "value": "About Us",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.linkCompany",
+    "value": "Company",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.linkNews",
+    "value": "Recent News",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.linkFaqs",
+    "value": "Help &amp; Faqs",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.linkContact",
+    "value": "Contact",
+    "type": "text"
+  },
+  {
+    "key": "testimonials.promo1.title",
+    "value": "Pallet Trucks",
+    "type": "text"
+  },
+  {
+    "key": "testimonials.promo1.text",
+    "value": "Manual pallet trucks in 2500 kg and 3000 kg capacities.",
+    "type": "text"
+  },
+  {
+    "key": "testimonials.promo2.title",
+    "value": "Stackers",
+    "type": "text"
+  },
+  {
+    "key": "testimonials.promo2.text",
+    "value": "Manual, semi-electric and full-electric walkie stackers.",
+    "type": "text"
+  },
+  {
+    "key": "testimonials.promo3.title",
+    "value": "Hoists",
+    "type": "text"
+  },
+  {
+    "key": "testimonials.promo3.text",
+    "value": "Electric wire-rope hoists with pendant control.",
+    "type": "text"
+  },
+  {
+    "key": "home.deco.underline",
+    "value": "/assets/img/truck.svg",
+    "type": "image"
+  },
+  {
+    "key": "home.deco.bgHalf",
+    "value": "/media/1785312999401-3-A-.jpg",
+    "type": "image"
+  },
+  {
+    "key": "home.icon.1",
+    "value": "logis logis-package-1",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.2",
+    "value": "logis logis-truck-3",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.3",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.4",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.5",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.6",
+    "value": "fa-light fa-phone",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.7",
+    "value": "logis logis-map-1",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.8",
+    "value": "logis logis-fragile-1",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.9",
+    "value": "logis logis-employee",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.10",
+    "value": "logis logis-crane",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.11",
+    "value": "logis logis-crane",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.12",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.13",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.14",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.15",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.16",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.17",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.18",
+    "value": "logis logis-package",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.19",
+    "value": "logis logis-package-1",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.20",
+    "value": "logis logis-truck-2",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.21",
+    "value": "logis logis-loader",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.22",
+    "value": "logis logis-forklift",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.23",
+    "value": "logis logis-loader",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.24",
+    "value": "logis logis-crane",
+    "type": "icon"
+  },
+  {
+    "key": "home.icon.25",
+    "value": "fa-light fa-phone",
+    "type": "icon"
+  },
+  {
+    "key": "about.deco.underline",
+    "value": "/assets/img/truck.svg",
+    "type": "image"
+  },
+  {
+    "key": "about.icon.1",
+    "value": "logis logis-crane",
+    "type": "icon"
+  },
+  {
+    "key": "about.icon.2",
+    "value": "logis logis-crane",
+    "type": "icon"
+  },
+  {
+    "key": "about.icon.3",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "about.icon.4",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "about.icon.5",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "about.icon.6",
+    "value": "fa-light fa-phone",
+    "type": "icon"
+  },
+  {
+    "key": "about.icon.7",
+    "value": "fa-light fa-phone",
+    "type": "icon"
+  },
+  {
+    "key": "about.icon.8",
+    "value": "logis logis-truck-3",
+    "type": "icon"
+  },
+  {
+    "key": "about.icon.9",
+    "value": "logis logis-loader",
+    "type": "icon"
+  },
+  {
+    "key": "about.icon.10",
+    "value": "logis logis-crane",
+    "type": "icon"
+  },
+  {
+    "key": "company.deco.underline",
+    "value": "/assets/img/truck.svg",
+    "type": "image"
+  },
+  {
+    "key": "company.icon.1",
+    "value": "logis logis-worldwide",
+    "type": "icon"
+  },
+  {
+    "key": "company.icon.2",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "company.icon.3",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "company.icon.4",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "company.icon.5",
+    "value": "fa-solid fa-check",
+    "type": "icon"
+  },
+  {
+    "key": "company.icon.6",
+    "value": "fa-light fa-phone",
+    "type": "icon"
+  },
+  {
+    "key": "company.icon.7",
+    "value": "fa-light fa-phone",
+    "type": "icon"
+  },
+  {
+    "key": "contact.deco.underline",
+    "value": "/assets/img/truck.svg",
+    "type": "image"
+  },
+  {
+    "key": "contact.icon.1",
+    "value": "fa-light fa-phone-volume",
+    "type": "icon"
+  },
+  {
+    "key": "contact.icon.2",
+    "value": "fa-light fa-envelope-open-text",
+    "type": "icon"
+  },
+  {
+    "key": "contact.icon.3",
+    "value": "fa-light fa-location-dot",
+    "type": "icon"
+  },
+  {
+    "key": "projects.deco.underline",
+    "value": "/assets/img/truck.svg",
+    "type": "image"
+  },
+  {
+    "key": "projects.icon.1",
+    "value": "logis logis-truck-3",
+    "type": "icon"
+  },
+  {
+    "key": "projects.icon.2",
+    "value": "logis logis-loader",
+    "type": "icon"
+  },
+  {
+    "key": "projects.icon.3",
+    "value": "logis logis-crane",
+    "type": "icon"
+  },
+  {
+    "key": "team-details.deco.underline",
+    "value": "/assets/img/truck.svg",
+    "type": "image"
+  },
+  {
+    "key": "team-details.icon.1",
+    "value": "logis logis-worldwide",
+    "type": "icon"
+  },
+  {
+    "key": "testimonials.deco.underline",
+    "value": "/assets/img/truck.svg",
+    "type": "image"
+  },
+  {
+    "key": "testimonials.icon.1",
+    "value": "logis logis-truck-3",
+    "type": "icon"
+  },
+  {
+    "key": "testimonials.icon.2",
+    "value": "logis logis-loader",
+    "type": "icon"
+  },
+  {
+    "key": "testimonials.icon.3",
+    "value": "logis logis-crane",
+    "type": "icon"
+  },
+  {
+    "key": "post.comments.avatar1",
+    "value": "/assets/img/comment-1.jpg",
+    "type": "image"
+  },
+  {
+    "key": "post.comments.avatar2",
+    "value": "/assets/img/comment-2.jpg",
+    "type": "image"
+  },
+  {
+    "key": "post.comments.avatar3",
+    "value": "/assets/img/comment-3.jpg",
+    "type": "image"
+  },
+  {
+    "key": "blog.sidebar.recent1Img",
+    "value": "/media/blog-choose.webp",
+    "type": "image"
+  },
+  {
+    "key": "blog.sidebar.recent2Img",
+    "value": "/media/blog-dock.webp",
+    "type": "image"
+  },
+  {
+    "key": "blog.sidebar.recent3Img",
+    "value": "/media/blog-safety.webp",
+    "type": "image"
+  },
+  {
+    "key": "blog.sidebar.recent4Img",
+    "value": "/media/ctx-hoist.webp",
+    "type": "image"
+  },
+  {
+    "key": "service.sidebar.recent1Img",
+    "value": "/media/blog-choose.webp",
+    "type": "image"
+  },
+  {
+    "key": "service.sidebar.recent2Img",
+    "value": "/media/blog-dock.webp",
+    "type": "image"
+  },
+  {
+    "key": "service.sidebar.recent3Img",
+    "value": "/media/blog-safety.webp",
+    "type": "image"
+  },
+  {
+    "key": "service.sidebar.recent4Img",
+    "value": "/media/ctx-hoist.webp",
+    "type": "image"
+  },
+  {
+    "key": "hide.home.deco.sliderBadge",
+    "value": "1",
+    "type": "text"
+  },
+  {
+    "key": "hide.home.deco.containerImg",
+    "value": "1",
+    "type": "text"
+  },
+  {
+    "key": "global.footer.mailLabel",
+    "value": "Mail Us:",
+    "type": "text"
+  },
+  {
+    "key": "blog.sidebar.recent1Title",
+    "value": "<a href=\"/blog\"\n                        >Choosing Between Manual and Electric Stackers</a>",
+    "type": "richtext"
+  },
+  {
+    "key": "blog.sidebar.recent1Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "blog.sidebar.recent2Title",
+    "value": "<a href=\"/blog\"\n                        >How Pallet Trucks Cut Manual Strain in Warehouses</a>",
+    "type": "richtext"
+  },
+  {
+    "key": "blog.sidebar.recent2Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "blog.sidebar.recent3Title",
+    "value": "<a href=\"/blog\"\n                        >Wire-Rope Hoists: Where They Fit on Your Floor</a>",
+    "type": "richtext"
+  },
+  {
+    "key": "blog.sidebar.recent3Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "blog.sidebar.recent4Title",
+    "value": "<a href=\"/blog\"\n                        >Maintenance Habits That Extend Equipment Life</a>",
+    "type": "richtext"
+  },
+  {
+    "key": "blog.sidebar.recent4Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "service.sidebar.recent1Title",
+    "value": "<a href=\"/blog\"\n                        >Choosing Between Manual and Electric Stackers</a>",
+    "type": "richtext"
+  },
+  {
+    "key": "service.sidebar.recent1Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "service.sidebar.recent2Title",
+    "value": "<a href=\"/blog\"\n                        >How Pallet Trucks Cut Manual Strain in Warehouses</a>",
+    "type": "richtext"
+  },
+  {
+    "key": "service.sidebar.recent2Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "service.sidebar.recent3Title",
+    "value": "<a href=\"/blog\"\n                        >Wire-Rope Hoists: Where They Fit on Your Floor</a>",
+    "type": "richtext"
+  },
+  {
+    "key": "service.sidebar.recent3Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "service.sidebar.recent4Title",
+    "value": "<a href=\"/blog\"\n                        >Maintenance Habits That Extend Equipment Life</a>",
+    "type": "richtext"
+  },
+  {
+    "key": "service.sidebar.recent4Date",
+    "value": "Jan 10 2025",
+    "type": "text"
+  },
+  {
+    "key": "contact.map",
+    "value": "https://maps.google.com/maps?q=zundal%20circle%20ahmedabad&z=15&output=embed",
+    "type": "text"
+  },
+  {
+    "key": "global.cta.person",
+    "value": "/media/1784554619950-4.png",
+    "type": "text"
+  },
+  {
+    "key": "hide.global.cta.person",
+    "value": "1",
+    "type": "text"
+  },
+  {
+    "key": "home.deco.sliderTruck2",
+    "value": "/media/1785315573670-1...jpg",
+    "type": "text"
+  },
+  {
+    "key": "home.deco.sliderTruck3",
+    "value": "/media/1785316134003-1....jpg",
+    "type": "text"
+  }
+]

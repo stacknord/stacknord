@@ -291,7 +291,7 @@ describe("team member detail /team/:slug", () => {
     await insertItem("team_members", "no-skills", null, { name: "No Skills" });
     const res = await SELF.fetch("https://x.com/team/no-skills");
     const body = await res.text();
-    expect(body).toContain("Real Time Tracking"); // theme's own demo skill bar text
+    expect(body).toContain("Build Quality"); // theme's own demo skill bar text
   });
 
   it("returns 404 for a draft member (not published)", async () => {

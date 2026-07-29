@@ -6,3 +6,5 @@ dist/
 .env
 .env*
 assets/genimg/*.png
+seed/media/
+

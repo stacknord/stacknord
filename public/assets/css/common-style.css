@@ -2176,6 +2176,7 @@ blockquote span {
    - .truck-2 : yellow StackNord stacker w/ operator, faces right (running-anim-left, L->R)
    - .truck-3 : blue StackNord stacker w/ operator, faces left   (running-anim, R->L)   */
 .running-truck .truck {
+  display: none !important;
   background-image: url(/media/flat-pallet-truck.webp?v=2) !important;
   width: 120px !important;
   height: 76px !important;

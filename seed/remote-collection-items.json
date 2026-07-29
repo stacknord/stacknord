@@ -1,0 +1,362 @@
+[
+  {
+    "id": 10,
+    "collection": "team_members",
+    "slug": "phillip-hancock",
+    "sort_order": 0,
+    "image": "/assets/img/team-1.jpg",
+    "data": "{\"name\":\"Phillip Hancock\",\"position\":\"Operations Manager\",\"facebook\":\"#\",\"twitter\":\"#\",\"instagram\":\"#\",\"tiktok\":\"#\"}",
+    "status": "published"
+  },
+  {
+    "id": 18,
+    "collection": "sponsors",
+    "slug": "sponsor-01",
+    "sort_order": 0,
+    "image": "/assets/img/sponsor-01.png",
+    "data": "{\"href\":\"#\"}",
+    "status": "published"
+  },
+  {
+    "id": 28,
+    "collection": "branches",
+    "slug": "germany",
+    "sort_order": 0,
+    "image": "",
+    "data": "{\"country\":\"Ahmedabad\",\"address\":\"Head Office — Zundal Circle, Ahmedabad, Gujarat\"}",
+    "status": "published"
+  },
+  {
+    "id": 60,
+    "collection": "social_posts",
+    "slug": null,
+    "sort_order": 0,
+    "image": null,
+    "data": "{\"url\":\"https://www.instagram.com/p/DbM8y1Io9TN/?igsh=czBwaWtpZ2tqZGl5\"}",
+    "status": "published"
+  },
+  {
+    "id": 61,
+    "collection": "social_posts",
+    "slug": null,
+    "sort_order": 0,
+    "image": null,
+    "data": "{\"url\":\"https://www.instagram.com/p/DbUsk3KGKmk/?igsh=Zzc1aHdpamplMmJk\"}",
+    "status": "published"
+  },
+  {
+    "id": 62,
+    "collection": "social_posts",
+    "slug": null,
+    "sort_order": 0,
+    "image": null,
+    "data": "{\"url\":\"https://www.instagram.com/p/DbXLMDGCE_o/?igsh=N25tY2JsYW1yY3d2\"}",
+    "status": "published"
+  },
+  {
+    "id": 1,
+    "collection": "services",
+    "slug": "manual-pallet-truck",
+    "sort_order": 1,
+    "image": "/media/1784722190571-_DSC4294.png",
+    "data": "{\"title\":\"Manual Pallet Truck\",\"body\":\"Move loaded pallets without the strain. Rated for 2.5 tons, with smooth-rolling nylon wheels and a pump handle built for all-day shifts.\",\"icon\":\"logis logis-truck-2\",\"readMoreLabel\":\"Check Details\",\"category\":\"Pallet Trucks\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-PT-2500\",\"SN-PT-3000\"],\"rows\":[[\"Capacity\",\"kg\",\"2500\",\"3000\"],[\"Minimum fork height\",\"mm\",\"80\",\"80\"],[\"Maximum fork height\",\"mm\",\"200\",\"200\"],[\"Lift\",\"mm\",\"115\",\"115\"],[\"Fork length\",\"mm\",\"1200\",\"1200\"],[\"Inside width\",\"mm\",\"230\",\"230\"],[\"Outer width\",\"mm\",\"550\",\"550\"],[\"Single fork weight\",\"mm\",\"160\",\"160\"],[\"Load wheel (single)\",\"mm\",\"80*70\",\"80*70\"],[\"Steering wheel\",\"mm\",\"200*50\",\"200*50\"],[\"Wheel type\",\"\",\"Nylon\",\"Nylon\"]]},\"gallery\":[\"/assets/img/products/manual-pallet-truck-1.webp\",\"/assets/img/products/manual-pallet-truck-2.webp\",\"/assets/img/products/manual-pallet-truck-3.webp\",\"/assets/img/products/manual-pallet-truck-4.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 11,
+    "collection": "team_members",
+    "slug": "ronald-hedges",
+    "sort_order": 1,
+    "image": "/assets/img/team-2.jpg",
+    "data": "{\"name\":\"Ronald Hedges\",\"position\":\"Sales Engineer\",\"facebook\":\"#\",\"twitter\":\"#\",\"instagram\":\"#\",\"tiktok\":\"#\"}",
+    "status": "published"
+  },
+  {
+    "id": 14,
+    "collection": "testimonials",
+    "slug": "warehouse-manager",
+    "sort_order": 1,
+    "image": "/assets/img/team-1.jpg",
+    "data": "{\"name\":\"Rajan Mehta\",\"role\":\"Warehouse Manager\",\"quote\":\"Our pallet trucks get used every single shift and they just keep going. Loads that used to take two people now move with one, and the crew feels it at the end of the day.\",\"rating\":5}",
+    "status": "published"
+  },
+  {
+    "id": 19,
+    "collection": "sponsors",
+    "slug": "sponsor-02",
+    "sort_order": 1,
+    "image": "/assets/img/sponsor-02.png",
+    "data": "{\"href\":\"#\"}",
+    "status": "published"
+  },
+  {
+    "id": 24,
+    "collection": "faq_items",
+    "slug": "what-capacity-options-do-you-offer",
+    "sort_order": 1,
+    "image": null,
+    "data": "{\"question\":\"What capacity options do you offer?\",\"answer\":\"Our range covers multiple capacity classes, from manual pallet trucks rated at 2.5 and 3 tons to stackers that lift up to 2000 kg, plus electric hoists for overhead work. Tell us your typical load and rack height and we will point you to the right machine.\"}",
+    "status": "published"
+  },
+  {
+    "id": 29,
+    "collection": "branches",
+    "slug": "france",
+    "sort_order": 1,
+    "image": "",
+    "data": "{\"country\":\"Mumbai\",\"address\":\"Sales & service across Maharashtra\"}",
+    "status": "published"
+  },
+  {
+    "id": 2,
+    "collection": "services",
+    "slug": "manual-pallet-truck-high-capacity",
+    "sort_order": 2,
+    "image": "/media/1784722352919-_DSC4292-Photoroom_v2.png",
+    "data": "{\"title\":\"Manual Pallet Truck – High Capacity\",\"body\":\"When the loads get heavier, reach for this one. A 3-ton rating keeps bulk pallet movement quick, controlled, and easy on your team.\",\"icon\":\"logis logis-delivery\",\"readMoreLabel\":\"Check Details\",\"category\":\"Pallet Trucks\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-PT-3000B\",\"SN-PT-5000\"],\"rows\":[[\"Capacity\",\"kg\",\"3000\",\"5000\"],[\"Minimum fork height\",\"mm\",\"80\",\"80\"],[\"Maximum fork height\",\"mm\",\"200\",\"200\"],[\"Lift\",\"mm\",\"115\",\"115\"],[\"Fork length\",\"mm\",\"1200\",\"1200\"],[\"Inside width\",\"mm\",\"365\",\"365\"],[\"Outer width\",\"mm\",\"685\",\"685\"],[\"Single fork weight\",\"mm\",\"160\",\"160\"],[\"Load wheel (single)\",\"mm\",\"80*70\",\"80*70\"],[\"Steering wheel\",\"mm\",\"200*50\",\"200*50\"],[\"Wheel type\",\"\",\"Nylon\",\"Nylon\"]]},\"gallery\":[\"/assets/img/products/manual-pallet-truck-high-capacity-1.webp\",\"/assets/img/products/manual-pallet-truck-high-capacity-2.webp\",\"/assets/img/products/manual-pallet-truck-high-capacity-3.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 12,
+    "collection": "team_members",
+    "slug": "matthew-sparks",
+    "sort_order": 2,
+    "image": "/assets/img/team-3.jpg",
+    "data": "{\"name\":\"Matthew Sparks\",\"position\":\"Service Technician\",\"facebook\":\"#\",\"twitter\":\"#\",\"instagram\":\"#\",\"tiktok\":\"#\"}",
+    "status": "published"
+  },
+  {
+    "id": 15,
+    "collection": "testimonials",
+    "slug": "plant-supervisor",
+    "sort_order": 2,
+    "image": "/assets/img/team-2.jpg",
+    "data": "{\"name\":\"Sunil Kapoor\",\"role\":\"Plant Supervisor\",\"quote\":\"The semi-electric stacker took the hardest part of the job off our hands. Lifting to the top rack is now a button press instead of a workout, and stacking errors have dropped.\",\"rating\":5}",
+    "status": "published"
+  },
+  {
+    "id": 20,
+    "collection": "sponsors",
+    "slug": "sponsor-03",
+    "sort_order": 2,
+    "image": "/assets/img/sponsor-03.png",
+    "data": "{\"href\":\"#\"}",
+    "status": "published"
+  },
+  {
+    "id": 25,
+    "collection": "faq_items",
+    "slug": "do-you-supply-spare-parts",
+    "sort_order": 2,
+    "image": null,
+    "data": "{\"question\":\"Do you supply spare parts?\",\"answer\":\"Yes. We stock wheels, seal kits, batteries, and other wear parts for the equipment we sell, so a worn component never keeps a machine parked longer than it has to.\"}",
+    "status": "published"
+  },
+  {
+    "id": 30,
+    "collection": "branches",
+    "slug": "vietnam",
+    "sort_order": 2,
+    "image": "",
+    "data": "{\"country\":\"Delhi NCR\",\"address\":\"Sales & service across North India\"}",
+    "status": "published"
+  },
+  {
+    "id": 13,
+    "collection": "team_members",
+    "slug": "f-lix-thomas",
+    "sort_order": 3,
+    "image": "/assets/img/team-4.jpg",
+    "data": "{\"name\":\"Félix Thomas\",\"position\":\"Product Specialist\",\"facebook\":\"#\",\"twitter\":\"#\",\"instagram\":\"#\",\"tiktok\":\"#\"}",
+    "status": "published"
+  },
+  {
+    "id": 16,
+    "collection": "testimonials",
+    "slug": "stores-incharge",
+    "sort_order": 3,
+    "image": "/assets/img/team-3.jpg",
+    "data": "{\"name\":\"Amit Chauhan\",\"role\":\"Stores In-Charge\",\"quote\":\"Solid build, smooth wheels, no fuss. We ordered one stacker to try, then came back for more. The team answered every question before we ever placed the first order.\",\"rating\":5}",
+    "status": "published"
+  },
+  {
+    "id": 21,
+    "collection": "sponsors",
+    "slug": "sponsor-04",
+    "sort_order": 3,
+    "image": "/assets/img/sponsor-04.png",
+    "data": "{\"href\":\"#\"}",
+    "status": "published"
+  },
+  {
+    "id": 26,
+    "collection": "faq_items",
+    "slug": "do-you-provide-after-sales-service",
+    "sort_order": 3,
+    "image": null,
+    "data": "{\"question\":\"Do you provide after-sales service?\",\"answer\":\"We do. Our technicians handle installation guidance, routine maintenance, and repairs, and we walk your operators through safe use when the equipment arrives.\"}",
+    "status": "published"
+  },
+  {
+    "id": 31,
+    "collection": "branches",
+    "slug": "australia",
+    "sort_order": 3,
+    "image": "",
+    "data": "{\"country\":\"Bengaluru\",\"address\":\"Sales & service across South India\"}",
+    "status": "published"
+  },
+  {
+    "id": 49,
+    "collection": "services",
+    "slug": "full-electric-hand-pallet-truck",
+    "sort_order": 3,
+    "image": "/assets/img/products/full-electric-hand-pallet-truck-1.webp",
+    "data": "{\"title\":\"Full-Electric Hand Pallet Truck\",\"body\":\"Full power, from drive to lift. Rated for 3000 kg on a lithium battery pack, this walking pallet truck raises loads a working 200 mm and steers on a 1200 mm turning radius, tight enough for double-sided pallets in a busy aisle. IP68-rated electronics and a DC controller keep it running in wet or dusty floors without extra care.\",\"icon\":\"logis logis-truck-2\",\"readMoreLabel\":\"Check Details\",\"category\":\"Full-Electric Pallet Trucks\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-EPT-3000\"],\"rows\":[[\"Power type\",\"\",\"Lithium battery\"],[\"Operation type\",\"\",\"Walking\"],[\"Rated capacity\",\"kg\",\"3000\"],[\"Load center\",\"mm\",\"500\"],[\"Lifting height\",\"mm\",\"200\"],[\"Overall dimension L/W/H\",\"mm\",\"1730x700x1325\"],[\"Fork size\",\"mm\",\"1150x155x55\"],[\"Fork width min/max\",\"mm\",\"550/685\"],[\"Minimum ground clearance\",\"mm\",\"85\"],[\"Turning radius\",\"mm\",\"1200\"],[\"Min. right-angle channel width\",\"mm\",\"1560\"],[\"Self-weight (with battery)\",\"kg\",\"195\"],[\"Battery weight\",\"kg\",\"20\"],[\"Wheel type (driving/turning)\",\"\",\"Solid PU\"],[\"Loading wheel size\",\"mm\",\"80x70\"],[\"Driving wheel size\",\"mm\",\"170x53\"],[\"Lifting motor\",\"kw\",\"0.8\"],[\"Battery dimension\",\"mm\",\"159x188x104\"],[\"Battery voltage/capacity\",\"V/Ah\",\"2x24/20\"],[\"Controller\",\"\",\"DC\"],[\"Travel speed, laden/unladen\",\"km/h\",\"3.5/4\"],[\"Lifting speed, laden/unladen\",\"mm/s\",\"4\"],[\"Max climbing ability\",\"%\",\"15\"],[\"Braking\",\"\",\"Electromagnetic induction\"],[\"Driving type\",\"\",\"Electric\"],[\"Steering system\",\"\",\"Manual\"],[\"Noise level\",\"dB\",\"40\"],[\"Waterproof grade\",\"\",\"IP68\"],[\"Driving motor\",\"kw\",\"1.5\"]]},\"gallery\":[\"/assets/img/products/full-electric-hand-pallet-truck-1.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 17,
+    "collection": "testimonials",
+    "slug": "factory-operations-head",
+    "sort_order": 4,
+    "image": "/assets/img/team-4.jpg",
+    "data": "{\"name\":\"Vikram Shah\",\"role\":\"Operations Head\",\"quote\":\"The wire-rope hoist changed how we handle heavy assemblies. One operator on the pendant control does what used to take a whole crew, and it is far safer.\",\"rating\":5}",
+    "status": "published"
+  },
+  {
+    "id": 22,
+    "collection": "sponsors",
+    "slug": "sponsor-05",
+    "sort_order": 4,
+    "image": "/assets/img/sponsor-05.png",
+    "data": "{\"href\":\"#\"}",
+    "status": "published"
+  },
+  {
+    "id": 27,
+    "collection": "faq_items",
+    "slug": "can-i-see-the-equipment-before-buying",
+    "sort_order": 4,
+    "image": null,
+    "data": "{\"question\":\"Can I see the equipment before buying?\",\"answer\":\"Absolutely. We are happy to arrange a demonstration so you can see the machine handle your kind of load before you commit. Contact us and we will set it up.\"}",
+    "status": "published"
+  },
+  {
+    "id": 32,
+    "collection": "branches",
+    "slug": "turkey",
+    "sort_order": 4,
+    "image": "",
+    "data": "{\"country\":\"Kolkata\",\"address\":\"Sales & service across East India\"}",
+    "status": "published"
+  },
+  {
+    "id": 50,
+    "collection": "services",
+    "slug": "semi-electric-hand-pallet-truck",
+    "sort_order": 4,
+    "image": "/media/1785324624872-semi-electric-hand-pallet-truck-1-v2.jpg",
+    "data": "{\"title\":\"Semi-Electric Hand Pallet Truck\",\"body\":\"Lithium-powered lifting for everyday pallet work. Rated for 3000 kg, this walking pallet truck lifts loads 200 mm on a DC-controlled electric pump, with a 1200 mm turning radius for tight aisle work and an IP68 seal that shrugs off wash-down floors.\",\"icon\":\"logis logis-delivery\",\"readMoreLabel\":\"Check Details\",\"category\":\"Semi-Electric Pallet Trucks\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-SPT-3000\"],\"rows\":[[\"Power type\",\"\",\"Lithium battery\"],[\"Operation type\",\"\",\"Walking\"],[\"Rated capacity\",\"kg\",\"3000\"],[\"Load center\",\"mm\",\"500\"],[\"Lifting height\",\"mm\",\"200\"],[\"Overall dimension L/W/H\",\"mm\",\"1730x700x1325\"],[\"Fork size\",\"mm\",\"1150x155x55\"],[\"Fork width min/max\",\"mm\",\"550/685\"],[\"Minimum ground clearance\",\"mm\",\"85\"],[\"Turning radius\",\"mm\",\"1200\"],[\"Min. right-angle channel width\",\"mm\",\"1560\"],[\"Self-weight (with battery)\",\"kg\",\"195\"],[\"Battery weight\",\"kg\",\"20\"],[\"Wheel type (driving/turning)\",\"\",\"Solid PU\"],[\"Driving wheel size\",\"mm\",\"170x53\"],[\"Driving motor\",\"kw\",\"1.5\"],[\"Lifting motor\",\"kw\",\"0.8\"],[\"Battery dimension\",\"mm\",\"159x188x104\"],[\"Battery voltage/capacity\",\"V/Ah\",\"2x24/20\"],[\"Controller\",\"\",\"DC\"],[\"Travel speed, laden/unladen\",\"km/h\",\"3.5/4\"],[\"Lifting speed, laden/unladen\",\"mm/s\",\"4\"],[\"Max climbing ability\",\"%\",\"15\"],[\"Braking\",\"\",\"Electromagnetic induction\"],[\"Driving type\",\"\",\"Electric\"],[\"Steering system\",\"\",\"Manual\"],[\"Noise level\",\"dB\",\"40\"],[\"Waterproof grade\",\"\",\"IP68\"]]},\"gallery\":[\"/assets/img/products/semi-electric-hand-pallet-truck-1.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 3,
+    "collection": "services",
+    "slug": "manual-stacker",
+    "sort_order": 5,
+    "image": "/media/1785324705179-manual-stacker-1.jpg",
+    "data": "{\"title\":\"Manual Stacker\",\"body\":\"Lift and stack up to 1000 kg with a hand-operated unit that needs no power supply. The mesh backrest keeps tall loads steady on the way up.\",\"icon\":\"logis logis-forklift\",\"readMoreLabel\":\"Check Details\",\"category\":\"Manual Stackers\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-MS-1610\"],\"rows\":[[\"Rated hoisting mass\",\"kg\",\"1000\"],[\"Center of load\",\"mm\",\"600\"],[\"Maximum lift height\",\"mm\",\"1600\"],[\"Minimum fork height\",\"mm\",\"90\"],[\"Fork length\",\"mm\",\"1150\"],[\"Maximum fork width\",\"mm\",\"560\"],[\"Lifting speed (loaded)\",\"mm/time\",\">16\"],[\"Lowering speed\",\"\",\"Controllable\"],[\"Overall length\",\"mm\",\"1650\"],[\"Overall width\",\"mm\",\"680\"],[\"Overall height\",\"mm\",\"2012\"],[\"Front wheel diameter\",\"mm\",\"78\"],[\"Rear wheel diameter\",\"mm\",\"180\"],[\"Ground clearance\",\"mm\",\"25-30\"],[\"Turning radius\",\"mm\",\"1540\"],[\"Dead weight\",\"kg\",\"190\"]]},\"gallery\":[\"/assets/img/products/manual-stacker-1.webp\",\"/assets/img/products/manual-stacker-2.webp\",\"/assets/img/products/manual-stacker-3.webp\",\"/assets/img/products/manual-stacker-4.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 23,
+    "collection": "sponsors",
+    "slug": "sponsor-06",
+    "sort_order": 5,
+    "image": "/assets/img/sponsor-06.png",
+    "data": "{\"href\":\"#\"}",
+    "status": "published"
+  },
+  {
+    "id": 37,
+    "collection": "faq_items",
+    "slug": "how-long-does-delivery-take",
+    "sort_order": 5,
+    "image": null,
+    "data": "{\"question\":\"How long does delivery take?\",\"answer\":\"Lead time depends on the model and whether it is in stock. Share your requirement and we will confirm a delivery estimate for your location before you order.\"}",
+    "status": "published"
+  },
+  {
+    "id": 38,
+    "collection": "faq_items",
+    "slug": "is-the-equipment-covered-by-warranty",
+    "sort_order": 6,
+    "image": null,
+    "data": "{\"question\":\"Is the equipment covered by warranty?\",\"answer\":\"Yes, every machine we supply comes with a manufacturer warranty. The exact terms vary by product, and we explain the coverage clearly at the time of quotation.\"}",
+    "status": "published"
+  },
+  {
+    "id": 44,
+    "collection": "services",
+    "slug": "manual-stacker-high-capacity",
+    "sort_order": 6,
+    "image": "/media/1785324745474-manual-stacker-high-capacity-1.jpg",
+    "data": "{\"title\":\"Manual Stacker – High Capacity\",\"body\":\"Rated for 2000 kg, this manual stacker steps up from the standard model without adding a power cord. The hand pump raises loads to 1600 mm, and at 220 kg dead weight it still moves easily around a warehouse floor.\",\"icon\":\"logis logis-forklift\",\"readMoreLabel\":\"Check Details\",\"category\":\"Manual Stackers\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-MS-1620\"],\"rows\":[[\"Rated hoisting mass\",\"kg\",\"2000\"],[\"Center of load\",\"mm\",\"600\"],[\"Maximum lift height\",\"mm\",\"1600\"],[\"Minimum fork height\",\"mm\",\"90\"],[\"Fork length\",\"mm\",\"1150\"],[\"Maximum fork width\",\"mm\",\"560\"],[\"Lifting speed (loaded)\",\"mm/time\",\">12\"],[\"Lowering speed\",\"\",\"Controllable\"],[\"Overall length\",\"mm\",\"1650\"],[\"Overall width\",\"mm\",\"690\"],[\"Overall height\",\"mm\",\"2110\"],[\"Front wheel diameter\",\"mm\",\"78\"],[\"Rear wheel diameter\",\"mm\",\"180\"],[\"Ground clearance\",\"mm\",\"25-30\"],[\"Turning radius\",\"mm\",\"1590\"],[\"Dead weight\",\"kg\",\"220\"]]},\"gallery\":[\"/assets/img/products/manual-stacker-high-capacity-1.webp\",\"/assets/img/products/manual-stacker-high-capacity-2.webp\",\"/assets/img/products/manual-stacker-high-capacity-3.webp\",\"/assets/img/products/manual-stacker-high-capacity-4.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 45,
+    "collection": "services",
+    "slug": "self-loading-stacker",
+    "sort_order": 7,
+    "image": "/assets/img/products/self-loading-stacker-1.webp",
+    "data": "{\"title\":\"Self-Loading Stacker\",\"body\":\"Loads itself, lifts to 1600 mm, and gets out of the way once the load is set down. Rated for 1000 kg on a 48V/15Ah battery, this self-loading stacker cuts out the separate loading step other stackers still need.\",\"icon\":\"logis logis-loader\",\"readMoreLabel\":\"Check Details\",\"category\":\"Self-Loading Stackers\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-SLS-1000\"],\"rows\":[[\"Maximum load capacity\",\"kg\",\"1000\"],[\"Maximum lifting height\",\"mm\",\"1600\"],[\"Frame overall length\",\"mm\",\"1180\"],[\"Frame overall width\",\"mm\",\"900\"],[\"Mast lowered height\",\"mm\",\"1800\"],[\"Fork length\",\"mm\",\"1180\"],[\"Fork thickness\",\"mm\",\"70\"],[\"Minimum ground height\",\"mm\",\"30\"],[\"Fork lowered height\",\"mm\",\"80\"],[\"Battery\",\"V/AH\",\"48/15\"],[\"Weight (with battery)\",\"kg\",\"235\"]]},\"gallery\":[\"/assets/img/products/self-loading-stacker-1.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 34,
+    "collection": "services",
+    "slug": "semi-electric-stacker",
+    "sort_order": 8,
+    "image": "/media/1784722462769-_DSC4232_v2.png",
+    "data": "{\"title\":\"Semi-Electric Stacker\",\"body\":\"Battery-powered lifting, manual travel. Your operator steers the load while the motor does the raising, so nobody pumps pallets to height by hand.\",\"icon\":\"logis logis-loader\",\"readMoreLabel\":\"Check Details\",\"category\":\"Semi-Electric Stackers\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-SES-2000\"],\"rows\":[[\"Rated load\",\"kg\",\"1000/1500/2000\"],[\"Load center distance\",\"mm\",\"475/575\"],[\"Wheels\",\"\",\"Polyurethane\"],[\"Steering wheel size\",\"mm\",\"180x50\"],[\"Fork front wheel size\",\"mm\",\"80x50\"],[\"Wheels front and rear\",\"\",\"2x2\"],[\"Elevation\",\"mm\",\"1600/2000/2500/3000/3500\"],[\"Door frame height (retracted)\",\"mm\",\"2085/1585/1835/2085/2335\"],[\"Gantry max height (operating)\",\"mm\",\"2085/2410/2910/3410/3910\"],[\"Minimum fork height\",\"mm\",\"90\"],[\"Total length\",\"mm\",\"1550/1750\"],[\"Body width\",\"mm\",\"800\"],[\"Maximum adjustable outer width\",\"mm\",\"700\"],[\"Effective fork length\",\"mm\",\"1150\"],[\"Fork size\",\"mm\",\"170x55\"],[\"Floor clearance at door frame\",\"mm\",\"25\"],[\"Turn radius\",\"mm\",\"1415\"],[\"Lift speed, full/no load\",\"mm/s\",\"135/150\"],[\"Descent speed, full/no load\",\"mm/s\",\"100/120\"],[\"Lift motor power\",\"kw\",\"1.6\"],[\"Battery voltage / capacity\",\"V/Ah\",\"12v/105A\"]]},\"gallery\":[\"/assets/img/products/semi-electric-stacker-1.webp\",\"/assets/img/products/semi-electric-stacker-2.webp\",\"/assets/img/products/semi-electric-stacker-3.webp\",\"/assets/img/products/semi-electric-stacker-4.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 35,
+    "collection": "services",
+    "slug": "electric-stacker",
+    "sort_order": 9,
+    "image": "/media/1784722518624-_DSC4208_v2.png",
+    "data": "{\"title\":\"Full-Electric Walkie Stacker\",\"body\":\"Powered drive and powered lift in one walk-behind machine. The tiller control puts travel, steering, and raising at your operator's fingertips.\",\"icon\":\"logis logis-container\",\"readMoreLabel\":\"Check Details\",\"category\":\"Walkie Electric Stackers\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-FES-W1500\"],\"rows\":[[\"Load weight\",\"kg\",\"1500\"],[\"Lifting height\",\"m\",\"3.5\"],[\"Gantry minimum height\",\"mm\",\"2305\"],[\"Vehicle width\",\"mm\",\"800\"],[\"Fork size\",\"mm\",\"1150*150*60\"],[\"Fork minimum height\",\"mm\",\"90\"],[\"Bearing wheel\",\"mm\",\"74*70\"],[\"Steering wheel\",\"mm\",\"150*50\"],[\"Ground clearance\",\"mm\",\"25\"],[\"Battery\",\"\",\"DC24/140AH\"],[\"Vehicle weight (est.)\",\"kg\",\"610\"]]},\"gallery\":[\"/assets/img/products/electric-stacker-1.webp\",\"/assets/img/products/electric-stacker-2.webp\",\"/assets/img/products/electric-stacker-3.webp\",\"/assets/img/products/electric-stacker-4.webp\",\"/assets/img/products/electric-stacker-5.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 46,
+    "collection": "services",
+    "slug": "stand-on-electric-stacker",
+    "sort_order": 10,
+    "image": "/assets/img/products/stand-on-electric-stacker-1.webp",
+    "data": "{\"title\":\"Stand-On Electric Stacker\",\"body\":\"Stand-on operation puts your operator in control at working height instead of walking behind the mast. Rated up to 2000 kg with a 3000 mm lift, powered by a 1.5 kW drive motor and a 2.2 kW lift motor so both travel and raising stay motorized, with no manual pumping and no walking the full run.\",\"icon\":\"logis logis-container\",\"readMoreLabel\":\"Check Details\",\"category\":\"Stand-On Electric Stackers\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-FES-S2000\"],\"rows\":[[\"Driving mode\",\"\",\"Electric\"],[\"Operation method\",\"\",\"Stand-on\"],[\"Rated load\",\"kg\",\"1000/1500/2000\"],[\"Load center\",\"mm\",\"500\"],[\"Axle base\",\"mm\",\"1480\"],[\"Dead weight (excl. battery)\",\"kg\",\"680\"],[\"Tyre\",\"\",\"PU wheel\"],[\"Driving wheel size\",\"mm\",\"250x80\"],[\"Front wheel size\",\"mm\",\"80x70\"],[\"Balance wheel size\",\"mm\",\"125*50\"],[\"Front wheel track\",\"mm\",\"510\"],[\"Rear wheel track\",\"mm\",\"620\"],[\"Overall height (fork lowest)\",\"mm\",\"2080\"],[\"Overall height (fork highest)\",\"mm\",\"3380\"],[\"Lifting height\",\"mm\",\"3000\"],[\"Free lifting height\",\"mm\",\"0\"],[\"Fork ground height (lowest)\",\"mm\",\"85\"],[\"Handle height, max/min\",\"mm\",\"1450/1020\"],[\"Total length\",\"mm\",\"2030\"],[\"Fork-front to vehicle front\",\"mm\",\"1000\"],[\"Total width\",\"mm\",\"860\"],[\"Fork dimension (metal plate)\",\"mm\",\"160*50*1000\"],[\"Fork outer width\",\"mm\",\"680/550\"],[\"Minimum ground clearance\",\"mm\",\"35\"],[\"Turning radius\",\"mm\",\"1800\"],[\"Drive speed, full/no load\",\"mm/s\",\"4.5/5.5\"],[\"Lift speed, full/no load\",\"mm/s\",\"50/100\"],[\"Lower speed, full/no load\",\"mm/s\",\"140/135\"],[\"Brake mode\",\"\",\"Electromagnetic brake\"],[\"Drive motor power\",\"kw\",\"1.5\"],[\"Lift motor power\",\"kw\",\"2.2\"],[\"Battery voltage / capacity\",\"V/Ah\",\"24/120/210\"],[\"Battery weight\",\"kg\",\"70/195\"]]},\"gallery\":[\"/assets/img/products/stand-on-electric-stacker-1.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 47,
+    "collection": "services",
+    "slug": "hydraulic-drum-lifter",
+    "sort_order": 11,
+    "image": "/assets/img/products/hydraulic-drum-lifter-1.webp",
+    "data": "{\"title\":\"Hydraulic Drum Lifter\",\"body\":\"Lift, move and tip steel drums without a second pair of hands. The hydraulic mast raises a 300 kg drum to 1600 mm and the clamp holds it square through the whole travel, so pouring stays controlled and your team keeps their backs out of it.\",\"icon\":\"logis logis-forklift\",\"readMoreLabel\":\"Check Details\",\"category\":\"Drum Handling\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-DL-300\"],\"rows\":[[\"Rated capacity\",\"kg\",\"300\"],[\"Lifting height\",\"mm\",\"1600\"],[\"Top to bottom\",\"mm\",\"2520\"],[\"Overall height\",\"mm\",\"2100\"],[\"Width\",\"mm\",\"1000\"],[\"Length\",\"mm\",\"1300\"],[\"Self weight\",\"kg\",\"150\"],[\"Brake wheel\",\"inch\",\"6 x 2\"],[\"Leg wheel\",\"inch\",\"6 x 2\"]]},\"gallery\":[\"/assets/img/products/hydraulic-drum-lifter-1.webp\"]}",
+    "status": "published"
+  },
+  {
+    "id": 48,
+    "collection": "services",
+    "slug": "scissor-lifter",
+    "sort_order": 12,
+    "image": "/media/1784281492302-images.jpg",
+    "data": "{\"title\":\"Scissor Lifter\",\"body\":\"Vertical access for the jobs that need real height, this scissor lift is rated for 500 kg on a platform that reaches 12 m (14 m working height), running on 380V three-phase power with hydraulic controls for smooth, adjustable-speed lifting.\",\"icon\":\"logis logis-container\",\"readMoreLabel\":\"Check Details\",\"category\":\"Scissor Lifts\",\"specs\":{\"columns\":[\"Parameter\",\"Unit\",\"SN-SL-500\"],\"rows\":[[\"Rated load\",\"kg\",\"500\"],[\"Platform height\",\"m\",\"12\"],[\"Working height\",\"m\",\"14\"],[\"Platform size\",\"mm\",\"2305*1530*1100\"],[\"Overall size\",\"mm\",\"2796*1670*1750\"],[\"Total weight\",\"kg\",\"2400\"],[\"Platform surface\",\"\",\"3mm non-slip tread plate\"],[\"Chassis\",\"mm\",\"160*80*3.75\"],[\"Power\",\"kW\",\"3\"],[\"Voltage\",\"V\",\"380 / 50 Hz\"],[\"Tyre\",\"\",\"215/75R14C pneumatic x4\"],[\"Outrigger\",\"mm\",\"120*60*3.75\"],[\"Limit switch\",\"\",\"Renmin brand\"],[\"Shaft pin\",\"\",\"45# round steel\"],[\"Hydraulic oil\",\"\",\"32 great wall anti-wear\"],[\"Lifting speed (adjustable)\",\"m/min\",\"4-6\"]]},\"gallery\":[\"/media/1784281513611-images.jpg\"]}",
+    "status": "published"
+  }
+]
