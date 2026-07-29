@@ -1096,7 +1096,7 @@
   },
   {
     "key": "home.projects.title",
-    "value": "Equipment Built For Real&nbsp;<div>Industrial<span style=\"text-transform: inherit;\">&nbsp;</span><span class=\"hl\" style=\"text-transform: inherit; --hl-bd-width: 100%;\"><div class=\"word\" style=\"display: inline-block;\"><div class=\"char\" style=\"display: inline-block; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\"><h2 class=\"text-anim\" data-effect=\"fade-in-right\" data-split=\"char\" data-delay=\"0.3\" data-duration=\"1\" data-cms=\"home.projects.title\" data-cms-type=\"richtext\" style=\"color: rgb(255, 255, 255); font-family: &quot;DM Sans&quot;, sans-serif, sans-serif; text-transform: none; outline: rgb(37, 99, 235) solid 2px;\">Challenges!</h2></div></div></span></div>",
+    "value": "Equipment Built For Real&nbsp;<br>Industrial <span class=hl>Challenges!</span>",
     "type": "richtext"
   },
   {
@@ -1991,7 +1991,7 @@
   },
   {
     "key": "home.deco.bgHalf",
-    "value": "/media/1785312999401-3-A-.jpg",
+    "value": "/media/1785329931353-Untitled-1.jpg",
     "type": "image"
   },
   {
