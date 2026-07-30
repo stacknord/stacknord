@@ -2,8 +2,8 @@
 
 A custom CMS built around the StackNord logistics theme. The original theme's HTML/CSS/JS is reused as-is; a Cloudflare Worker serves pages at clean URLs and injects editable content from a Cloudflare D1 database, so the whole site is editable without touching code.
 
-**Live:** https://stacknord.chovatiyamehul2003.workers.dev
-**Admin:** https://stacknord.chovatiyamehul2003.workers.dev/admin
+**Live:** https://stacknord.stacknord.workers.dev
+**Admin:** https://stacknord.stacknord.workers.dev/admin
 
 For a plain-language explanation of the whole project, see [docs/PROJECT-OVERVIEW.md](docs/PROJECT-OVERVIEW.md). For the client-facing "how to use it" guide, see [docs/CLIENT-GUIDE.md](docs/CLIENT-GUIDE.md).
 
