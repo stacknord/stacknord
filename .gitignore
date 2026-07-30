@@ -6,5 +6,6 @@ dist/
 .env
 .env*
 assets/genimg/*.png
-seed/media/
-
+migration/
+scripts/r2-filemap.json
+scripts/upload-r2.mjs

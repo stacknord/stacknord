@@ -1,26 +1,46 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "stacknord",
-  "main": "src/index.ts",
-  "compatibility_date": "2026-07-03",
-  "compatibility_flags": ["nodejs_compat"],
-  "vars": { "ADMIN_USERNAME": "admin", "LEAD_EMAIL": "chovatiyamehul2003@gmail.com" },
-  "assets": {
-    "directory": "./public",
-    "binding": "ASSETS",
-    "html_handling": "none",
-    "not_found_handling": "none"
-  },
-  "rules": [{ "type": "Text", "globs": ["**/*.html"] }],
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "stacknord",
-      "database_id": "9f09e759-aa21-41f6-9591-113890dccc84",
-      "preview_database_id": "stacknord-local",
-      "migrations_dir": "migrations"
-    }
-  ],
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "stacknord-media" }],
-  "observability": { "enabled": true }
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"account_id": "4d386138ff045e2b86a55f96a29d7a44",
+	"name": "stacknord",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-07-03",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"vars": {
+		"ADMIN_USERNAME": "admin",
+		"LEAD_EMAIL": "stacknord@gmail.com"
+	},
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"html_handling": "none",
+		"not_found_handling": "none"
+	},
+	"rules": [
+		{
+			"type": "Text",
+			"globs": [
+				"**/*.html"
+			]
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "stacknord",
+			"database_id": "9838454a-6ae8-4f60-8e9f-67f969fc664b",
+			"preview_database_id": "stacknord-local",
+			"migrations_dir": "migrations"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "stacknord-media"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
 }
