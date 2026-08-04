@@ -1,11 +1,17 @@
 import type { Env } from "../env";
 import { loadCollection, loadBlogPosts } from "./collections";
 import type { Item, BlogPost } from "./collections";
-import { renderCard } from "./cards";
+import { renderCard, instagramCard } from "./cards";
 import { filterItemsByGroup, renderCategoryList, renderProductFilterBar } from "./categories";
 import { socialPostUrl } from "./cards";
+import { loadFeed } from "./instagram";
 
 export const PAGE_SIZE = 9;
+
+// Client posts ~1-2 times a month, so "show everything" is the sane default -
+// this cap only exists so the carousel can't grow unbounded after some years
+// of posting. Raise it freely; it is not a performance cliff.
+export const IG_FEED_LIMIT = 24;
 
 // Only the product catalog paginates. Every other list (index carousels, the
 // services teaser grid, blog) renders in full - slicing those would silently
@@ -112,6 +118,24 @@ export function injectLists(res: Response, env: Env, page = 1, category?: string
             })
             .join("");
           if (frames) el.setInnerContent(frames, { html: true });
+          return;
+        }
+        // Instagram auto-feed. Its own table (instagram_posts) rather than
+        // collection_items, so it never reaches the renderCard registry below.
+        // "instagram" = plain grid columns, "instagram:carousel" = swiper
+        // slides for the homepage "Follow Us" carousel.
+        if (name === "instagram" || name === "instagram:carousel") {
+          const posts = await loadFeed(env);
+          if (!posts.length) return; // empty -> CSS collapses the whole section
+          const [open, close] =
+            name === "instagram:carousel"
+              ? [`<div class="swiper-slide">`, `</div>`]
+              : [`<div class="col-lg-4 col-md-6">`, `</div>`];
+          const html = posts
+            .slice(0, IG_FEED_LIMIT)
+            .map((p) => instagramCard(p, open, close))
+            .join("");
+          if (html) el.setInnerContent(html, { html: true });
           return;
         }
         if (!renderCard[name]) return;
