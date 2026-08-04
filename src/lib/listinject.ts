@@ -57,6 +57,35 @@ export function renderPagination(page: number, totalPages: number, basePath: str
   return `<ul class="pagination-wrap">${items.join("")}</ul>`;
 }
 
+/**
+ * Wrap an async HTMLRewriter element handler so a failure inside it cannot
+ * kill the response.
+ *
+ * WHY THIS EXISTS (live incident, 4 Aug 2026): the Instagram feed shipped
+ * before its migration had been applied to the remote D1. `loadFeed()` threw
+ * "no such table", the rejection propagated out of the async element handler,
+ * and HTMLRewriter ABORTED THE TRANSFORM STREAM. Headers were already sent,
+ * so the homepage returned **200 with a truncated body** - it stopped dead at
+ * the social section, no footer, no </body>. A 200 means no alarm fires and
+ * uptime checks stay green while the page is visibly broken.
+ *
+ * These handlers all do D1 reads, so this is not only about migrations: any
+ * transient D1 error on any list, on any page, had the same blast radius.
+ * Degrading to "leave the slot alone" (the theme's own fallback markup, or an
+ * empty slot the CSS collapses) is always better than serving half a page.
+ */
+function safeHandler(fn: (el: Element) => Promise<void>) {
+  return async (el: Element): Promise<void> => {
+    try {
+      await fn(el);
+    } catch (e) {
+      // Deliberately swallowed: the slot keeps whatever the template shipped.
+      // Logged so the failure is still visible in Workers observability.
+      console.error("injectLists handler failed:", e instanceof Error ? e.message : e);
+    }
+  };
+}
+
 export function injectLists(res: Response, env: Env, page = 1, category?: string): Response {
   // HTMLRewriter is a streaming parser - handlers fire in DOCUMENT ORDER, and
   // the list handler below is async. If the pagination handler read state
@@ -69,7 +98,7 @@ export function injectLists(res: Response, env: Env, page = 1, category?: string
   // query, so this costs nothing while making the slots order-independent.
   return new HTMLRewriter()
     .on("[data-cms-list]", {
-      async element(el) {
+      element: safeHandler(async (el) => {
         const name = el.getAttribute("data-cms-list");
         if (!name) return;
         // The sidebar "Categories" widget: real product-category groups + live
@@ -176,20 +205,20 @@ export function injectLists(res: Response, env: Env, page = 1, category?: string
           shown = shown.slice(0, LIST_LIMITS[name]);
         }
         el.setInnerContent(shown.map(renderCard[name]).join(""), { html: true });
-      },
+      }),
     })
     .on("[data-product-filter]", {
       // The "Showing <category> (n) · View all" bar above the /products grid,
       // filled only when a known ?category= filter is active (empty otherwise).
-      async element(el) {
+      element: safeHandler(async (el) => {
         if (!category) return;
         el.setInnerContent(renderProductFilterBar(await loadCollection(env, "services"), category), {
           html: true,
         });
-      },
+      }),
     })
     .on("[data-cms-pagination]", {
-      async element(el) {
+      element: safeHandler(async (el) => {
         const name = el.getAttribute("data-cms-pagination");
         if (!name || !PAGINATED_LISTS.has(name)) return;
         const collection = name.split(":")[0];
@@ -199,7 +228,7 @@ export function injectLists(res: Response, env: Env, page = 1, category?: string
         const base = LIST_BASE_PATH[name] ?? "/";
         const basePath = category ? `${base}?category=${encodeURIComponent(category)}` : base;
         el.setInnerContent(renderPagination(p, totalPages, basePath), { html: true });
-      },
+      }),
     })
     .transform(res);
 }
