@@ -34,6 +34,9 @@ const MAX_PAGES = 4;
  */
 const MIRROR_PER_RUN = 6;
 
+/** Give up mirroring a post after this many failures (see mirrorImages). */
+const MAX_MIRROR_ATTEMPTS = 5;
+
 /** Refresh the token once it's inside this window of expiring. */
 const REFRESH_WHEN_DAYS_LEFT = 10;
 
@@ -170,6 +173,18 @@ export async function upsertPosts(env: Env, nodes: MediaNode[]): Promise<number>
     .filter((r) => r.id && r.permalink && r.timestamp);
   if (!rows.length) return 0;
 
+  // The DO UPDATE is GUARDED. An unguarded upsert rewrites every row on every
+  // run: at */5 that is 288 rewrites/post/day, and with two indexes on the
+  // table each row write costs ~3 writes. Around 115 posts that alone exceeds
+  // D1's free-tier 100k writes/day and the sync starts failing - on a stack
+  // that is otherwise free forever.
+  //
+  // We cannot detect "changed" by comparing media_url: Meta re-signs that CDN
+  // link on every fetch, so it always differs. Instead we write only when
+  // something we actually care about changed, plus while image_key IS NULL -
+  // an un-mirrored post still needs its fallback media_url kept fresh, since
+  // that is the only thing rendering it until the mirror lands. Once mirrored,
+  // the row goes quiet and costs nothing.
   const stmt = env.DB.prepare(
     `INSERT INTO instagram_posts (id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,synced_at)
      VALUES (?,?,?,?,?,?,?,datetime('now'))
@@ -180,7 +195,12 @@ export async function upsertPosts(env: Env, nodes: MediaNode[]): Promise<number>
        permalink=excluded.permalink,
        caption=excluded.caption,
        timestamp=excluded.timestamp,
-       synced_at=datetime('now')`,
+       synced_at=datetime('now')
+     WHERE instagram_posts.image_key IS NULL
+        OR instagram_posts.caption IS NOT excluded.caption
+        OR instagram_posts.media_type IS NOT excluded.media_type
+        OR instagram_posts.permalink IS NOT excluded.permalink
+        OR instagram_posts.timestamp IS NOT excluded.timestamp`,
   );
   await env.DB.batch(
     rows.map((r) =>
@@ -198,10 +218,13 @@ export async function upsertPosts(env: Env, nodes: MediaNode[]): Promise<number>
  */
 export async function mirrorImages(env: Env, limit = MIRROR_PER_RUN): Promise<number> {
   if (!env.MEDIA) return 0;
+  if (limit <= 0) return 0;
   const { results } = await env.DB.prepare(
-    "SELECT id,media_type,media_url,thumbnail_url FROM instagram_posts WHERE image_key IS NULL ORDER BY timestamp DESC LIMIT ?",
+    `SELECT id,media_type,media_url,thumbnail_url FROM instagram_posts
+     WHERE image_key IS NULL AND mirror_attempts < ?
+     ORDER BY timestamp DESC LIMIT ?`,
   )
-    .bind(limit)
+    .bind(MAX_MIRROR_ATTEMPTS, limit)
     .all<{ id: string; media_type: string; media_url: string | null; thumbnail_url: string | null }>();
 
   let done = 0;
@@ -209,24 +232,39 @@ export async function mirrorImages(env: Env, limit = MIRROR_PER_RUN): Promise<nu
     // Videos/reels have no still image at media_url (it's the MP4) - their
     // poster frame is thumbnail_url. Prefer it whenever present.
     const src = row.thumbnail_url ?? row.media_url;
-    if (!src) continue;
+    // Every failure below counts an attempt, so a permanently broken post
+    // drops out of the queue after MAX_MIRROR_ATTEMPTS instead of occupying
+    // one of the limited slots on every run and starving the rest of the feed.
+    if (!src) {
+      await bumpAttempts(env, row.id);
+      continue;
+    }
     try {
       const res = await fetch(src);
-      if (!res.ok) continue;
       const type = res.headers.get("content-type") || "image/jpeg";
-      // Only ever write images - if the CDN handed back HTML (expired link
+      // Only ever write images - if the CDN handed back HTML (an expired-link
       // error page) storing it would render a broken <img> forever.
-      if (!type.startsWith("image/")) continue;
+      if (!res.ok || !type.startsWith("image/")) {
+        await bumpAttempts(env, row.id);
+        continue;
+      }
       const key = `instagram/${row.id}`;
       await env.MEDIA.put(key, await res.arrayBuffer(), { httpMetadata: { contentType: type } });
-      await env.DB.prepare("UPDATE instagram_posts SET image_key=? WHERE id=?").bind(key, row.id).run();
+      await env.DB.prepare("UPDATE instagram_posts SET image_key=?, mirror_attempts=0 WHERE id=?")
+        .bind(key, row.id)
+        .run();
       done++;
     } catch {
-      // One bad image must not abort the run - the next sync retries it.
-      continue;
+      // One bad image must not abort the run - the next sync retries it, up
+      // to the attempt cap.
+      await bumpAttempts(env, row.id).catch(() => {});
     }
   }
   return done;
+}
+
+async function bumpAttempts(env: Env, id: string): Promise<void> {
+  await env.DB.prepare("UPDATE instagram_posts SET mirror_attempts=mirror_attempts+1 WHERE id=?").bind(id).run();
 }
 
 /**
@@ -258,19 +296,28 @@ export async function refreshToken(env: Env, force = false): Promise<boolean> {
 
 export type SyncResult = { ok: boolean; fetched: number; mirrored: number; error?: string };
 
-/** One full pass: pull media, upsert, mirror a few images. */
-export async function syncNow(env: Env): Promise<SyncResult> {
+/**
+ * One full pass: pull media, upsert, mirror a few images.
+ *
+ * `mirrorLimit` is 0 on the interactive connect path: downloading 6 images
+ * and pushing them to R2 inside an HTTP request makes the client's very first
+ * action slow (and burns CPU against the free plan's tight per-invocation
+ * budget). Posts are visible immediately either way via the media_url
+ * fallback, and the next cron mirrors them a few minutes later.
+ */
+export async function syncNow(env: Env, mirrorLimit = MIRROR_PER_RUN): Promise<SyncResult> {
   const auth = await getAuth(env);
   if (!auth) return { ok: false, fetched: 0, mirrored: 0, error: "Instagram is not connected yet." };
   try {
     const nodes = await fetchMedia(auth.access_token);
     const fetched = await upsertPosts(env, nodes);
-    const mirrored = await mirrorImages(env);
+    const mirrored = await mirrorImages(env, mirrorLimit);
     await env.DB.prepare("UPDATE instagram_auth SET last_sync_at=datetime('now'), last_error=NULL WHERE id=1").run();
     return { ok: true, fetched, mirrored };
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
-    await noteError(env, message);
+    // Recording the failure must never itself throw out of a cron invocation.
+    await noteError(env, message).catch(() => {});
     return { ok: false, fetched: 0, mirrored: 0, error: message };
   }
 }

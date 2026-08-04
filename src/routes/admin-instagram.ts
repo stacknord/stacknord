@@ -158,8 +158,11 @@ export function registerAdminInstagram(app: Hono<{ Bindings: Env }>) {
       return c.redirect(`/admin/instagram?error=${encodeURIComponent(`Could not connect: ${msg}`)}`, 302);
     }
     await saveToken(c.env, token, DASHBOARD_TOKEN_TTL_SECONDS, profile);
-    // Pull posts immediately so the panel isn't empty for 5 minutes.
-    await syncNow(c.env);
+    // Pull posts immediately so the panel isn't empty for 5 minutes - but with
+    // mirrorLimit 0, so the client's very first action doesn't sit waiting on
+    // 6 image downloads + 6 R2 uploads inside one HTTP request. Posts render
+    // straight away from media_url; the next cron does the mirroring.
+    await syncNow(c.env, 0);
     _resetInstagramCache();
     return c.redirect("/admin/instagram?connected=1", 302);
   });

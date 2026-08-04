@@ -479,11 +479,19 @@ function blogItem(i: BlogPost, wrapOpen: string, wrapClose: string, cardClass: s
 // the page as markup.
 // ---------------------------------------------------------------------------
 
-/** Captions run long; cards want a teaser. Cuts on a word boundary. */
+/**
+ * Captions run long; cards want a teaser. Cuts on a word boundary.
+ *
+ * Slices by CODE POINT (Array.from), not by .slice(): Instagram captions are
+ * emoji-heavy, and a UTF-16 slice can land between a surrogate pair, leaving a
+ * lone surrogate that renders as a replacement character in both the card and
+ * the img alt text.
+ */
 export function captionPreview(caption: string | null, max = 120): string {
   const clean = (caption ?? "").replace(/\s+/g, " ").trim();
-  if (clean.length <= max) return clean;
-  const cut = clean.slice(0, max);
+  const chars = Array.from(clean);
+  if (chars.length <= max) return clean;
+  const cut = chars.slice(0, max).join("");
   const lastSpace = cut.lastIndexOf(" ");
   return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim()}…`;
 }
@@ -495,6 +503,16 @@ function igDate(iso: string): string {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
+/**
+ * esc() stops an attribute break-out but NOT a dangerous scheme - an href of
+ * "javascript:..." survives escaping and fires on click. The value comes from
+ * Meta's API so this is belt-and-braces, but a permalink is always https by
+ * definition, so anything else is a bug or an attack and links nowhere.
+ */
+export function safePermalink(v: string): string {
+  return /^https:\/\//i.test(v.trim()) ? v.trim() : "#";
+}
+
 export function instagramCard(p: IgPost, wrapOpen: string, wrapClose: string): string {
   const img = postImageUrl(p);
   // No usable image at all (mirror not done AND the CDN link is gone) - skip
@@ -503,7 +521,7 @@ export function instagramCard(p: IgPost, wrapOpen: string, wrapClose: string): s
   const caption = captionPreview(p.caption);
   const isVideo = p.media_type === "VIDEO";
   return `${wrapOpen}
-            <a class="ig-post" href="${esc(p.permalink)}" target="_blank" rel="noopener noreferrer">
+            <a class="ig-post" href="${esc(safePermalink(p.permalink))}" target="_blank" rel="noopener noreferrer">
               <div class="ig-post-media">
                 <img src="${esc(img)}" alt="${caption ? esc(caption) : "Instagram post"}" loading="lazy" />
                 ${isVideo ? `<span class="ig-post-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>` : ""}

@@ -8,12 +8,13 @@ import {
   loadFeed,
   loadAllPosts,
   postImageUrl,
+  mirrorImages,
   refreshToken,
   syncNow,
   _resetInstagramCache,
   type IgPost,
 } from "../src/lib/instagram";
-import { instagramCard, captionPreview } from "../src/lib/cards";
+import { instagramCard, captionPreview, safePermalink } from "../src/lib/cards";
 
 const post = (over: Partial<IgPost> = {}): IgPost => ({
   id: "1",
@@ -228,5 +229,124 @@ describe("refreshToken", () => {
     expect(auth?.access_token).toBe("fresh");
     // New expiry is ~60 days out, not the old 3.
     expect(Date.parse(auth!.token_expires_at!) - Date.now()).toBeGreaterThan(50 * 86_400_000);
+  });
+});
+
+// --- pre-push review fixes -------------------------------------------------
+
+describe("upsert write-volume guard", () => {
+  it("does not rewrite an unchanged, already-mirrored row", async () => {
+    await upsertPosts(env, [node("a")]);
+    await env.DB.prepare("UPDATE instagram_posts SET image_key='instagram/a' WHERE id='a'").run();
+    const before = (
+      await env.DB.prepare("SELECT synced_at FROM instagram_posts WHERE id='a'").first<{ synced_at: string }>()
+    )!.synced_at;
+
+    // Meta re-signs media_url on every fetch, so a "changed url" must NOT by
+    // itself count as a change - otherwise every 5-minute run rewrites the row.
+    await new Promise((r) => setTimeout(r, 1100));
+    await upsertPosts(env, [node("a", { media_url: "https://cdn.example/a.jpg?sig=NEW" })]);
+
+    const after = (
+      await env.DB.prepare("SELECT synced_at FROM instagram_posts WHERE id='a'").first<{ synced_at: string }>()
+    )!.synced_at;
+    expect(after).toBe(before);
+  });
+
+  it("still writes when the caption actually changed", async () => {
+    await upsertPosts(env, [node("a")]);
+    await env.DB.prepare("UPDATE instagram_posts SET image_key='instagram/a' WHERE id='a'").run();
+    await upsertPosts(env, [node("a", { caption: "client edited this" })]);
+    expect((await loadAllPosts(env))[0].caption).toBe("client edited this");
+  });
+
+  it("keeps refreshing media_url while the post is not yet mirrored", async () => {
+    await upsertPosts(env, [node("a")]);
+    await upsertPosts(env, [node("a", { media_url: "https://cdn.example/a.jpg?sig=FRESH" })]);
+    expect((await loadAllPosts(env))[0].media_url).toContain("sig=FRESH");
+  });
+});
+
+describe("mirrorImages attempt cap", () => {
+  it("counts a failure and stops retrying a permanently broken post", async () => {
+    await upsertPosts(env, [node("bad")]);
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("nope", { status: 404 })));
+
+    for (let i = 0; i < 5; i++) await mirrorImages(env, 6);
+    const row = await env.DB.prepare(
+      "SELECT mirror_attempts,image_key FROM instagram_posts WHERE id='bad'",
+    ).first<{ mirror_attempts: number; image_key: string | null }>();
+    expect(row!.mirror_attempts).toBe(5);
+    expect(row!.image_key).toBeNull();
+
+    // At the cap it drops out of the queue entirely - no more API calls burned.
+    const spy = vi.fn(async () => new Response("nope", { status: 404 }));
+    vi.stubGlobal("fetch", spy);
+    await mirrorImages(env, 6);
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it("a broken newest post does not starve older posts of mirroring", async () => {
+    // Head-of-line blocking: without the cap, "bad" (newest) would occupy a
+    // slot on every single run and "good" would never be mirrored.
+    await upsertPosts(env, [
+      node("bad", { timestamp: "2026-08-02T00:00:00+0000" }),
+      node("good", { timestamp: "2026-08-01T00:00:00+0000" }),
+    ]);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: any) =>
+        String(input).includes("bad")
+          ? new Response("nope", { status: 500 })
+          : new Response(new Uint8Array([1, 2, 3]), { headers: { "content-type": "image/jpeg" } }),
+      ),
+    );
+    await mirrorImages(env, 6);
+    const rows = await loadAllPosts(env);
+    expect(rows.find((r) => r.id === "good")!.image_key).toBe("instagram/good");
+  });
+
+  it("refuses to store a non-image response (expired-link error page)", async () => {
+    await upsertPosts(env, [node("a")]);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("<html>gone</html>", { headers: { "content-type": "text/html" } })),
+    );
+    expect(await mirrorImages(env, 6)).toBe(0);
+    expect((await loadAllPosts(env))[0].image_key).toBeNull();
+  });
+
+  it("mirrorLimit 0 does no work at all (the connect path)", async () => {
+    await upsertPosts(env, [node("a")]);
+    const spy = vi.fn();
+    vi.stubGlobal("fetch", spy);
+    expect(await mirrorImages(env, 0)).toBe(0);
+    expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+describe("captionPreview emoji safety", () => {
+  it("never cuts a surrogate pair in half", () => {
+    // No spaces -> forces the hard cut path, where a naive .slice() would
+    // split the pair and emit a lone surrogate.
+    const emoji = "🚜".repeat(40);
+    const out = captionPreview(emoji, 10);
+    expect(out).toBe(`${"🚜".repeat(10)}…`);
+    expect(/[\uD800-\uDFFF]/.test(out.replace(/[\u{10000}-\u{10FFFF}]/gu, ""))).toBe(false);
+  });
+});
+
+describe("safePermalink", () => {
+  it("passes https through and neutralises anything else", () => {
+    expect(safePermalink("https://www.instagram.com/p/A/")).toBe("https://www.instagram.com/p/A/");
+    expect(safePermalink("javascript:alert(1)")).toBe("#");
+    expect(safePermalink("http://www.instagram.com/p/A/")).toBe("#");
+    expect(safePermalink("  data:text/html,x  ")).toBe("#");
+  });
+
+  it("a hostile permalink cannot reach the rendered href", () => {
+    const html = instagramCard(post({ permalink: "javascript:alert(1)" }), "", "");
+    expect(html).not.toContain("javascript:");
+    expect(html).toContain('href="#"');
   });
 });

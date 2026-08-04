@@ -18,6 +18,12 @@ CREATE TABLE instagram_posts (
   timestamp      TEXT NOT NULL,          -- ISO8601 from Instagram
   -- R2 object key once the image is mirrored; null = not mirrored yet.
   image_key      TEXT,
+  -- Failed mirror attempts. Without this, a handful of permanently
+  -- unfetchable NEWEST posts (dead CDN link, non-image response) would be
+  -- re-picked by every single run forever and no older post would ever get
+  -- mirrored - head-of-line blocking that silently degrades the whole feed
+  -- back to expiring URLs, the exact failure this feature exists to prevent.
+  mirror_attempts INTEGER NOT NULL DEFAULT 0,
   -- Admin can hide an individual post without deleting it (same "hide, don't
   -- delete" rule the rest of the CMS follows) - a re-sync must not resurrect
   -- it, so this is our column, never overwritten by the sync upsert.
@@ -27,8 +33,9 @@ CREATE TABLE instagram_posts (
 
 -- The homepage feed orders newest-first and skips hidden posts.
 CREATE INDEX idx_ig_posts_feed ON instagram_posts(hidden, timestamp DESC);
--- The image-mirroring pass claims the oldest un-mirrored rows first.
-CREATE INDEX idx_ig_posts_unmirrored ON instagram_posts(image_key, timestamp);
+-- The image-mirroring pass claims un-mirrored rows, newest first, skipping
+-- ones that have already failed too many times.
+CREATE INDEX idx_ig_posts_unmirrored ON instagram_posts(image_key, mirror_attempts, timestamp);
 
 -- Single-row credential + sync state. id is pinned to 1 so an accidental
 -- second INSERT fails loudly instead of leaving two tokens fighting.

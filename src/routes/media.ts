@@ -56,7 +56,12 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
     const cards = list.objects
       // site/* holds managed files (the brochure PDF) - not images, managed by
       // their own card above, so keep them out of the image grid + its Delete.
-      .filter((o) => !o.key.startsWith("site/"))
+      // instagram/* holds auto-mirrored Instagram photos: the client never
+      // uploaded them, they'd swamp the (200-item) listing with images that
+      // look deletable, and deleting one leaves instagram_posts.image_key
+      // pointing at a gone object -> a permanently 404ing <img> on the
+      // homepage. Managed entirely from /admin/instagram instead.
+      .filter((o) => !o.key.startsWith("site/") && !o.key.startsWith("instagram/"))
       .sort((a, b) => (a.uploaded < b.uploaded ? 1 : -1))
       .map((o) => {
         const url = `/media/${o.key}`;
@@ -131,6 +136,16 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
     const key = typeof body["key"] === "string" ? body["key"] : "";
     if (!key || key === BROCHURE_KEY || key.includes("..")) return c.text("Invalid key", 400);
     await c.env.MEDIA.delete(key);
+    // Defence in depth: an Instagram mirror is no longer listed here, but if
+    // one is ever deleted by some other path, clear the pointer so the sync
+    // re-mirrors it instead of leaving a dead <img> on the homepage forever.
+    if (key.startsWith("instagram/")) {
+      await c.env.DB.prepare(
+        "UPDATE instagram_posts SET image_key=NULL, mirror_attempts=0 WHERE image_key=?",
+      )
+        .bind(key)
+        .run();
+    }
     return c.redirect("/admin/media?deleted=1", 302);
   });
 }
