@@ -40,6 +40,15 @@
 			"bucket_name": "stacknord-media"
 		}
 	],
+	// Instagram auto-feed. Instagram has no "new post" webhook, so we poll.
+	// */5 = check for new posts (48*6 calls/day, far under the hourly budget);
+	// weekly = roll the 60-day access token forward before it expires.
+	"triggers": {
+		"crons": [
+			"*/5 * * * *",
+			"0 4 * * 1"
+		]
+	},
 	"observability": {
 		"enabled": true
 	}

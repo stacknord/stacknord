@@ -2810,7 +2810,10 @@ li:has(.fa-tiktok) {
 /* Homepage "Follow Us" social section (round 10). Cards center; a section with
    NO posts collapses entirely (the row stays empty when the collection is
    empty, so :has hides the whole section - no bare heading). */
-.social-section:has([data-cms-list^="social_posts"]:empty) {
+/* Matches whichever feed fills the section (the manual social_posts list or
+   the Instagram auto-feed) - keyed on the slot being empty, not its name, so
+   swapping the source can't silently leave a bare heading on the homepage. */
+.social-section:has([data-cms-list]:empty) {
   display: none;
 }
 .social-post-item {
@@ -2860,4 +2863,99 @@ li:has(.fa-tiktok) {
     background-size: auto 170px !important;
     padding-bottom: 185px !important;
   }
+}
+
+/* ==========================================================================
+   INSTAGRAM AUTO-FEED (homepage "Follow Us" carousel).
+   Replaces the old instagram.com/embed.js blockquotes: those were one
+   third-party iframe per card in Instagram's own styling. These are our own
+   mirrored images in the theme's card language, so the section matches the
+   rest of the site and loads without any third-party script.
+   Square media keeps every slide the same height regardless of whether the
+   source post was portrait, landscape or a reel (LESSON: never let a fluid
+   card's height follow the natural aspect of a client-supplied image).
+   ========================================================================== */
+.ig-post {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #eceae4;
+  border-radius: 8px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.ig-post:hover {
+  box-shadow: 0 14px 30px rgba(27, 42, 95, 0.12);
+  transform: translateY(-4px);
+}
+.ig-post-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f6f5f2;
+}
+.ig-post-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.ig-post:hover .ig-post-media img {
+  transform: scale(1.05);
+}
+.ig-post-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1b2a5f;
+  font-size: 16px;
+}
+/* Reels/videos: a play glyph so a still frame doesn't read as a photo. */
+.ig-post-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 34px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.ig-post-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+.ig-post-caption {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4a4a4a;
+}
+.ig-post-date {
+  margin-top: auto;
+  font-size: 13px;
+  color: #8a8a8a;
+}
+
+/* Equal-height slides. Swiper sizes each slide to its own content, so cards
+   with shorter captions end 20-30px short and the row bottoms go ragged -
+   the same defect already fixed three times on .product-card, .service-item
+   and .service-card. `height:auto` lets the flex wrapper stretch every slide
+   to the tallest, and .ig-post{height:100%} (above) fills it. */
+.social-carousel .swiper-slide {
+  height: auto;
 }

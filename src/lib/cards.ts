@@ -1,5 +1,7 @@
 import type { Item, BlogPost } from "./collections";
 import { esc } from "./collections";
+import type { IgPost } from "./instagram";
+import { postImageUrl } from "./instagram";
 
 // An icon field holds EITHER a font-icon class ("logis logis-truck-2") OR an
 // uploaded image URL (the client can "add their own icon" from the inline
@@ -459,5 +461,76 @@ function blogItem(i: BlogPost, wrapOpen: string, wrapClose: string, cardClass: s
                 </div>
               </div>
             </div>
+          ${wrapClose}`;
+}
+
+// ---------------------------------------------------------------------------
+// Instagram auto-feed card.
+//
+// Rendered from OUR mirrored copy (see lib/instagram.ts), not from Instagram's
+// embed script. That is deliberate: the old manual flow injected
+// instagram.com/embed.js plus one <blockquote> per post, which is a
+// render-blocking third-party script and an iframe per card. These are plain
+// <img> + text in the theme's own styling, so the section is faster AND
+// actually looks like the rest of the site.
+//
+// Caption is PLAIN TEXT through esc() - the same rule every other card field
+// follows. Instagram captions are user-authored strings; they must never reach
+// the page as markup.
+// ---------------------------------------------------------------------------
+
+/**
+ * Captions run long; cards want a teaser. Cuts on a word boundary.
+ *
+ * Slices by CODE POINT (Array.from), not by .slice(): Instagram captions are
+ * emoji-heavy, and a UTF-16 slice can land between a surrogate pair, leaving a
+ * lone surrogate that renders as a replacement character in both the card and
+ * the img alt text.
+ */
+export function captionPreview(caption: string | null, max = 120): string {
+  const clean = (caption ?? "").replace(/\s+/g, " ").trim();
+  const chars = Array.from(clean);
+  if (chars.length <= max) return clean;
+  const cut = chars.slice(0, max).join("");
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+}
+
+/** "4 Aug 2026" - matches the blog cards' date style. */
+function igDate(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+/**
+ * esc() stops an attribute break-out but NOT a dangerous scheme - an href of
+ * "javascript:..." survives escaping and fires on click. The value comes from
+ * Meta's API so this is belt-and-braces, but a permalink is always https by
+ * definition, so anything else is a bug or an attack and links nowhere.
+ */
+export function safePermalink(v: string): string {
+  return /^https:\/\//i.test(v.trim()) ? v.trim() : "#";
+}
+
+export function instagramCard(p: IgPost, wrapOpen: string, wrapClose: string): string {
+  const img = postImageUrl(p);
+  // No usable image at all (mirror not done AND the CDN link is gone) - skip
+  // the card rather than render a broken image box.
+  if (!img) return "";
+  const caption = captionPreview(p.caption);
+  const isVideo = p.media_type === "VIDEO";
+  return `${wrapOpen}
+            <a class="ig-post" href="${esc(safePermalink(p.permalink))}" target="_blank" rel="noopener noreferrer">
+              <div class="ig-post-media">
+                <img src="${esc(img)}" alt="${caption ? esc(caption) : "Instagram post"}" loading="lazy" />
+                ${isVideo ? `<span class="ig-post-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>` : ""}
+                <span class="ig-post-badge" aria-hidden="true"><i class="fa-brands fa-instagram"></i></span>
+              </div>
+              <div class="ig-post-body">
+                ${caption ? `<p class="ig-post-caption">${esc(caption)}</p>` : ""}
+                <time class="ig-post-date" datetime="${esc(p.timestamp)}">${esc(igDate(p.timestamp))}</time>
+              </div>
+            </a>
           ${wrapClose}`;
 }
