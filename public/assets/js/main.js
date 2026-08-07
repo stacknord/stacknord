@@ -489,6 +489,12 @@
         var socialEl = document.querySelector(".social-carousel");
         if (socialEl) {
             var socialCount = socialEl.querySelectorAll(".swiper-slide").length;
+            // Arrows are looked up as ELEMENTS scoped to this section, not as a
+            // global ".swiper-next" string. Swiper resolves a string selector
+            // with document.querySelector, which returns the FIRST match in the
+            // whole page - so every carousel using the bare class silently binds
+            // to the same buttons (see the project/testimonial fix below).
+            var socialWrap = socialEl.closest(".swiper-outside");
             new Swiper(".social-carousel", {
                 slidesPerView: 3,
                 spaceBetween: 24,
@@ -499,6 +505,10 @@
                     el: ".social-carousel .carousel-pagination",
                     clickable: true,
                 },
+                navigation: socialWrap ? {
+                    nextEl: socialWrap.querySelector(".swiper-next"),
+                    prevEl: socialWrap.querySelector(".swiper-prev")
+                } : false,
                 breakpoints: {
                     320: { slidesPerView: 1 },
                     767: { slidesPerView: 2 },
@@ -508,6 +518,12 @@
         }
 
         //Project Carousel
+        // Arrows scoped to this section - see the note on the social carousel:
+        // a bare ".swiper-next" string resolves to the first match in the whole
+        // document, so project + testimonial were both driving the SAME buttons
+        // (verified live: testimonial arrows did nothing, project arrows moved
+        // both carousels).
+        var projectWrap = document.querySelector(".project-section .swiper-outside");
         var swiperProject = new Swiper(".project-carousel", {
             slidesPerView: 3,
             spaceBetween: 20,
@@ -519,10 +535,10 @@
                 el: ".project-carousel .carousel-pagination",
                 clickable: true,
             },
-            navigation: {
-                nextEl: '.swiper-next',
-                prevEl: '.swiper-prev'
-            },
+            navigation: projectWrap ? {
+                nextEl: projectWrap.querySelector('.swiper-next'),
+                prevEl: projectWrap.querySelector('.swiper-prev')
+            } : false,
             breakpoints: {
                 // when window width is >= 320px
                 320: {
@@ -545,6 +561,7 @@
         });
 
         //Testimonial Carousel
+        var testimonialWrap = document.querySelector(".testimonial-section .swiper-outside");
         var swiperProject = new Swiper(".testimonial-carousel", {
             slidesPerView: 2,
             spaceBetween: 20,
@@ -556,10 +573,10 @@
                 el: ".testimonial-carousel .carousel-pagination",
                 clickable: true,
             },
-            navigation: {
-                nextEl: '.swiper-next',
-                prevEl: '.swiper-prev'
-            },
+            navigation: testimonialWrap ? {
+                nextEl: testimonialWrap.querySelector('.swiper-next'),
+                prevEl: testimonialWrap.querySelector('.swiper-prev')
+            } : false,
             breakpoints: {
                 // when window width is >= 320px
                 320: {

@@ -9,19 +9,38 @@ import { adminLayout, esc, icon } from "../lib/admin-ui";
 const BROCHURE_KEY = "site/brochure.pdf";
 
 export function registerMedia(app: Hono<{ Bindings: Env }>) {
-  // Public: serve an image from R2.
+  // Public: serve an image from R2, through Cloudflare's edge cache.
+  //
+  // The Cache-Control header alone only helps a RETURNING visitor (their own
+  // browser cache). Every first-time request still went Worker -> R2, because
+  // a Response built by a Worker is not edge-cached automatically. Putting it
+  // in `caches.default` means the second visitor in a given region is served
+  // from the edge and never touches R2 at all - faster for them, and it keeps
+  // R2 class-B operations off the free-tier allowance. Matters most for the
+  // Instagram mirrors, which are large and requested on every homepage view.
   app.get("/media/:key{.+}", async (c) => {
     if (!c.env.MEDIA) return c.text("R2 not configured", 500);
     const key = c.req.param("key");
+
+    const cache = caches.default;
+    const cacheKey = new Request(new URL(c.req.url).toString(), { method: "GET" });
+    const hit = await cache.match(cacheKey);
+    if (hit) return hit;
+
     const obj = await c.env.MEDIA.get(key);
     if (!obj) return c.notFound();
-    return new Response(obj.body, {
+    const res = new Response(obj.body, {
       headers: {
         "content-type": obj.httpMetadata?.contentType || "application/octet-stream",
         "cache-control": "public, max-age=31536000, immutable",
         etag: obj.httpEtag,
       },
     });
+    // Cache a clone; the original streams on to the visitor. waitUntil so the
+    // write never delays the response, and a cache failure can't fail the
+    // request - worst case is a miss next time.
+    c.executionCtx.waitUntil(cache.put(cacheKey, res.clone()).catch(() => {}));
+    return res;
   });
 
   // Public: site brochure PDF (admin-replaceable, fixed key).
