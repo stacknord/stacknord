@@ -3218,6 +3218,16 @@ html { overflow-x: clip; }
   vertical-align: middle;
 }
 
+/* ---- Product/service card grid: row divider (12 Aug 2026) --------------- */
+/* .row.gy-4 only has a vertical gap between rows -> rows visually blend into
+   each other (home "equipment range" + /products catalog, 3-per-row). Add a
+   thin top border + extra spacing from the 2nd row on, scoped to grids of
+   card columns so the swiper carousel (no row wrap) is untouched. */
+.row.gy-4 > [class*="col-lg-"]:nth-child(n + 4) {
+  padding-top: 30px;
+  border-top: 1px solid #e5e5e5;
+}
+
 /* ---- Product catalog: spec table + gallery (17 Jul 2026) ---------------- */
 /* Spec tables are wide; scroll THEM, never the page body. */
 .spec-table-wrap {
