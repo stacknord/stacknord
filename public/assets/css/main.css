@@ -2010,6 +2010,16 @@
     height: 80px;
 }
 
+@media (min-width: 993px) {
+    /* .quote-form is absolutely positioned and taller than the section's
+       other column, so it spills past the section's bottom edge into
+       whatever comes next. Extra bottom padding shrinks that overhang to
+       a small intentional overlap instead of removing it. */
+    .quote-section.padding {
+        padding-bottom: 200px;
+    }
+}
+
 #form-messages,
 #q-form-messages{
     margin-top: 30px;
