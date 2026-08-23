@@ -863,7 +863,7 @@ button {
 
 /*Page Header*/
 .page-header {
-    background-image: url(../img/page-banner.jpg);
+    background-image: url(../img/page-banner.webp);
     background-repeat: no-repeat;
     background-position: center center;
     width: 100%;
@@ -972,7 +972,7 @@ button {
 
 /*Map Pattern*/
 .map-pattern {
-    background-image: url(../img/map-pattern.png);
+    background-image: url(../img/map-pattern.webp);
     background-position: top center;
     background-repeat: no-repeat;
     background-size: 60%;
@@ -1130,7 +1130,7 @@ button {
 /*Running Text*/
 .running-text {
     background-color: var(--primary-color);
-    background-image: url(../img/line-pattern.png);
+    background-image: url(../img/line-pattern.webp);
     background-repeat: no-repeat;
     background-position: top center;
     background-size: contain;
@@ -1656,7 +1656,7 @@ blockquote span {
 
 .img-post-navigation li {
     background-color: var(--bg-dark);
-    background-image: url(../img/post-1.jpg);
+    background-image: url(../img/post-1.webp);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: 105%;
@@ -1670,7 +1670,7 @@ blockquote span {
 }
 
 .img-post-navigation li:nth-child(2) {
-    background-image: url(../img/post-2.jpg);
+    background-image: url(../img/post-2.webp);
 }
 
 .img-post-navigation li:before {
@@ -2506,7 +2506,7 @@ blockquote span {
      exactly like the theme's person - so he never sits BEHIND the text.
    - .counter-wrap / .feature-tab .tab-inner : world-map flight-route pattern
      stays removed (clean panels read better than a wrong map).
-   - .footer-wrapper : theme's illustrated strip (footer-shape.png) kept, by
+   - .footer-wrapper : theme's illustrated strip (footer-shape.webp) kept, by
      client request - the art itself is the theme's, only its size is
      overridden below 1200px (see the background-size rule further down). */
 .content-features .bg-half,
@@ -2529,7 +2529,7 @@ blockquote span {
    inline background-image style. This rule is only the FALLBACK image + the
    geometry - background-image deliberately NOT !important (an !important here
    would override the admin's inline edit), but 3 class levels deep so it still
-   beats main.css's 2-level .cta-wrapper .cta-men (delivery-men-2.png). */
+   beats main.css's 2-level .cta-wrapper .cta-men (delivery-men-2.webp). */
 .cta-section .cta-wrapper .cta-men {
   background-image: url(/media/cta-person.webp);
   background-size: contain !important;
@@ -2604,7 +2604,7 @@ blockquote span {
   animation-duration: 63s !important;
 }
 
-/* Footer street art on phones: the theme paints footer-shape.png (1920x160, a
+/* Footer street art on phones: the theme paints footer-shape.webp (1920x160, a
    12:1 strip) with `background-size: contain`, which fits it to the WIDTH - so
    the buildings scale down with the viewport (32px tall at 390px) while the
    vehicles keep their fixed pixel heights and end up towering over the houses.
@@ -2855,7 +2855,7 @@ li:has(.fa-tiktok) {
 }
 
 /* ==========================================================================
-   FOOTER STRIP (client, round 11): the streetscape footer-shape.png is
+   FOOTER STRIP (client, round 11): the streetscape footer-shape.webp is
    replaced by the client's warehouse/boxes artwork (footer-strip.webp,
    3166x349 ~ 9:1, white knocked out to transparency so it sits on the beige
    footer). Sizing lessons from rounds 6-7 still apply: NEVER `contain` (it

@@ -45,7 +45,7 @@
 
 .slider-road {
     background-color: #2e2c2d;
-    background-image: url(../img/texture.png);
+    background-image: url(../img/texture.webp);
     background-repeat: repeat;
     background-size: cover;
     width: 55%;
@@ -57,7 +57,7 @@
 }
 
 .corner-shape {
-    background-image: url(../img/corner-shape-red.png);
+    background-image: url(../img/corner-shape-red.webp);
     background-repeat: no-repeat;
     background-position: top left;
     background-size: 50px;
@@ -69,7 +69,7 @@
 }
 
 .container-img {
-    background-image: url(../img/slider-container.png);
+    background-image: url(../img/slider-container.webp);
     background-repeat: no-repeat;
     background-position: top right;
     background-size: 300px;
@@ -81,7 +81,7 @@
 }
 
 .slider-truck {
-    background-image: url(../img/slider-truck.png);
+    background-image: url(../img/slider-truck.webp);
     background-repeat: no-repeat;
     background-position: bottom right;
     background-size: 700px;
@@ -93,7 +93,7 @@
 }
 
 .slider-badge {
-    background-image: url(../img/slider-badge.png);
+    background-image: url(../img/slider-badge.webp);
     background-repeat: no-repeat;
     background-position: center right;
     background-size: contain;

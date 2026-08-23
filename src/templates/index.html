@@ -58,9 +58,9 @@
         <div class="main-header-wapper">
           <div class="site-logo">
             <a href="/"
-              ><img
+              ><img loading="lazy" decoding="async"
                 data-cms-img="global.header.logo"
-                src="/assets/img/stacknord-logo.png"
+                src="/assets/img/stacknord-logo.webp"
                 alt="Logo"
             /></a>
           </div>
@@ -207,7 +207,9 @@
           <div class="swiper-slide">
             <div class="slider-img-wrap">
               <div class="slider-img">
-                <img
+                <!-- Hero is the LCP element: lazy-loading it delays the
+                     largest paint instead of helping, so it stays eager. -->
+                <img fetchpriority="high" decoding="async"
                   data-cms-img="home.hero.photo"
                   src="/assets/img/hero-bg-warehouse.webp"
                   alt="Warehouse"
@@ -291,9 +293,9 @@
           <div class="swiper-slide">
             <div class="slider-img-wrap">
               <div class="slider-img">
-                <img
+                <img loading="lazy" decoding="async"
                   data-cms-img="home.hero.photo2"
-                  src="/media/hero-bg-2.png"
+                  src="/media/hero-bg-2.webp"
                   alt="Warehouse"
                 />
               </div>
@@ -375,9 +377,9 @@
           <div class="swiper-slide">
             <div class="slider-img-wrap">
               <div class="slider-img">
-                <img
+                <img loading="lazy" decoding="async"
                   data-cms-img="home.hero.photo3"
-                  src="/media/hero-bg-3.jpeg"
+                  src="/media/hero-bg-3.webp"
                   alt="Warehouse"
                 />
               </div>
@@ -468,21 +470,21 @@
         <div class="row">
           <div class="col-lg-5">
             <div class="about-img-wrap">
-              <img
+              <img loading="lazy" decoding="async"
                 class="wow fade-in-left"
                 data-wow-delay="100ms"
                 data-cms-img="home.about.image1"
-                src="/media/1785313077257-2-B-.jpg"
+                src="/media/1785313077257-2-B-.webp"
                 alt="img"
               />
-              <img
+              <img loading="lazy" decoding="async"
                 class="wow fade-in-bottom"
                 data-wow-delay="300ms"
                 data-cms-img="home.about.image2"
-                src="/media/1785313092905-2-c-.jpg"
+                src="/media/1785313092905-2-c-.webp"
                 alt="img"
               />
-              <img
+              <img loading="lazy" decoding="async"
                 data-cms-img="home.about.image3"
                 src="/media/ctx-pallet-truck.webp"
                 alt="img"
@@ -496,7 +498,7 @@
                 class="sub-heading is-border border-anim"
                 data-cms="home.about.eyebrow"
                 data-cms-type="richtext"
-              >Equipment Trusted Across India<span class="sh-underline"><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span></h3>
+              >Equipment Trusted Across India<span class="sh-underline"><img loading="lazy" decoding="async" class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span></h3>
               <h2
                 class="text-anim"
                 data-effect="fade-in-right"
@@ -558,7 +560,7 @@
             class="sub-heading is-border border-anim"
             data-cms="home.services.eyebrow"
             data-cms-type="richtext"
-          >Our Services!<span class="sh-underline" style="width: 100%;"><img class="sh-truck" src="/assets/img/truck.svg" alt="truck" style="right: 0px; opacity: 1;"></span></h3>
+          >Our Services!<span class="sh-underline" style="width: 100%;"><img loading="lazy" decoding="async" class="sh-truck" src="/assets/img/truck.svg" alt="truck" style="right: 0px; opacity: 1;"></span></h3>
           <h2
             class="text-anim"
             data-effect="fade-in-right"
@@ -580,7 +582,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="service-item wow fade-in-bottom" data-wow-delay="100ms">
               <div class="service-thumb">
-                <img src="/assets/img/post-1.jpg" alt="thumb" />
+                <img loading="lazy" decoding="async" src="/assets/img/post-1.webp" alt="thumb" />
               </div>
               <div class="service-content">
                 <div class="service-icon">
@@ -599,7 +601,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="service-item wow fade-in-bottom" data-wow-delay="300ms">
               <div class="service-thumb">
-                <img src="/assets/img/post-2.jpg" alt="thumb" />
+                <img loading="lazy" decoding="async" src="/assets/img/post-2.webp" alt="thumb" />
               </div>
               <div class="service-content">
                 <div class="service-icon">
@@ -618,7 +620,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="service-item wow fade-in-bottom" data-wow-delay="500ms">
               <div class="service-thumb">
-                <img src="/assets/img/post-3.jpg" alt="thumb" />
+                <img loading="lazy" decoding="async" src="/assets/img/post-3.webp" alt="thumb" />
               </div>
               <div class="service-content">
                 <div class="service-icon">
@@ -663,7 +665,7 @@
               data-cms="home.projects.eyebrow"
               data-cms-type="richtext"
             >Discover Our Products!<span class="sh-underline"
-                ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
+                ><img loading="lazy" decoding="async" class="sh-truck" src="/assets/img/truck.svg" alt="truck"
               ></span></h3>
             <h2
               class="text-anim"
@@ -701,9 +703,9 @@
                   <div class="project-thumb project-view">
                     <a
                       class="venobox"
-                      href="/assets/img/post-1.jpg"
+                      href="/assets/img/post-1.webp"
                       data-gall="projects"
-                      ><img src="/assets/img/post-1.jpg" alt="img"
+                      ><img loading="lazy" decoding="async" src="/assets/img/post-1.webp" alt="img"
                     /></a>
                   </div>
                   <div class="project-content">
@@ -720,9 +722,9 @@
                   <div class="project-thumb project-view">
                     <a
                       class="venobox"
-                      href="/assets/img/post-2.jpg"
+                      href="/assets/img/post-2.webp"
                       data-gall="projects"
-                      ><img src="/assets/img/post-2.jpg" alt="img"
+                      ><img loading="lazy" decoding="async" src="/assets/img/post-2.webp" alt="img"
                     /></a>
                   </div>
                   <div class="project-content">
@@ -739,9 +741,9 @@
                   <div class="project-thumb project-view">
                     <a
                       class="venobox"
-                      href="/assets/img/post-3.jpg"
+                      href="/assets/img/post-3.webp"
                       data-gall="projects"
-                      ><img src="/assets/img/post-3.jpg" alt="img"
+                      ><img loading="lazy" decoding="async" src="/assets/img/post-3.webp" alt="img"
                     /></a>
                   </div>
                   <div class="project-content">
@@ -758,9 +760,9 @@
                   <div class="project-thumb project-view">
                     <a
                       class="venobox"
-                      href="/assets/img/post-4.jpg"
+                      href="/assets/img/post-4.webp"
                       data-gall="projects"
-                      ><img src="/assets/img/post-4.jpg" alt="img"
+                      ><img loading="lazy" decoding="async" src="/assets/img/post-4.webp" alt="img"
                     /></a>
                   </div>
                   <div class="project-content">
@@ -777,9 +779,9 @@
                   <div class="project-thumb project-view">
                     <a
                       class="venobox"
-                      href="/assets/img/post-5.jpg"
+                      href="/assets/img/post-5.webp"
                       data-gall="projects"
-                      ><img src="/assets/img/post-5.jpg" alt="img"
+                      ><img loading="lazy" decoding="async" src="/assets/img/post-5.webp" alt="img"
                     /></a>
                   </div>
                   <div class="project-content">
@@ -865,7 +867,7 @@
                 class="sub-heading is-border border-anim"
                 data-cms="home.quote.eyebrow"
                 data-cms-type="richtext"
-              >Get The Right Machine For The Job<span class="sh-underline"><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span></h3>
+              >Get The Right Machine For The Job<span class="sh-underline"><img loading="lazy" decoding="async" class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span></h3>
               <h2
                 class="text-anim"
                 data-effect="fade-in-right"
@@ -947,7 +949,7 @@
                       <a href="/" class="default-btn" data-cms="home.stats.tab1.btnLabel">Discover More</a>
                     </div>
                     <div class="tab-thumb">
-                      <img data-cms-img="home.stats.tab1.image" src="/media/1785313022767-3-B-.jpg" alt="thumb" />
+                      <img loading="lazy" decoding="async" data-cms-img="home.stats.tab1.image" src="/media/1785313022767-3-B-.webp" alt="thumb" />
                     </div>
                   </div>
                 </div>
@@ -969,7 +971,7 @@
                       <a href="/" class="default-btn" data-cms="home.stats.tab2.btnLabel">Discover More</a>
                     </div>
                     <div class="tab-thumb">
-                      <img data-cms-img="home.stats.tab2.image" src="/media/1784554533442-3.jpg" alt="thumb" />
+                      <img loading="lazy" decoding="async" data-cms-img="home.stats.tab2.image" src="/media/1784554533442-3.webp" alt="thumb" />
                     </div>
                   </div>
                 </div>
@@ -990,7 +992,7 @@
             data-cms="home.process.eyebrow"
             data-cms-type="richtext"
           >Our Working Process!<span class="sh-underline"
-              ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
+              ><img loading="lazy" decoding="async" class="sh-truck" src="/assets/img/truck.svg" alt="truck"
             ></span></h3>
           <h2
             class="text-anim"
@@ -1065,14 +1067,14 @@
 
     <section class="cta-section">
       <div class="container">
-        <div class="row cta-wrapper gx-0" data-cms-bg="home.cta.bg" style="background-image: url(/media/1784479951817-2.jpg);">
+        <div class="row cta-wrapper gx-0" data-cms-bg="home.cta.bg" style="background-image: url(/media/1784479951817-2.webp);">
           <div class="col-lg-6">
             <div class="section-heading white">
               <h3
                 class="sub-heading is-border border-anim"
                 data-cms="home.cta.eyebrow"
                 data-cms-type="richtext"
-              >Ready To Upgrade Your Handling?<span class="sh-underline"><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span></h3>
+              >Ready To Upgrade Your Handling?<span class="sh-underline"><img loading="lazy" decoding="async" class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span></h3>
               <h2
                 class="text-anim"
                 data-effect="fade-in-right"
@@ -1092,7 +1094,7 @@
               >
             </div>
           </div>
-          <div class="cta-men wow fade-in-bottom" data-cms-bg="global.cta.person" data-wow-delay="200ms" style="background-image: url(/media/1784554619950-4.png);"></div>
+          <div class="cta-men wow fade-in-bottom" data-cms-bg="global.cta.person" data-wow-delay="200ms" style="background-image: url(/media/1784554619950-4.webp);"></div>
         </div>
         <div class="row promo-item-wrapper gx-0">
           <div class="col-lg-4">
@@ -1134,7 +1136,7 @@
             class="sub-heading is-border border-anim"
             data-cms="home.team.eyebrow"
             data-cms-type="richtext"
-          >The People Behind The Machines<span class="sh-underline"><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span></h3>
+          >The People Behind The Machines<span class="sh-underline"><img loading="lazy" decoding="async" class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span></h3>
           <h2
             class="text-anim"
             data-effect="fade-in-right"
@@ -1156,7 +1158,7 @@
           <div class="col-lg-3 col-md-6">
             <div class="team-item wow fade-in-bottom" data-wow-delay="100ms">
               <div class="team-thumb">
-                <img src="/assets/img/team-1.jpg" alt="thumb" />
+                <img loading="lazy" decoding="async" src="/assets/img/team-1.webp" alt="thumb" />
                 <ul class="team-social">
                   <li>
                     <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
@@ -1181,7 +1183,7 @@
           <div class="col-lg-3 col-md-6">
             <div class="team-item wow fade-in-bottom" data-wow-delay="300ms">
               <div class="team-thumb">
-                <img src="/assets/img/team-2.jpg" alt="thumb" />
+                <img loading="lazy" decoding="async" src="/assets/img/team-2.webp" alt="thumb" />
                 <ul class="team-social">
                   <li>
                     <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
@@ -1206,7 +1208,7 @@
           <div class="col-lg-3 col-md-6">
             <div class="team-item wow fade-in-bottom" data-wow-delay="500ms">
               <div class="team-thumb">
-                <img src="/assets/img/team-3.jpg" alt="thumb" />
+                <img loading="lazy" decoding="async" src="/assets/img/team-3.webp" alt="thumb" />
                 <ul class="team-social">
                   <li>
                     <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
@@ -1231,7 +1233,7 @@
           <div class="col-lg-3 col-md-6">
             <div class="team-item wow fade-in-bottom" data-wow-delay="700ms">
               <div class="team-thumb">
-                <img src="/assets/img/team-4.jpg" alt="thumb" />
+                <img loading="lazy" decoding="async" src="/assets/img/team-4.webp" alt="thumb" />
                 <ul class="team-social">
                   <li>
                     <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
@@ -1258,7 +1260,7 @@
     </section>
     <!--/.team-section-->
 
-    <section class="quote-section padding" data-cms-bg="home.quote.bg" style="background-image: url(/media/1784554673683-Product--1-.jpg);">
+    <section class="quote-section padding" data-cms-bg="home.quote.bg" style="background-image: url(/media/1784554673683-Product--1-.webp);">
       <div class="container">
         <div class="row">
           <div class="col-lg-6">
@@ -1267,7 +1269,7 @@
                 class="sub-heading is-border border-anim"
                 data-cms="home.quote.eyebrow"
                 data-cms-type="richtext"
-              >Get The Right Machine For The Job<span class="sh-underline"><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span></h3>
+              >Get The Right Machine For The Job<span class="sh-underline"><img loading="lazy" decoding="async" class="sh-truck" src="/assets/img/truck.svg" alt="truck"></span></h3>
               <h2
                 class="text-anim"
                 data-effect="fade-in-right"
@@ -1413,7 +1415,7 @@
             data-cms="home.testimonials.eyebrow"
             data-cms-type="richtext"
           >Clients Testimonials!<span class="sh-underline"
-              ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
+              ><img loading="lazy" decoding="async" class="sh-truck" src="/assets/img/truck.svg" alt="truck"
             ></span></h3>
           <h2
             class="text-anim"
@@ -1438,7 +1440,7 @@
               <div class="swiper-slide">
                 <div class="testimonial-item">
                   <div class="testi-thumb">
-                    <img src="/assets/img/team-1.jpg" alt="thumb" />
+                    <img loading="lazy" decoding="async" src="/assets/img/team-1.webp" alt="thumb" />
                   </div>
                   <div class="testi-content">
                     <div class="client-info">
@@ -1465,7 +1467,7 @@
               <div class="swiper-slide">
                 <div class="testimonial-item">
                   <div class="testi-thumb">
-                    <img src="/assets/img/team-2.jpg" alt="thumb" />
+                    <img loading="lazy" decoding="async" src="/assets/img/team-2.webp" alt="thumb" />
                   </div>
                   <div class="testi-content">
                     <div class="client-info">
@@ -1492,7 +1494,7 @@
               <div class="swiper-slide">
                 <div class="testimonial-item">
                   <div class="testi-thumb">
-                    <img src="/assets/img/team-3.jpg" alt="thumb" />
+                    <img loading="lazy" decoding="async" src="/assets/img/team-3.webp" alt="thumb" />
                   </div>
                   <div class="testi-content">
                     <div class="client-info">
@@ -1564,32 +1566,32 @@
             <div class="swiper-wrapper" data-cms-list="sponsors:carousel">
               <div class="swiper-slide">
                 <a href="#"
-                  ><img src="/assets/img/sponsor-01.png" alt="img"
+                  ><img loading="lazy" decoding="async" src="/assets/img/sponsor-01.webp" alt="img"
                 /></a>
               </div>
               <div class="swiper-slide">
                 <a href="#"
-                  ><img src="/assets/img/sponsor-02.png" alt="img"
+                  ><img loading="lazy" decoding="async" src="/assets/img/sponsor-02.webp" alt="img"
                 /></a>
               </div>
               <div class="swiper-slide">
                 <a href="#"
-                  ><img src="/assets/img/sponsor-03.png" alt="img"
+                  ><img loading="lazy" decoding="async" src="/assets/img/sponsor-03.webp" alt="img"
                 /></a>
               </div>
               <div class="swiper-slide">
                 <a href="#"
-                  ><img src="/assets/img/sponsor-04.png" alt="img"
+                  ><img loading="lazy" decoding="async" src="/assets/img/sponsor-04.webp" alt="img"
                 /></a>
               </div>
               <div class="swiper-slide">
                 <a href="#"
-                  ><img src="/assets/img/sponsor-05.png" alt="img"
+                  ><img loading="lazy" decoding="async" src="/assets/img/sponsor-05.webp" alt="img"
                 /></a>
               </div>
               <div class="swiper-slide">
                 <a href="#"
-                  ><img src="/assets/img/sponsor-06.png" alt="img"
+                  ><img loading="lazy" decoding="async" src="/assets/img/sponsor-06.webp" alt="img"
                 /></a>
               </div>
             </div>
@@ -1608,7 +1610,7 @@
               data-cms="home.blog.eyebrow"
               data-cms-type="richtext"
             >News and Insights!<span class="sh-underline"
-                ><img class="sh-truck" src="/assets/img/truck.svg" alt="truck"
+                ><img loading="lazy" decoding="async" class="sh-truck" src="/assets/img/truck.svg" alt="truck"
               ></span></h3>
             <h2
               class="text-anim"
@@ -1632,7 +1634,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="post-card wow fade-in-bottom" data-wow-delay="100ms">
               <div class="post-thumb">
-                <img src="/assets/img/post-1.jpg" alt="post" />
+                <img loading="lazy" decoding="async" src="/assets/img/post-1.webp" alt="post" />
               </div>
               <div class="post-content-wrap">
                 <a href="/blog" class="post-date"
@@ -1666,7 +1668,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="post-card wow fade-in-bottom" data-wow-delay="300ms">
               <div class="post-thumb">
-                <img src="/assets/img/post-2.jpg" alt="post" />
+                <img loading="lazy" decoding="async" src="/assets/img/post-2.webp" alt="post" />
               </div>
               <div class="post-content-wrap">
                 <a href="/blog" class="post-date"
@@ -1700,7 +1702,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="post-card wow fade-in-bottom" data-wow-delay="500ms">
               <div class="post-thumb">
-                <img src="/assets/img/post-3.jpg" alt="post" />
+                <img loading="lazy" decoding="async" src="/assets/img/post-3.webp" alt="post" />
               </div>
               <div class="post-content-wrap">
                 <a href="/blog" class="post-date"
@@ -1744,9 +1746,9 @@
             <div class="col-lg-3 col-md-6">
               <div class="footer-widget">
                 <a href="/" class="footer-logo"
-                  ><img
+                  ><img loading="lazy" decoding="async"
                     data-cms-img="global.footer.logo"
-                    src="/assets/img/stacknord-logo.png"
+                    src="/assets/img/stacknord-logo.webp"
                     alt="logo"
                 /></a>
                 <p data-cms="global.footer.about">StackNord manufactures material handling equipment — pallet trucks, stackers and electric hoists — for warehousing, manufacturing, logistics, construction and agriculture.</p>

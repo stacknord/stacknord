@@ -131,6 +131,7 @@ export function adminLayout(active: string, title: string, body: string): string
   <div class="content">${body}</div>
 </div>
 </div>
+<script src="/assets/js/img-optimize.js" defer></script>
 <script src="/assets/js/admin-upload.js" defer></script>
 </body></html>`;
 }
