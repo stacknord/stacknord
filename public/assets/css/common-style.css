@@ -1143,7 +1143,12 @@ button {
     margin: 0;
     padding: 0;
     display: flex;
-    gap: 60px;
+    /* --_gap is the single source of truth for the spacing: the @keyframes
+       below has to translate by exactly one item-set + one gap to loop
+       seamlessly, so it reads this variable rather than hardcoding a number
+       that silently drifts out of sync with the gap. */
+    --_gap: 60px;
+    gap: var(--_gap);
 }
 
 .running-text ul li {
@@ -1157,12 +1162,19 @@ button {
     position: relative;
 }
 
+/* Separator between marquee items. Was the Font Awesome snowflake glyph
+   (content: "\f2dc"); the client asked for his own stacker mark instead.
+   A pseudo-element carrying a background image has no intrinsic size, so the
+   explicit width/height are load-bearing - without them the box collapses and
+   nothing paints. right: -44px centres the 28px mark inside the 60px gap. */
 .running-text ul li:before {
-    font-family: "Font Awesome 6 Pro";
-    font-weight: 300;
-    content: "\f2dc";
+    content: "";
+    display: block;
+    width: 28px;
+    height: 34px;
+    background: url(../img/marquee-stacker.webp) center/contain no-repeat;
     position: absolute;
-    right: -40px;
+    right: -44px;
     top: 50%;
     transform: translateY(-50%);
 }
@@ -1171,7 +1183,8 @@ button {
     padding-block: 1rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    --_gap: 1rem;
+    gap: var(--_gap);
 }
 
 .scroller[data-animated="true"] .scroller__inner {
@@ -1196,9 +1209,16 @@ button {
     --_animation-duration: 60s;
 }
 
+/* main.js clones the item list once, so the strip holds two identical sets.
+   One full loop must therefore travel exactly half the strip PLUS half a gap
+   - the strip's own width stops at the last item and does not include a
+   trailing gap. The old value hardcoded 0.5rem, written for the theme's
+   default gap; .running-text ul sets gap: 60px and wins on specificity, so
+   every cycle landed 22px short and the text visibly jumped once per round.
+   Reading --_gap keeps the two numbers from drifting apart again. */
 @keyframes scroll {
     to {
-        transform: translate(calc(-50% - 0.5rem));
+        transform: translate(calc(-50% - var(--_gap, 1rem) / 2));
     }
 }
 
