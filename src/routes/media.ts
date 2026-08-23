@@ -27,12 +27,32 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
 
-    const obj = await c.env.MEDIA.get(key);
+    let obj = await c.env.MEDIA.get(key);
+    // Images were re-encoded to WebP and renamed, but D1 content rows still
+    // hold the original .jpg/.png URLs and are edited from the client's own
+    // Cloudflare account, which we cannot write to from here. So absorb it:
+    // a miss on an old raster name retries the same basename as .webp, in R2
+    // first and then in the static assets. Without this every image the
+    // client had set through the admin panel would 404.
+    if (!obj && /\.(jpe?g|png)$/i.test(key)) {
+      const webpKey = key.replace(/\.(jpe?g|png)$/i, ".webp");
+      obj = await c.env.MEDIA.get(webpKey);
+      if (!obj) {
+        const url = new URL(c.req.url);
+        url.pathname = `/media/${webpKey}`;
+        const asset = await c.env.ASSETS.fetch(new Request(url.toString()));
+        if (asset.ok) return asset;
+      }
+    }
     if (!obj) return c.notFound();
     const res = new Response(obj.body, {
       headers: {
         "content-type": obj.httpMetadata?.contentType || "application/octet-stream",
-        "cache-control": "public, max-age=31536000, immutable",
+        // Deliberately NOT `immutable`: the "Optimise images" tool rewrites an
+        // object under its existing key, so the bytes at a URL can change.
+        // `immutable` tells browsers never to re-check and would pin the old
+        // heavy file for a year. A revalidation is a cheap 304.
+        "cache-control": "public, max-age=31536000",
         etag: obj.httpEtag,
       },
     });
@@ -41,6 +61,18 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
     // request - worst case is a miss next time.
     c.executionCtx.waitUntil(cache.put(cacheKey, res.clone()).catch(() => {}));
     return res;
+  });
+
+  // Same rescue for theme images. Static assets are served before the Worker
+  // runs, so this only ever fires on a genuine miss - i.e. an old .jpg/.png
+  // name that the WebP conversion renamed, stored somewhere we cannot edit.
+  app.get("/assets/img/:key{.+}", async (c) => {
+    const key = c.req.param("key");
+    if (!/\.(jpe?g|png)$/i.test(key)) return c.notFound();
+    const url = new URL(c.req.url);
+    url.pathname = `/assets/img/${key.replace(/\.(jpe?g|png)$/i, ".webp")}`;
+    const asset = await c.env.ASSETS.fetch(new Request(url.toString()));
+    return asset.ok ? asset : c.notFound();
   });
 
   // Public: site brochure PDF (admin-replaceable, fixed key).
@@ -72,7 +104,7 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
           : "";
     const brochure = await c.env.MEDIA.head(BROCHURE_KEY);
     const list = await c.env.MEDIA.list({ limit: 200 });
-    const cards = list.objects
+    const visible = list.objects
       // site/* holds managed files (the brochure PDF) - not images, managed by
       // their own card above, so keep them out of the image grid + its Delete.
       // instagram/* holds auto-mirrored Instagram photos: the client never
@@ -81,7 +113,10 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
       // pointing at a gone object -> a permanently 404ing <img> on the
       // homepage. Managed entirely from /admin/instagram instead.
       .filter((o) => !o.key.startsWith("site/") && !o.key.startsWith("instagram/"))
-      .sort((a, b) => (a.uploaded < b.uploaded ? 1 : -1))
+      .sort((a, b) => (a.uploaded < b.uploaded ? 1 : -1));
+    // Only rasters are worth re-encoding; an SVG or PDF would come back worse.
+    const imageKeys = visible.filter((o) => /\.(jpe?g|png|webp)$/i.test(o.key)).map((o) => o.key);
+    const cards = visible
       .map((o) => {
         const url = `/media/${o.key}`;
         return `<div class="m"><img src="${esc(url)}" alt="" loading="lazy">
@@ -105,11 +140,20 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
 </div>
 <div class="card">
   <h2>${icon("media")}<span>Images</span></h2>
-  <form method="post" action="/admin/media" enctype="multipart/form-data">
+  <form method="post" action="/admin/media" enctype="multipart/form-data" data-optimize-on-submit>
     <div class="form-group"><input type="file" name="file" accept="image/*" required></div>
     <button class="btn btn-primary" type="submit">Upload image</button>
     <p class="hint">Upload an image, then click its URL to copy it and paste into any image field in Content/Collections.</p>
   </form>
+</div>
+<div class="card">
+  <h2>${icon("media")}<span>Make images load faster</span></h2>
+  <p class="desc">Photos taken on a phone or camera are far bigger than a web page needs, which is what makes a page slow to appear.
+  This re-saves the ${imageKeys.length} picture${imageKeys.length === 1 ? "" : "s"} below in a smaller format. They look the same on screen and every page that uses them keeps working — nothing to re-link.
+  Anything uploaded from now on is shrunk automatically, so this is a one-time tidy-up.</p>
+  <button class="btn btn-primary" id="sn-optimize-all" type="button"
+    data-keys="${esc(JSON.stringify(imageKeys))}"${imageKeys.length ? "" : " disabled"}>Optimise images</button>
+  <p class="hint" id="sn-optimize-log"></p>
 </div>
 <div class="media-grid">${cards || `<p class="empty">No images yet.</p>`}</div>`;
     return c.html(adminLayout("media", "Media", body));
@@ -147,6 +191,35 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
       httpMetadata: { contentType: "application/pdf" },
     });
     return c.redirect("/admin/media?pdf=1", 302);
+  });
+
+  // Re-save an existing image under the SAME key, from bytes the browser has
+  // already shrunk. Same key = nothing that references it needs rewriting.
+  app.post("/admin/media/reoptimize", async (c) => {
+    if (!c.env.MEDIA) return c.json({ ok: false, error: "R2 not configured" }, 500);
+    const body = await c.req.parseBody();
+    const key = typeof body["key"] === "string" ? body["key"] : "";
+    const file = body["file"];
+    // Never let this tool reach the brochure or the Instagram mirrors, and
+    // never let a key traverse out of the bucket's namespace.
+    if (!key || key === BROCHURE_KEY || key.includes("..") || key.startsWith("site/") || key.startsWith("instagram/")) {
+      return c.json({ ok: false, error: "Invalid key" }, 400);
+    }
+    if (!(file instanceof File) || file.size === 0) return c.json({ ok: false, error: "No file" }, 400);
+    const existing = await c.env.MEDIA.head(key);
+    if (!existing) return c.json({ ok: false, error: "Unknown key" }, 404);
+    // Refuse to make anything bigger - a re-encode that lost is not an upgrade.
+    if (file.size >= existing.size) return c.json({ ok: false, error: "Not smaller" }, 400);
+    await c.env.MEDIA.put(key, await file.arrayBuffer(), {
+      httpMetadata: { contentType: file.type || "image/webp" },
+    });
+    // The old bytes are sitting in the edge cache under this exact URL, so
+    // drop that entry or the site keeps serving the heavy version.
+    const url = new URL(c.req.url);
+    url.pathname = `/media/${key}`;
+    url.search = "";
+    await caches.default.delete(new Request(url.toString(), { method: "GET" })).catch(() => {});
+    return c.json({ ok: true, size: file.size });
   });
 
   app.post("/admin/media/delete", async (c) => {

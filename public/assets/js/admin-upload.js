@@ -65,6 +65,14 @@
   }
 
   function upload(file, input, preview, btn, append) {
+    // Re-encode to WebP before it leaves the browser, then re-enter with the
+    // smaller file. The flag stops the second pass from converting again.
+    if (window.snToWebp && !file.snOptimized) {
+      return window.snToWebp(file).then(function (f) {
+        f.snOptimized = true;
+        upload(f, input, preview, btn, append);
+      });
+    }
     var fd = new FormData();
     fd.append("file", file);
     var origHtml = btn.innerHTML;

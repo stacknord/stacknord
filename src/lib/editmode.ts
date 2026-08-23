@@ -26,7 +26,7 @@ const COOKIE_NAME = "sn_admin";
 // `display:none !important` rule would override new JS and blank the hero).
 // Bump this whenever public/assets/{css/edit-mode.css,js/edit-mode.js} change,
 // so the URL changes and the browser is forced to fetch the fixed files.
-const EDIT_ASSET_VERSION = "20260717-1";
+const EDIT_ASSET_VERSION = "20260823-1";
 
 export async function isAdminRequest(c: Context<{ Bindings: Env }>): Promise<boolean> {
   try {
@@ -53,7 +53,7 @@ export function injectEditMode(res: Response): Response {
     .on("head", {
       element(el) {
         el.append(
-          `<link rel="stylesheet" href="/assets/css/edit-mode.css?v=${EDIT_ASSET_VERSION}"><script src="/assets/js/edit-mode.js?v=${EDIT_ASSET_VERSION}" defer></script>`,
+          `<link rel="stylesheet" href="/assets/css/edit-mode.css?v=${EDIT_ASSET_VERSION}"><script src="/assets/js/img-optimize.js?v=${EDIT_ASSET_VERSION}" defer></script><script src="/assets/js/edit-mode.js?v=${EDIT_ASSET_VERSION}" defer></script>`,
           { html: true },
         );
       },

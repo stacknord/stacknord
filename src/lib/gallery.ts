@@ -68,7 +68,7 @@ export function renderGallery(urls: string[], itemId: number): string {
     .map(
       (u, i) => `<div class="col-md-4 col-6">
         <div class="product-gallery-item">
-          <a class="venobox" href="${esc(u)}" data-gall="product-${itemId}"><img src="${esc(u)}" alt="img" data-ci-img="services:${itemId}:gallery.${i}" /></a>
+          <a class="venobox" href="${esc(u)}" data-gall="product-${itemId}"><img loading="lazy" decoding="async" src="${esc(u)}" alt="img" data-ci-img="services:${itemId}:gallery.${i}" /></a>
         </div>
       </div>`,
     )

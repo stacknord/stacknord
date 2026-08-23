@@ -32,7 +32,7 @@ function iconMarkup(value: string | undefined, ciRef: string): string {
 // Collection text fields (title/body/name/...) are PLAIN TEXT: the inline editor
 // stores each card field's textContent (not innerHTML), the admin form stores
 // the typed string, and both are emitted HTML-escaped via esc(). This is the
-// only rendering that is provably safe (a stored "<script>"/"<img onerror>" is
+// only rendering that is provably safe (a stored "<script>"/"<img loading="lazy" decoding="async" onerror>" is
 // shown as inert text, never parsed) AND free of the double-escape bug (a plain
 // "&"/"Forklifts & Co" escapes exactly once -> renders correctly). Card fields
 // carry no markup, so no inline formatting is offered here - a deliberate
@@ -65,14 +65,14 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   services(i: Item): string {
     const title = txt(i.data.title);
     const body = txt(i.data.body);
-    const image = i.image || "/assets/img/post-1.jpg";
+    const image = i.image || "/assets/img/post-1.webp";
     const href = i.data.readMoreHref || (i.slug ? `/services/${i.slug}` : "/services/sample");
     const readMoreLabel = txt(i.data.readMoreLabel ?? "Read More");
 
     return `<div class="col-lg-4 col-md-6">
             <div class="service-item wow fade-in-bottom" data-wow-delay="100ms">
               <div class="service-thumb">
-                <img src="${image}" alt="thumb" data-ci-img="services:${i.id}:image" />
+                <img loading="lazy" decoding="async" src="${image}" alt="thumb" data-ci-img="services:${i.id}:image" />
               </div>
               <div class="service-content">
                 <div class="service-icon">
@@ -119,7 +119,7 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   team_members(i: Item): string {
     const name = txt(i.data.name);
     const position = txt(i.data.position);
-    const photo = i.image || "/assets/img/team-1.jpg";
+    const photo = i.image || "/assets/img/team-1.webp";
     const href = i.slug ? `/team/${i.slug}` : "/team/sample";
     const facebook = i.data.facebook || "#";
     const twitter = i.data.twitter || "#";
@@ -129,7 +129,7 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
     return `<div class="col-lg-3 col-md-6">
             <div class="team-item wow fade-in-bottom" data-wow-delay="100ms">
               <div class="team-thumb">
-                <img src="${photo}" alt="thumb" data-ci-img="team_members:${i.id}:image" />
+                <img loading="lazy" decoding="async" src="${photo}" alt="thumb" data-ci-img="team_members:${i.id}:image" />
                 <ul class="team-social">
                   <li>
                     <a href="${facebook}"><i class="fa-brands fa-facebook-f"></i></a>
@@ -165,10 +165,10 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   // sponsor markup copied verbatim from index.html .sponsor-carousel
   // (only lives inside a carousel - no plain-grid page uses it).
   "sponsors:carousel"(i: Item): string {
-    const logo = i.image || "/assets/img/sponsor-01.png";
+    const logo = i.image || "/assets/img/sponsor-01.webp";
     const href = i.data.href || "#";
     return `<div class="swiper-slide">
-              <a href="${href}"><img src="${logo}" alt="img" data-ci-img="sponsors:${i.id}:image" /></a>
+              <a href="${href}"><img loading="lazy" decoding="async" src="${logo}" alt="img" data-ci-img="sponsors:${i.id}:image" /></a>
             </div>`;
   },
 
@@ -239,7 +239,7 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
       rajkot: "\u{1F1EE}\u{1F1F3}", vadodara: "\u{1F1EE}\u{1F1F3}", jamnagar: "\u{1F1EE}\u{1F1F3}",
     };
     const flagHtml = i.image
-      ? `<img src="${i.image}" alt="flag" data-ci-img="branches:${i.id}:image" />`
+      ? `<img loading="lazy" decoding="async" src="${i.image}" alt="flag" data-ci-img="branches:${i.id}:image" />`
       : `<span class="branch-flag" style="font-size:32px;line-height:1" data-ci-img="branches:${i.id}:image">${FLAG[raw.toLowerCase().trim()] || "\u{1F30D}"}</span>`;
     return `<li class="wow fade-in-bottom" data-wow-delay="100ms">
               <a href="/contact" class="branch-item">
@@ -258,13 +258,13 @@ export const renderCard: Record<string, (i: any, idx?: number) => string> = {
   "services:card"(i: Item): string {
     const title = txt(i.data.title);
     const body = txt(i.data.body);
-    const image = i.image || "/assets/img/post-1.jpg";
+    const image = i.image || "/assets/img/post-1.webp";
     const href = i.data.readMoreHref || (i.slug ? `/services/${i.slug}` : "/services/sample");
 
     return `<div class="col-lg-4 col-md-6">
             <div class="service-card wow fade-in-bottom" data-wow-delay="100ms">
               <div class="service-thumb">
-                <img src="${image}" alt="thumb" data-ci-img="services:${i.id}:image" />
+                <img loading="lazy" decoding="async" src="${image}" alt="thumb" data-ci-img="services:${i.id}:image" />
               </div>
               <div class="service-content">
                 ${iconMarkup(i.data.icon as string | undefined, `services:${i.id}:icon`)}
@@ -353,13 +353,13 @@ function catalogItem(i: Item, wrapOpen: string, wrapClose: string, showBody = tr
   const title = txt(i.data.title);
   const category = txt(i.data.category ?? "Products");
   const body = txt(i.data.body);
-  const image = esc(i.image || "/assets/img/post-1.jpg");
+  const image = esc(i.image || "/assets/img/post-1.webp");
   const href = esc(i.slug ? `/services/${i.slug}` : "/services/sample");
 
   return `${wrapOpen}
             <div class="service-item product-card wow fade-in-bottom" data-wow-delay="100ms">
               <div class="service-thumb">
-                <a href="${href}"><img src="${image}" alt="${title}" data-ci-img="services:${i.id}:image" /></a>
+                <a href="${href}"><img loading="lazy" decoding="async" src="${image}" alt="${title}" data-ci-img="services:${i.id}:image" /></a>
               </div>
               <div class="service-content">
                 <span class="category" data-ci="services:${i.id}:category">${category}</span>
@@ -375,14 +375,14 @@ function projectItem(i: Item, wrapOpen: string, wrapClose: string): string {
   const category = txt(i.data.category);
   const categoryHref = i.data.categoryHref || "/projects";
   const title = txt(i.data.title);
-  const image = i.image || "/assets/img/post-1.jpg";
+  const image = i.image || "/assets/img/post-1.webp";
   const href = i.slug ? `/projects/${i.slug}` : "/projects/sample";
 
   return `${wrapOpen}
             <div class="project-item wow fade-in-bottom" data-wow-delay="100ms">
               <div class="project-thumb project-view">
                 <a class="venobox" href="${image}" data-gall="projects"
-                  ><img src="${image}" alt="img" data-ci-img="projects:${i.id}:image"
+                  ><img loading="lazy" decoding="async" src="${image}" alt="img" data-ci-img="projects:${i.id}:image"
                 /></a>
               </div>
               <div class="project-content">
@@ -397,14 +397,14 @@ function testimonialItem(i: Item, wrapOpen: string, wrapClose: string): string {
   const name = txt(i.data.name);
   const role = txt(i.data.role);
   const quote = txt(i.data.quote);
-  const photo = i.image || "/assets/img/team-1.jpg";
+  const photo = i.image || "/assets/img/team-1.webp";
   const rating = Math.max(0, Math.min(5, Math.round(Number(i.data.rating) || 0)));
   const stars = `<li><i class="fa-sharp fa-solid fa-star"></i></li>`.repeat(rating);
 
   return `${wrapOpen}
             <div class="testimonial-item">
               <div class="testi-thumb">
-                <img src="${photo}" alt="thumb" data-ci-img="testimonials:${i.id}:image" />
+                <img loading="lazy" decoding="async" src="${photo}" alt="thumb" data-ci-img="testimonials:${i.id}:image" />
               </div>
               <div class="testi-content">
                 <div class="client-info">
@@ -428,7 +428,7 @@ function blogItem(i: BlogPost, wrapOpen: string, wrapClose: string, cardClass: s
   const author = txt(i.author);
   const category = txt(i.category);
   const dateLabel = txt(i.date_label);
-  const image = i.image || "/assets/img/post-1.jpg";
+  const image = i.image || "/assets/img/post-1.webp";
   const href = i.slug ? `/blog/${i.slug}` : "/blog/sample";
   // Only the index teaser variant carries the `wow` reveal class - only it
   // gets the matching data-wow-delay attribute (blog-grid.html's post-card
@@ -438,7 +438,7 @@ function blogItem(i: BlogPost, wrapOpen: string, wrapClose: string, cardClass: s
   return `${wrapOpen}
             <div class="${cardClass}"${wowAttr}>
               <div class="post-thumb">
-                <img src="${image}" alt="post" data-ci-img="blog_posts:${i.id}:image" />
+                <img loading="lazy" decoding="async" src="${image}" alt="post" data-ci-img="blog_posts:${i.id}:image" />
               </div>
               <div class="post-content-wrap">
                 <a href="${href}" class="post-date"><time>${dateLabel}</time></a>
@@ -471,7 +471,7 @@ function blogItem(i: BlogPost, wrapOpen: string, wrapClose: string, cardClass: s
 // embed script. That is deliberate: the old manual flow injected
 // instagram.com/embed.js plus one <blockquote> per post, which is a
 // render-blocking third-party script and an iframe per card. These are plain
-// <img> + text in the theme's own styling, so the section is faster AND
+// <img loading="lazy" decoding="async"> + text in the theme's own styling, so the section is faster AND
 // actually looks like the rest of the site.
 //
 // Caption is PLAIN TEXT through esc() - the same rule every other card field

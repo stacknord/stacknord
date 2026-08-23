@@ -588,6 +588,14 @@
   }
 
   function uploadIconImage(file, iconEl) {
+    // Re-encode to WebP before it leaves the browser, then re-enter with the
+    // smaller file. The flag stops the second pass from converting again.
+    if (window.snToWebp && !file.snOptimized) {
+      return window.snToWebp(file).then(function (f) {
+        f.snOptimized = true;
+        uploadIconImage(f, iconEl);
+      });
+    }
     var fd = new FormData();
     fd.append("file", file);
     toastMsg("Uploading icon...");
@@ -835,6 +843,14 @@
   // ---- image upload -------------------------------------------------------
 
   function uploadImage(file, imgEl) {
+    // Re-encode to WebP before it leaves the browser, then re-enter with the
+    // smaller file. The flag stops the second pass from converting again.
+    if (window.snToWebp && !file.snOptimized) {
+      return window.snToWebp(file).then(function (f) {
+        f.snOptimized = true;
+        uploadImage(f, imgEl);
+      });
+    }
     var fd = new FormData();
     fd.append("file", file);
     toastMsg("Uploading...");

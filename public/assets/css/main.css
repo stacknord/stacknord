@@ -1188,7 +1188,7 @@
 
 .founder-card {
     background-color: var(--bg-grey);
-    background-image: url(../img/wave-pattern.png);
+    background-image: url(../img/wave-pattern.webp);
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: contain;
@@ -1254,7 +1254,7 @@
 }
 
 .service-section .bg-half {
-    background-image: url(../img/content-bg-7.jpg);
+    background-image: url(../img/content-bg-7.webp);
 }
 
 .service-item {
@@ -1279,7 +1279,7 @@
 }
 
 .service-content {
-    background-image: url(../img/wave-pattern.png);
+    background-image: url(../img/wave-pattern.webp);
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: 30%;
@@ -1394,11 +1394,11 @@
 }
 
 .project-section .bg-half {
-    background-image: url(../img/content-bg-4.jpg);
+    background-image: url(../img/content-bg-4.webp);
 }
 
 .project-section .bg-half.white {
-    background-image: url(../img/content-bg-7.jpg);
+    background-image: url(../img/content-bg-7.webp);
     height: 540px;
 }
 
@@ -1480,7 +1480,7 @@
 }
 
 .content-features .bg-half {
-    background-image: url(../img/content-bg-2.jpg);
+    background-image: url(../img/content-bg-2.webp);
     background-position: right center;
     width: 40%;
     height: 100%;
@@ -1502,7 +1502,7 @@
 .counter-wrap {
     background-color: var(--white-color);
     box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
-    background-image: url(../img/map-pattern.png);
+    background-image: url(../img/map-pattern.webp);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: 60%;
@@ -1608,7 +1608,7 @@
 
 .feature-tab .tab-inner {
     background-color: var(--white-color);
-    background-image: url(../img/map-pattern.png);
+    background-image: url(../img/map-pattern.webp);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: contain;
@@ -1679,7 +1679,7 @@
 }
 
 .process-wrapper {
-    background-image: url(../img/process-line.png);
+    background-image: url(../img/process-line.webp);
     background-repeat: no-repeat;
     background-position: center 20px;
     background-size: contain;
@@ -1755,7 +1755,7 @@
     08 CTA Section
 ====================================================*/
 .cta-wrapper {
-    background-image: url(../img/content-bg-3.jpg);
+    background-image: url(../img/content-bg-3.webp);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -1764,12 +1764,12 @@
 }
 
 .cta-2 .cta-wrapper {
-    background-image: url(../img/content-bg-7.jpg);
+    background-image: url(../img/content-bg-7.webp);
 }
 
 @media (min-width:993px) {
     .cta-wrapper .cta-men {
-        background-image: url(../img/delivery-men-2.png);
+        background-image: url(../img/delivery-men-2.webp);
         background-repeat: no-repeat;
         background-position: right bottom;
         background-size: contain;
@@ -1783,7 +1783,7 @@
     }
 
     .cta-2 .cta-wrapper .cta-men {
-        background-image: url(../img/forklift.png);
+        background-image: url(../img/forklift.webp);
         width: 490px;
         height: 400px;
         bottom: -40px;
@@ -1803,7 +1803,7 @@
 /*Promo Item*/
 .promo-item-wrapper .promo-item {
     background-color: var(--bg-grey);
-    background-image: url(../img/truck-pattern.png);
+    background-image: url(../img/truck-pattern.webp);
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: 50%;
@@ -1821,12 +1821,12 @@
 
 .promo-item-wrapper .col-lg-4:nth-child(2) .promo-item {
     background-color: var(--primary-color);
-    background-image: url(../img/ship-pattern.png);
+    background-image: url(../img/ship-pattern.webp);
 }
 
 .promo-item-wrapper .col-lg-4:nth-child(3) .promo-item {
     background-color: var(--bg-dark);
-    background-image: url(../img/plane-pattern.png);
+    background-image: url(../img/plane-pattern.webp);
 }
 
 .promo-item-wrapper .col-lg-4:nth-child(2) .promo-item i {
@@ -1965,14 +1965,14 @@
     10 Quote Section
 ====================================================*/
 .quote-section {
-    background-image: url(../img/content-bg-5.jpg);
+    background-image: url(../img/content-bg-5.webp);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
 }
 
 .quote-section.quote-2 {
-    background-image: url(../img/content-bg-7.jpg);
+    background-image: url(../img/content-bg-7.webp);
 }
 
 /*Quote Form*/
@@ -2059,7 +2059,7 @@
     }
 
     .cargo-container {
-        background-image: url(../img/hanging-container.png);
+        background-image: url(../img/hanging-container.webp);
         background-repeat: no-repeat;
         background-position: left top;
         background-size: contain;
@@ -2210,7 +2210,7 @@
     13 Hero Section
 ====================================================*/
 .hero-section {
-    background-image: url(../img/hero-background.jpg);
+    background-image: url(../img/hero-background.webp);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -2320,7 +2320,7 @@
 }
 
 .branch-item:before {
-    background-image: url(../img/corner-shape-red.png);
+    background-image: url(../img/corner-shape-red.webp);
     background-repeat: no-repeat;
     background-position: left top;
     background-size: contain;
@@ -2336,7 +2336,7 @@
 }
 
 .branch-item:after {
-    background-image: url(../img/corner-shape-blue.png);
+    background-image: url(../img/corner-shape-blue.webp);
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: contain;
@@ -2519,7 +2519,7 @@
 }
 
 .pricing-item:before {
-    background-image: url(../img/wave-pattern.png);
+    background-image: url(../img/wave-pattern.webp);
     background-repeat: no-repeat;
     background-position: bottom right;
     background-size: contain;
@@ -3001,7 +3001,7 @@
 }
 
 .footer-wrapper {
-    background-image: url(../img/GIF_V2.jpeg);
+    background-image: url(../img/GIF_V2.webp);
     background-repeat: no-repeat;
     background-position: bottom center;
     background-size: 100%;
@@ -3126,7 +3126,7 @@
 }
 
 .running-truck .truck {
-    background-image: url(../img/truck-1.png);
+    background-image: url(../img/truck-1.webp);
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: contain;
@@ -3139,7 +3139,7 @@
 }
 
 .running-truck .truck-2 {
-    background-image: url(../img/truck-2.png);
+    background-image: url(../img/truck-2.webp);
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: contain;
@@ -3152,7 +3152,7 @@
 }
 
 .running-truck .truck-3 {
-    background-image: url(../img/truck-3.png);
+    background-image: url(../img/truck-3.webp);
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: contain;
