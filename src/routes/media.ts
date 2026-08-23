@@ -27,23 +27,35 @@ export function registerMedia(app: Hono<{ Bindings: Env }>) {
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
 
-    let obj = await c.env.MEDIA.get(key);
-    // Images were re-encoded to WebP and renamed, but D1 content rows still
-    // hold the original .jpg/.png URLs and are edited from the client's own
-    // Cloudflare account, which we cannot write to from here. So absorb it:
-    // a miss on an old raster name retries the same basename as .webp, in R2
-    // first and then in the static assets. Without this every image the
-    // client had set through the admin panel would 404.
-    if (!obj && /\.(jpe?g|png)$/i.test(key)) {
-      const webpKey = key.replace(/\.(jpe?g|png)$/i, ".webp");
-      obj = await c.env.MEDIA.get(webpKey);
-      if (!obj) {
-        const url = new URL(c.req.url);
-        url.pathname = `/media/${webpKey}`;
-        const asset = await c.env.ASSETS.fetch(new Request(url.toString()));
-        if (asset.ok) return asset;
+    // Prefer the converted twin. The client's originals still sit in R2 under
+    // their .jpg/.png keys, and D1 content rows still point at those names, so
+    // looking in R2 first would keep serving multi-megabyte camera files even
+    // though a WebP of the same image ships in the static assets. Static
+    // assets are immutable per deploy, and uploads get a timestamped key, so
+    // a twin can never shadow a newer upload of a different photo.
+    const webpKey = /\.(jpe?g|png)$/i.test(key) ? key.replace(/\.(jpe?g|png)$/i, ".webp") : null;
+    if (webpKey) {
+      const url = new URL(c.req.url);
+      url.pathname = `/media/${webpKey}`;
+      url.search = "";
+      const twin = await c.env.ASSETS.fetch(new Request(url.toString()));
+      if (twin.ok) {
+        const out = new Response(twin.body, {
+          headers: {
+            "content-type": "image/webp",
+            "cache-control": "public, max-age=31536000",
+          },
+        });
+        c.executionCtx.waitUntil(cache.put(cacheKey, out.clone()).catch(() => {}));
+        return out;
       }
     }
+
+    let obj = await c.env.MEDIA.get(key);
+    // Still nothing under the original name? The admin "Optimise images" tool
+    // re-saves under the same key, but an older rename could leave only the
+    // .webp in R2 - so try that before giving up.
+    if (!obj && webpKey) obj = await c.env.MEDIA.get(webpKey);
     if (!obj) return c.notFound();
     const res = new Response(obj.body, {
       headers: {
