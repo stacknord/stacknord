@@ -2010,6 +2010,16 @@
     height: 80px;
 }
 
+@media (min-width: 993px) {
+    /* .quote-form is absolutely positioned and taller than the section's
+       other column, so it spills past the section's bottom edge into
+       whatever comes next. Extra bottom padding shrinks that overhang to
+       a small intentional overlap instead of removing it. */
+    .quote-section.padding {
+        padding-bottom: 200px;
+    }
+}
+
 #form-messages,
 #q-form-messages{
     margin-top: 30px;
@@ -3216,6 +3226,16 @@ html { overflow-x: clip; }
   background-repeat: no-repeat;
   background-position: center;
   vertical-align: middle;
+}
+
+/* ---- Product/service card grid: row divider (12 Aug 2026) --------------- */
+/* .row.gy-4 only has a vertical gap between rows -> rows visually blend into
+   each other (home "equipment range" + /products catalog, 3-per-row). Add a
+   thin top border + extra spacing from the 2nd row on, scoped to grids of
+   card columns so the swiper carousel (no row wrap) is untouched. */
+.row.gy-4 > [class*="col-lg-"]:nth-child(n + 4) {
+  padding-top: 30px;
+  border-top: 1px solid #e5e5e5;
 }
 
 /* ---- Product catalog: spec table + gallery (17 Jul 2026) ---------------- */
