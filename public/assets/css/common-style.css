@@ -1315,15 +1315,16 @@ button {
 
 .post-date time {
     background-color: var(--bg-dark);
-    color: var(--grey-color);
+    color: var(--white-color);
     height: 40px;
     display: inline-flex;
     align-items: center;
-    column-gap: 15px;
+    justify-content: center;
     font-size: 14px;
     font-weight: 600;
+    letter-spacing: .03em;
     text-transform: uppercase;
-    padding-right: 15px;
+    padding: 0 18px;
     border-radius: 2px;
     overflow: hidden;
 }
