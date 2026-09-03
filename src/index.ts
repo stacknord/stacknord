@@ -12,8 +12,13 @@ import { registerAdminPages } from "./routes/admin-pages";
 import { registerMedia } from "./routes/media";
 import { registerAdminInstagram } from "./routes/admin-instagram";
 import { getAuth, refreshToken, syncNow } from "./lib/instagram";
+import { securityHeaders } from "./lib/security-headers";
 
 const app = new Hono<{ Bindings: Env }>();
+
+// Must be registered before any route so it wraps every response,
+// static assets and the 404 fallback included.
+app.use("*", securityHeaders);
 
 app.get("/api/health", (c) => c.json({ ok: true }));
 registerPages(app);
