@@ -8,7 +8,7 @@
 		"nodejs_compat"
 	],
 	"vars": {
-		"ADMIN_USERNAME": "admin",
+		"ADMIN_USERNAME": "stacknord@gmail.com",
 		"LEAD_EMAIL": "stacknord@gmail.com"
 	},
 	"assets": {

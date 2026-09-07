@@ -146,7 +146,7 @@ export async function verifyPassword(password: string, stored: string): Promise<
  * transient D1 problem.
  */
 export async function currentAdminHash(env: Env): Promise<string | undefined> {
-  const username = env.ADMIN_USERNAME ?? "admin";
+  const username = env.ADMIN_USERNAME ?? "stacknord@gmail.com";
   try {
     const row = await env.DB.prepare("SELECT password_hash FROM admin WHERE username = ?")
       .bind(username)
