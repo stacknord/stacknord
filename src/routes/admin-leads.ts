@@ -260,7 +260,7 @@ export function registerAdminLeads(app: Hono<{ Bindings: Env }>) {
       return c.redirect("/admin/settings?pwerr=mismatch", 302);
     }
 
-    const username = c.env.ADMIN_USERNAME ?? "admin";
+    const username = c.env.ADMIN_USERNAME ?? "stacknord@gmail.com";
     await setAdminPassword(c.env, username, await hashPassword(newPassword));
     return c.redirect("/admin/settings?pwchanged=1", 302);
   });

@@ -1,7 +1,7 @@
 # Copy to .dev.vars for local dev. Never commit real values (.dev.vars is git-ignored).
 # Production values are set as Wrangler secrets: `wrangler secret put <NAME>`.
 # Used from Phase 4 (forms/email) and Phase 5 (admin auth) onward.
-ADMIN_USERNAME=admin
+ADMIN_USERNAME=stacknord@gmail.com
 ADMIN_PASSWORD_HASH=
 SESSION_SECRET=
 RESEND_API_KEY=
