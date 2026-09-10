@@ -394,12 +394,23 @@ button {
     fill: #fff;
 }
 
+/* The 9 <span> letters sit on their own lines in every template, so as
+   inline-blocks each newline rendered as a real space (~14px at 42px incl.
+   letter-spacing). That pushed the word to 382px and wrapped the D onto a
+   second line on any phone under ~400px. A flex container drops
+   whitespace-only text nodes entirely, so the gaps disappear at the source.
+   font-size then scales with the viewport so the word fits one line on every
+   width, from a 320px phone up. */
 .preloader-text {
     font-family: var(--primary-font);
-    text-align: center;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
     user-select: none;
     color: transparent;
-    font-size: 60px;
+    font-size: clamp(30px, 10vw, 60px);
     line-height: 1;
     font-weight: 700;
     letter-spacing: 2px;
@@ -409,7 +420,8 @@ button {
 }
 
 .preloader-text span {
-    display: inline-block;
+    display: block;
+    flex: 0 0 auto;
     position: relative;
 }
 
@@ -473,12 +485,6 @@ button {
     50% {
         opacity: 1;
         transform: rotateY(0deg);
-    }
-}
-
-@media (max-width: 767px) {
-    .preloader-text {
-        font-size: 42px;
     }
 }
 
